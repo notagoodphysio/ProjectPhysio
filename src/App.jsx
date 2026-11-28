@@ -7,7 +7,7 @@ import SubjectsSyllabus from './pages/SubjectsSyllabus'
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/ProjectPhysio">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/students" element={<Students />} />
