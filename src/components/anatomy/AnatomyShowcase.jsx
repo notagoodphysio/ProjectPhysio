@@ -565,10 +565,6 @@ function AnatomyModelViewer() {
         <span>EDUCATIONAL VISUALISATION</span>
       </div>
 
-      <div className="anatomy-model-attribution" title={ATTRIBUTION}>
-        3D MODEL CREDIT · OPEN ANATOMY 3D · CC BY 4.0
-      </div>
-
     </div>
   )
 }

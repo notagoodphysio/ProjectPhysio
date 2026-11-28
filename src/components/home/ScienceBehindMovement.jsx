@@ -482,11 +482,6 @@ function HumanMovementModel() {
         <span>STRUCTURE · FUNCTION · PERFORMANCE</span>
       </div>
 
-      <div className="anatomy-attribution" title={ATTRIBUTION}>
-        3D ANATOMICAL MODEL ATTRIBUTION
-        <span> · OPEN ANATOMY 3D / CC BY 4.0</span>
-      </div>
-
     </div>
   )
 }
