@@ -17,6 +17,19 @@ function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
 
+  const primaryItems = navigationItems.filter(
+    (item) => !['Help & Support', 'Contact Us'].includes(item.label)
+  )
+
+  const finalItems = navigationItems.filter(
+    (item) => ['Help & Support', 'Contact Us'].includes(item.label)
+  )
+
+  const orderedItems = [
+    ...primaryItems,
+    ...finalItems,
+  ]
+
   const toggleMenu = (label) => {
     setActiveMenu((current) => current === label ? null : label)
   }
@@ -24,6 +37,61 @@ function Header() {
   const closeNavigation = () => {
     setActiveMenu(null)
     setMobileOpen(false)
+  }
+
+  const renderDesktopMenuItem = (item) => {
+    const isActive = activeMenu === item.label
+
+    return (
+      <div className="desktop-nav-group" key={item.label}>
+        <button
+          className={`nav-trigger ${isActive ? 'active' : ''}`}
+          onClick={() => toggleMenu(item.label)}
+          aria-expanded={isActive}
+          aria-haspopup="true"
+        >
+          {item.label}
+          <ChevronDown size={15} />
+        </button>
+      </div>
+    )
+  }
+
+  const renderMobileMenuItem = (item) => {
+    const Icon = item.icon
+    const isActive = activeMenu === item.label
+
+    return (
+      <div className="mobile-nav-group" key={item.label}>
+        <div className="mobile-nav-heading">
+          <button
+            className="mobile-nav-trigger"
+            onClick={() => toggleMenu(item.label)}
+            aria-expanded={isActive}
+          >
+            <span className="mobile-nav-title">
+              <Icon size={19} />
+              {item.label}
+            </span>
+            <ChevronDown size={17} />
+          </button>
+        </div>
+
+        {isActive && (
+          <div className="mobile-submenu">
+            {item.links.map((link) => (
+              <a
+                href={link.href}
+                key={link.label}
+                onClick={closeNavigation}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    )
   }
 
   return (
@@ -46,23 +114,7 @@ function Header() {
 
         <nav className="desktop-navigation" aria-label="Main navigation">
 
-          {navigationItems.map((item) => {
-            const isActive = activeMenu === item.label
-
-            return (
-              <div className="desktop-nav-group" key={item.label}>
-                <button
-                  className={`nav-trigger ${isActive ? 'active' : ''}`}
-                  onClick={() => toggleMenu(item.label)}
-                  aria-expanded={isActive}
-                  aria-haspopup="true"
-                >
-                  {item.label}
-                  <ChevronDown size={15} />
-                </button>
-              </div>
-            )
-          })}
+          {primaryItems.map(renderDesktopMenuItem)}
 
           <a href="#anatomy" className="nav-link">
             <Bone size={17} />
@@ -73,6 +125,8 @@ function Header() {
             <BookOpen size={17} />
             Research
           </a>
+
+          {finalItems.map(renderDesktopMenuItem)}
 
         </nav>
 
@@ -151,42 +205,7 @@ function Header() {
       {mobileOpen && (
         <div className="mobile-navigation">
 
-          {navigationItems.map((item) => {
-            const Icon = item.icon
-            const isActive = activeMenu === item.label
-
-            return (
-              <div className="mobile-nav-group" key={item.label}>
-                <div className="mobile-nav-heading">
-                  <button
-                    className="mobile-nav-trigger"
-                    onClick={() => toggleMenu(item.label)}
-                    aria-expanded={isActive}
-                  >
-                    <span className="mobile-nav-title">
-                      <Icon size={19} />
-                      {item.label}
-                    </span>
-                    <ChevronDown size={17} />
-                  </button>
-                </div>
-
-                {isActive && (
-                  <div className="mobile-submenu">
-                    {item.links.map((link) => (
-                      <a
-                        href={link.href}
-                        key={link.label}
-                        onClick={closeNavigation}
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )
-          })}
+          {primaryItems.map(renderMobileMenuItem)}
 
           <a href="#anatomy" onClick={closeNavigation}>
             <Bone size={19} />
@@ -197,6 +216,8 @@ function Header() {
             <BookOpen size={19} />
             Research
           </a>
+
+          {finalItems.map(renderMobileMenuItem)}
 
         </div>
       )}
