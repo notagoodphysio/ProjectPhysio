@@ -1,0 +1,850 @@
+
+/* =========================================
+   NOTAGOODPHYSIO
+   THE CLINICAL KNOWLEDGE ATLAS
+========================================= */
+
+.knowledge-universe {
+  --knowledge-ink: #49345F;
+  --knowledge-purple: #70518D;
+  --knowledge-lavender: #9275AA;
+  --knowledge-ivory: #FAF8F4;
+  --knowledge-beige: #E8DDCA;
+  --knowledge-sand: #C9B6A2;
+
+  position: relative;
+  width: 100%;
+  padding: 125px 8% 85px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 95% 5%,
+      rgba(201, 182, 162, 0.19),
+      transparent 35%
+    ),
+    #FAF8F4;
+  color: var(--knowledge-ink);
+}
+
+.knowledge-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.knowledge-header {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: end;
+  gap: 85px;
+  margin-bottom: 65px;
+}
+
+.knowledge-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: var(--knowledge-purple);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.knowledge-eyebrow-line {
+  width: 30px;
+  height: 2px;
+  background: var(--knowledge-purple);
+}
+
+.knowledge-heading h2 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--knowledge-ink);
+  font-size: clamp(3.3rem, 6vw, 6rem);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.085em;
+}
+
+.knowledge-heading h2 span {
+  display: block;
+  color: var(--knowledge-lavender);
+}
+
+.knowledge-heading-note {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 32px;
+  color: #8A7C91;
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.knowledge-heading-index {
+  padding: 7px 10px;
+  border: 1px solid rgba(73, 52, 95, 0.18);
+  border-radius: 4px;
+  color: var(--knowledge-purple);
+}
+
+.knowledge-intro {
+  position: relative;
+  max-width: 440px;
+  padding: 28px 0 5px 30px;
+  border-left: 1px solid rgba(73, 52, 95, 0.2);
+}
+
+.knowledge-intro-mark {
+  position: absolute;
+  top: -23px;
+  left: 25px;
+  color: rgba(146, 117, 170, 0.28);
+  font-family: Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.knowledge-intro > p {
+  position: relative;
+  margin: 0;
+  color: #74677D;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.knowledge-intro-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  color: var(--knowledge-purple);
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.knowledge-intro-bottom svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   KNOWLEDGE PATHWAY
+========================================= */
+
+.knowledge-pathway {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+  padding: 0 7px;
+}
+
+.pathway-line {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  left: 7px;
+  height: 1px;
+  background: rgba(112, 81, 141, 0.2);
+}
+
+.pathway-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  background: #FAF8F4;
+  color: #897B91;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.pathway-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border: 2px solid var(--knowledge-lavender);
+  border-radius: 50%;
+  background: var(--knowledge-ivory);
+  box-shadow: 0 0 0 4px rgba(146, 117, 170, 0.09);
+}
+
+/* =========================================
+   KNOWLEDGE GRID
+========================================= */
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.knowledge-card {
+  --card-bg: #F0E9F5;
+  --card-ink: #49345F;
+  --card-muted: #74677D;
+  --card-accent: #70518D;
+  --card-border: rgba(73, 52, 95, 0.1);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 480px;
+  padding: 25px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--card-border);
+  border-radius: 5px 25px 5px 25px;
+  background: var(--card-bg);
+  color: var(--card-ink);
+  box-shadow: 0 5px 18px rgba(73, 52, 95, 0.025);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.4s ease,
+    border-radius 0.4s ease;
+}
+
+.knowledge-card::before {
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -100px;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(112, 81, 141, 0.13);
+  border-radius: 50%;
+  content: '';
+  transition: transform 0.5s ease;
+}
+
+.knowledge-card::after {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--card-accent);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.knowledge-card:hover {
+  z-index: 2;
+  transform: translateY(-7px);
+  border-radius: 5px 30px 5px 30px;
+  box-shadow: 0 22px 42px rgba(73, 52, 95, 0.11);
+}
+
+.knowledge-card:hover::before {
+  transform: scale(1.2);
+}
+
+.knowledge-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* INDIVIDUAL DOMAIN IDENTITIES */
+
+.knowledge-anatomy {
+  --card-bg: #E8DDCA;
+  --card-ink: #49345F;
+  --card-muted: #76677C;
+  --card-accent: #70518D;
+}
+
+.knowledge-biomechanics {
+  --card-bg: #49345F;
+  --card-ink: #FAF8F4;
+  --card-muted: rgba(250, 248, 244, 0.72);
+  --card-accent: #D9B8F0;
+  --card-border: rgba(250, 248, 244, 0.13);
+}
+
+.knowledge-exercise {
+  --card-bg: #E8E0EF;
+  --card-ink: #49345F;
+  --card-muted: #74677D;
+  --card-accent: #70518D;
+}
+
+.knowledge-neuroscience {
+  --card-bg: #70518D;
+  --card-ink: #FAF8F4;
+  --card-muted: rgba(250, 248, 244, 0.77);
+  --card-accent: #E8DDCA;
+  --card-border: rgba(250, 248, 244, 0.15);
+}
+
+.knowledge-electrotherapy {
+  --card-bg: #F0E9F5;
+  --card-ink: #49345F;
+  --card-muted: #74677D;
+  --card-accent: #9275AA;
+}
+
+.knowledge-sports {
+  --card-bg: #D9C6E7;
+  --card-ink: #49345F;
+  --card-muted: #74677D;
+  --card-accent: #70518D;
+}
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.knowledge-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.knowledge-number {
+  color: var(--card-muted);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.knowledge-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid rgba(112, 81, 141, 0.2);
+  border-radius: 50%;
+  color: var(--card-accent);
+  background: rgba(250, 248, 244, 0.15);
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+.knowledge-card:hover .knowledge-icon {
+  transform: rotate(-12deg) scale(1.08);
+  background: rgba(250, 248, 244, 0.28);
+}
+
+/* =========================================
+   CARD VISUAL
+========================================= */
+
+.knowledge-card-visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 112px;
+  margin: 23px -25px 24px;
+  padding: 0 25px 17px;
+  overflow: hidden;
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.knowledge-card-symbol {
+  position: relative;
+  z-index: 1;
+  color: var(--card-accent);
+  font-size: 7.8rem;
+  font-weight: 900;
+  line-height: 0.75;
+  letter-spacing: -0.12em;
+  opacity: 0.19;
+  transition:
+    transform 0.45s ease,
+    opacity 0.45s ease;
+}
+
+.knowledge-card:hover .knowledge-card-symbol {
+  opacity: 0.32;
+  transform: translate(5px, -3px) scale(1.04);
+}
+
+.knowledge-card-category {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 3px;
+  color: var(--card-muted);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: right;
+}
+
+.knowledge-card-orbit {
+  position: absolute;
+  display: block;
+  border: 1px solid var(--card-accent);
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.orbit-one {
+  top: -48px;
+  right: 40px;
+  width: 150px;
+  height: 150px;
+}
+
+.orbit-two {
+  top: -27px;
+  right: 61px;
+  width: 108px;
+  height: 108px;
+}
+
+.orbit-three {
+  top: -8px;
+  right: 80px;
+  width: 70px;
+  height: 70px;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.knowledge-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.knowledge-card h3 {
+  margin: 0 0 12px;
+  color: var(--card-ink);
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.065em;
+}
+
+.knowledge-description {
+  max-width: 340px;
+  min-height: 76px;
+  margin: 0;
+  color: var(--card-muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.knowledge-application {
+  margin-top: 23px;
+  padding: 15px 0 0;
+  border-top: 1px solid var(--card-border);
+}
+
+.application-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--card-accent);
+  font-size: 0.54rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.knowledge-application p {
+  max-width: 340px;
+  margin: 0;
+  color: var(--card-muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   CARD BOTTOM
+========================================= */
+
+.knowledge-card-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--card-accent);
+  font-size: 0.57rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.knowledge-card-bottom svg {
+  transition: transform 0.3s ease;
+}
+
+.knowledge-card:hover .knowledge-card-bottom svg {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   CLINICAL CONNECTION STRIP
+========================================= */
+
+.knowledge-connection {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  margin-top: 55px;
+  padding: 32px 35px;
+  overflow: hidden;
+  border: 1px solid rgba(73, 52, 95, 0.12);
+  background:
+    linear-gradient(
+      110deg,
+      rgba(232, 221, 202, 0.85),
+      rgba(240, 233, 245, 0.78)
+    );
+}
+
+.knowledge-connection::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--knowledge-purple);
+  content: '';
+}
+
+.connection-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--knowledge-ink);
+  color: var(--knowledge-ivory);
+}
+
+.connection-copy > span {
+  color: var(--knowledge-purple);
+  font-size: 0.57rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.connection-copy h3 {
+  margin: 8px 0;
+  color: var(--knowledge-ink);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.connection-copy p {
+  max-width: 560px;
+  margin: 0;
+  color: #74677D;
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+.connection-stages {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  color: var(--knowledge-lavender);
+}
+
+.connection-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--knowledge-ink);
+}
+
+.connection-stage svg {
+  color: var(--knowledge-purple);
+}
+
+.connection-stage span {
+  font-size: 0.52rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.knowledge-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+  padding-top: 21px;
+  border-top: 1px solid rgba(73, 52, 95, 0.15);
+  color: #9275AA;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .knowledge-universe {
+    padding: 100px 6%;
+  }
+
+  .knowledge-header {
+    gap: 45px;
+  }
+
+  .knowledge-card {
+    min-height: 470px;
+  }
+
+  .knowledge-card h3 {
+    font-size: 1.65rem;
+  }
+
+  .knowledge-connection {
+    grid-template-columns: auto 1fr;
+  }
+
+  .connection-stages {
+    grid-column: 2;
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 800px) {
+  .knowledge-header {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .knowledge-intro {
+    max-width: 600px;
+  }
+
+  .knowledge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .knowledge-card {
+    min-height: 465px;
+  }
+
+  .knowledge-description {
+    min-height: 88px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .knowledge-universe {
+    padding: 78px 6% 60px;
+  }
+
+  .knowledge-header {
+    gap: 30px;
+    margin-bottom: 42px;
+  }
+
+  .knowledge-heading h2 {
+    font-size: clamp(2.9rem, 11vw, 4.4rem);
+  }
+
+  .knowledge-heading-note {
+    flex-wrap: wrap;
+    font-size: 0.53rem;
+  }
+
+  .knowledge-intro {
+    padding-left: 20px;
+  }
+
+  .knowledge-intro > p {
+    font-size: 0.9rem;
+  }
+
+  .knowledge-intro-bottom {
+    flex-wrap: wrap;
+    gap: 9px;
+    font-size: 0.51rem;
+  }
+
+  .knowledge-pathway {
+    gap: 5px;
+    margin-bottom: 20px;
+    padding: 0;
+  }
+
+  .pathway-step {
+    gap: 6px;
+    padding: 7px 3px;
+    font-size: 0.46rem;
+    letter-spacing: 0.07em;
+  }
+
+  .pathway-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .knowledge-card {
+    min-height: 445px;
+    padding: 24px;
+  }
+
+  .knowledge-card-visual {
+    margin-right: -24px;
+    margin-left: -24px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .knowledge-card h3 {
+    font-size: 1.8rem;
+  }
+
+  .knowledge-description {
+    min-height: auto;
+  }
+
+  .knowledge-application {
+    margin-top: 20px;
+  }
+
+  .knowledge-connection {
+    grid-template-columns: auto 1fr;
+    gap: 17px;
+    margin-top: 35px;
+    padding: 24px 20px;
+  }
+
+  .connection-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .connection-copy h3 {
+    font-size: 1.35rem;
+  }
+
+  .connection-copy p {
+    font-size: 0.74rem;
+  }
+
+  .connection-stages {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(73, 52, 95, 0.13);
+  }
+
+  .connection-stage span {
+    font-size: 0.48rem;
+  }
+
+  .knowledge-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.51rem;
+    line-height: 1.6;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .knowledge-universe {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .knowledge-heading h2 {
+    font-size: 2.75rem;
+  }
+
+  .knowledge-pathway {
+    gap: 2px;
+  }
+
+  .pathway-step {
+    font-size: 0.4rem;
+  }
+
+  .knowledge-card {
+    padding: 21px;
+  }
+
+  .knowledge-card-visual {
+    margin-right: -21px;
+    margin-left: -21px;
+    padding-right: 21px;
+    padding-left: 21px;
+  }
+
+  .knowledge-connection {
+    padding: 20px 16px;
+  }
+
+  .connection-stages {
+    gap: 5px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .knowledge-universe *,
+  .knowledge-universe *::before,
+  .knowledge-universe *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

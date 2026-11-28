@@ -1,0 +1,84 @@
+
+/* =========================================
+   NOTAGOODPHYSIO — STUDENTS PAGE
+========================================= */
+
+.students-page {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--color-background);
+}
+
+/* STUDENTS INTRO */
+
+.students-intro {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 105px 9% 65px;
+}
+
+.students-eyebrow {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--color-purple);
+  font-size: 0.73rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+
+.students-intro h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 25px;
+  color: var(--color-plum);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+}
+
+.students-intro h1 span {
+  color: var(--color-purple);
+}
+
+.students-intro p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+  .students-intro {
+    padding: 85px 7% 55px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .students-intro {
+    padding: 75px 6% 40px;
+  }
+
+  .students-intro h1 {
+    font-size: clamp(2.5rem, 9vw, 3.8rem);
+  }
+
+  .students-intro p {
+    font-size: 0.98rem;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+  .students-intro {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+}
