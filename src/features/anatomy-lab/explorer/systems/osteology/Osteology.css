@@ -1,0 +1,2651 @@
+
+/* =========================================================
+   NOTAGOODPHYSIO — OSTEOLOGY LAB
+   Interactive skeletal anatomy workstation
+
+   DESIGN SYSTEM
+   Warm ivory / Champagne beige / Royal purple / Deep plum
+========================================================= */
+
+.ost-workspace {
+  --ost-ivory: #faf8f4;
+  --ost-white: #ffffff;
+  --ost-beige: #e8ddca;
+  --ost-sand: #c9b6a2;
+  --ost-purple: #70518d;
+  --ost-purple-light: #9475b0;
+  --ost-plum: #49345f;
+  --ost-deep: #30213f;
+  --ost-dark: #201529;
+  --ost-lavender: #dccbe9;
+  --ost-text: #352d3d;
+  --ost-muted: #82788b;
+  --ost-border: #e6dfe9;
+  --ost-surface: #f3eee7;
+  --ost-success: #608471;
+
+  --ost-left-width: 292px;
+  --ost-right-width: 326px;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--ost-ivory);
+  color: var(--ost-text);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ost-workspace,
+.ost-workspace *,
+.ost-workspace *::before,
+.ost-workspace *::after {
+  box-sizing: border-box;
+}
+
+.ost-workspace h1,
+.ost-workspace h2,
+.ost-workspace h3,
+.ost-workspace h4,
+.ost-workspace p {
+  margin: 0;
+}
+
+.ost-workspace button,
+.ost-workspace input {
+  font: inherit;
+}
+
+.ost-workspace button {
+  cursor: pointer;
+}
+
+.ost-workspace button:disabled {
+  cursor: not-allowed;
+}
+
+.ost-workspace a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ost-workspace button:focus-visible,
+.ost-workspace a:focus-visible,
+.ost-workspace input:focus-visible {
+  outline: 2px solid var(--ost-purple-light);
+  outline-offset: 3px;
+}
+
+.ost-workspace svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   01. WORKSPACE HEADER
+========================================================= */
+
+.ost-workspace-header {
+  position: relative;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  flex-shrink: 0;
+  min-height: 92px;
+  padding: 16px 26px;
+
+  color: var(--ost-white);
+
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(148, 117, 176, 0.2),
+      transparent 50%
+    ),
+    linear-gradient(
+      115deg,
+      var(--ost-dark),
+      var(--ost-plum)
+    );
+
+  border-bottom: 1px solid rgba(220, 203, 233, 0.15);
+}
+
+.ost-header-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ost-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ost-lavender);
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.ost-back-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateX(-2px);
+}
+
+.ost-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  color: var(--ost-beige);
+
+  background: linear-gradient(
+    145deg,
+    rgba(232, 221, 202, 0.18),
+    rgba(232, 221, 202, 0.04)
+  );
+
+  border: 1px solid rgba(232, 221, 202, 0.25);
+  border-radius: 16px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.ost-header-title {
+  min-width: 0;
+}
+
+.ost-header-title > span {
+  display: block;
+  margin-bottom: 3px;
+
+  color: var(--ost-lavender);
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.8px;
+}
+
+.ost-header-title h1 {
+  color: var(--ost-white);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+}
+
+.ost-header-title p {
+  margin-top: 4px;
+
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+}
+
+.ost-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.ost-development-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-right: 10px;
+  padding: 7px 11px;
+
+  border: 1px solid rgba(232, 221, 202, 0.2);
+  border-radius: 30px;
+
+  color: var(--ost-beige);
+  background: rgba(232, 221, 202, 0.07);
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+/* =========================================================
+   02. SHARED ICON BUTTONS
+========================================================= */
+
+.ost-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: transparent;
+  color: var(--ost-muted);
+
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.ost-icon-button:hover {
+  color: var(--ost-purple);
+  background: rgba(112, 81, 141, 0.08);
+}
+
+.ost-workspace-header .ost-icon-button {
+  width: 40px;
+  height: 40px;
+
+  border-color: rgba(255, 255, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ost-lavender);
+}
+
+.ost-workspace-header .ost-icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ost-white);
+}
+
+.ost-workspace-header .ost-icon-button.is-active {
+  border-color: rgba(220, 203, 233, 0.4);
+  background: rgba(220, 203, 233, 0.15);
+  color: var(--ost-white);
+}
+
+/* =========================================================
+   03. EXPLORATION MODE BAR
+========================================================= */
+
+.ost-mode-bar {
+  position: relative;
+  z-index: 25;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  flex-shrink: 0;
+  min-height: 59px;
+  padding: 8px 20px;
+
+  background: var(--ost-white);
+  border-bottom: 1px solid var(--ost-border);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--ost-beige) transparent;
+}
+
+.ost-mode-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex: 1 0 auto;
+  min-height: 41px;
+  padding: 10px 15px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--ost-muted);
+
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.ost-mode-button:hover {
+  background: var(--ost-ivory);
+  color: var(--ost-purple);
+}
+
+.ost-mode-button.is-active {
+  color: var(--ost-plum);
+  background: #eee6f4;
+  border-color: #dfd1e9;
+
+  font-weight: 650;
+}
+
+.ost-mode-button.is-active::after {
+  position: absolute;
+  right: 24%;
+  bottom: -9px;
+  left: 24%;
+
+  height: 3px;
+
+  background: var(--ost-purple);
+  border-radius: 3px 3px 0 0;
+
+  content: "";
+}
+
+/* =========================================================
+   04. MAIN WORKSTATION GRID
+========================================================= */
+
+.ost-workspace-body {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: var(--ost-ivory);
+}
+
+.ost-workspace-body.has-left-panel {
+  grid-template-columns:
+    var(--ost-left-width)
+    minmax(0, 1fr);
+}
+
+.ost-workspace-body.has-right-panel {
+  grid-template-columns:
+    minmax(0, 1fr)
+    var(--ost-right-width);
+}
+
+.ost-workspace-body.has-left-panel.has-right-panel {
+  grid-template-columns:
+    var(--ost-left-width)
+    minmax(0, 1fr)
+    var(--ost-right-width);
+}
+
+/* =========================================================
+   05. SHARED ANATOMICAL PANELS
+========================================================= */
+
+.ost-skeletal-panel,
+.ost-information-panel {
+  position: relative;
+  z-index: 15;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  background: var(--ost-ivory);
+  overflow: hidden;
+}
+
+.ost-skeletal-panel {
+  border-right: 1px solid var(--ost-border);
+}
+
+.ost-information-panel {
+  border-left: 1px solid var(--ost-border);
+}
+
+.ost-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  flex-shrink: 0;
+  padding: 21px 17px 17px;
+
+  border-bottom: 1px solid var(--ost-border);
+}
+
+.ost-panel-eyebrow {
+  display: block;
+
+  color: var(--ost-purple);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+  line-height: 1.6;
+}
+
+.ost-panel-heading h2 {
+  margin-top: 4px;
+
+  color: var(--ost-plum);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.ost-panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+  min-height: 43px;
+  padding: 10px 15px;
+
+  border-top: 1px solid var(--ost-border);
+
+  color: var(--ost-muted);
+  background: var(--ost-ivory);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ost-panel-footer svg {
+  color: var(--ost-purple);
+}
+
+/* =========================================================
+   06. SKELETAL SEARCH
+========================================================= */
+
+.ost-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+  margin: 17px 15px 12px;
+  padding: 0 11px;
+
+  border: 1px solid var(--ost-border);
+  border-radius: 9px;
+
+  background: var(--ost-white);
+  color: var(--ost-purple);
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ost-search-wrapper:focus-within {
+  border-color: var(--ost-purple-light);
+  box-shadow: 0 0 0 3px rgba(112, 81, 141, 0.08);
+}
+
+.ost-search-wrapper input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0;
+
+  border: 0;
+  outline: none;
+  background: transparent;
+
+  color: var(--ost-text);
+  font-size: 12px;
+}
+
+.ost-search-wrapper input:focus-visible {
+  outline: none;
+}
+
+.ost-search-wrapper input::placeholder {
+  color: #958b9d;
+}
+
+.ost-search-wrapper input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ost-search-wrapper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: var(--ost-muted);
+}
+
+.ost-search-wrapper button:hover {
+  background: #eee6f4;
+  color: var(--ost-plum);
+}
+
+/* =========================================================
+   07. SKELETAL SUMMARY
+========================================================= */
+
+.ost-skeleton-summary {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  flex-shrink: 0;
+  margin: 0 15px 14px;
+  padding: 17px 16px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    125deg,
+    #eee5d7,
+    #f6f1e8
+  );
+
+  border: 1px solid #e2d6c5;
+  border-radius: 12px;
+
+  color: var(--ost-plum);
+}
+
+.ost-skeleton-summary::after {
+  position: absolute;
+  right: -27px;
+  bottom: -50px;
+
+  width: 125px;
+  height: 125px;
+
+  border: 1px solid rgba(112, 81, 141, 0.12);
+  border-radius: 50%;
+
+  content: "";
+  pointer-events: none;
+}
+
+.ost-skeleton-summary > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.ost-skeleton-summary strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.ost-skeleton-summary span {
+  margin-top: 6px;
+
+  color: #7f7067;
+  font-size: 10px;
+}
+
+.ost-skeleton-summary > svg {
+  color: var(--ost-purple);
+  opacity: 0.8;
+}
+
+.ost-full-skeleton-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+  min-height: 44px;
+  margin: 0 15px 18px;
+  padding: 11px 12px;
+
+  border: 1px solid var(--ost-border);
+  border-radius: 8px;
+
+  background: var(--ost-white);
+  color: var(--ost-plum);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: background 180ms ease;
+}
+
+.ost-full-skeleton-button span {
+  flex: 1;
+  text-align: left;
+}
+
+.ost-full-skeleton-button:hover {
+  background: #eee6f4;
+}
+
+.ost-full-skeleton-button.is-selected {
+  background: var(--ost-plum);
+  border-color: var(--ost-plum);
+  color: var(--ost-white);
+}
+
+/* =========================================================
+   08. ANATOMICAL HIERARCHY
+========================================================= */
+
+.ost-tree-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  flex-shrink: 0;
+  padding: 0 17px 11px;
+
+  color: var(--ost-muted);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+}
+
+.ost-tree-heading > span:last-child {
+  color: var(--ost-purple);
+  letter-spacing: 0;
+}
+
+.ost-tree-scroll {
+  flex: 1;
+  min-height: 0;
+
+  padding: 0 8px 15px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d8ccdf transparent;
+}
+
+.ost-tree-node {
+  min-width: 0;
+}
+
+.ost-tree-row {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  min-height: 37px;
+  margin: 2px 0;
+  padding-block: 8px;
+  padding-inline-end: 8px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--ost-text);
+
+  text-align: left;
+  font-size: 11px;
+
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.ost-tree-row:hover {
+  background: #eee8f1;
+  color: var(--ost-plum);
+}
+
+.ost-tree-row.is-group {
+  font-weight: 650;
+}
+
+.ost-tree-row.is-group > svg {
+  color: var(--ost-purple);
+}
+
+.ost-tree-row.is-bone > svg {
+  color: #9987a8;
+}
+
+.ost-tree-row.is-selected {
+  border-color: #ded1e9;
+  background: #eae0f2;
+  color: var(--ost-plum);
+  font-weight: 650;
+}
+
+.ost-tree-row.is-selected::before {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 0;
+
+  width: 3px;
+
+  border-radius: 0 3px 3px 0;
+  background: var(--ost-purple);
+
+  content: "";
+}
+
+.ost-tree-label {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+
+  flex: 1;
+  min-width: 0;
+
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ost-tree-label small {
+  color: var(--ost-muted);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.ost-tree-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  min-width: 22px;
+  padding: 2px 5px;
+
+  border-radius: 5px;
+
+  background: #eee8f1;
+  color: var(--ost-purple);
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.ost-tree-children {
+  position: relative;
+}
+
+/* =========================================================
+   09. SEARCH RESULTS
+========================================================= */
+
+.ost-search-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  padding: 12px 10px;
+  margin-bottom: 4px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--ost-purple);
+
+  text-align: left;
+}
+
+.ost-search-result:hover,
+.ost-search-result.is-selected {
+  background: #eee6f4;
+  border-color: #dfd1e9;
+}
+
+.ost-search-result > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.ost-search-result strong {
+  color: var(--ost-plum);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ost-search-result small {
+  color: var(--ost-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ost-empty-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+
+  padding: 35px 15px;
+
+  color: var(--ost-muted);
+  text-align: center;
+}
+
+.ost-empty-search svg {
+  color: var(--ost-purple-light);
+}
+
+.ost-empty-search strong {
+  color: var(--ost-plum);
+  font-size: 13px;
+}
+
+.ost-empty-search p {
+  font-size: 11px;
+}
+
+/* =========================================================
+   10. CENTRAL ANATOMICAL VIEWPORT
+========================================================= */
+
+.ost-viewport {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  color: var(--ost-white);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 44%,
+      rgba(112, 81, 141, 0.32),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 50% 110%,
+      rgba(201, 182, 162, 0.08),
+      transparent 50%
+    ),
+    linear-gradient(
+      155deg,
+      #30213f 0%,
+      #261b32 55%,
+      #201529 100%
+    );
+}
+
+.ost-viewport-top {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+
+  flex-shrink: 0;
+  padding: 24px 24px 10px;
+}
+
+.ost-viewport-identity {
+  min-width: 0;
+}
+
+.ost-viewport-identity > span {
+  color: var(--ost-lavender);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.ost-viewport-identity h2 {
+  margin-top: 5px;
+
+  color: var(--ost-white);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2.3vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+
+  overflow-wrap: anywhere;
+}
+
+.ost-viewport-identity p {
+  margin-top: 6px;
+
+  color: rgba(220, 203, 233, 0.65);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ost-viewport-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 7px 10px;
+
+  border: 1px solid rgba(220, 203, 233, 0.13);
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(220, 203, 233, 0.85);
+
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.ost-status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  background: var(--ost-sand);
+  border-radius: 50%;
+
+  box-shadow: 0 0 8px rgba(201, 182, 162, 0.35);
+}
+
+/* =========================================================
+   11. VIEWPORT TOOL PALETTE
+========================================================= */
+
+.ost-viewport-tools {
+  position: absolute;
+  top: 125px;
+  left: 17px;
+  z-index: 8;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 6px;
+
+  border: 1px solid rgba(220, 203, 233, 0.13);
+  border-radius: 12px;
+
+  background: rgba(32, 21, 41, 0.6);
+  backdrop-filter: blur(14px);
+}
+
+.ost-view-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--ost-lavender);
+
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.ost-view-tool:not(:disabled):hover {
+  background: rgba(220, 203, 233, 0.12);
+  color: var(--ost-white);
+}
+
+.ost-view-tool:disabled {
+  opacity: 0.38;
+}
+
+/* =========================================================
+   12. ANATOMICAL STAGE
+========================================================= */
+
+.ost-viewport-stage {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  min-height: 0;
+
+  padding: 30px 65px;
+
+  overflow: hidden;
+}
+
+.ost-stage-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(220, 203, 233, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(220, 203, 233, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 76%
+  );
+
+  pointer-events: none;
+}
+
+.ost-stage-orbit {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+
+  width: min(72%, 410px);
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(220, 203, 233, 0.1);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.ost-stage-orbit-one {
+  transform: translate(-50%, -50%);
+}
+
+.ost-stage-orbit-two {
+  transform:
+    translate(-50%, -50%)
+    rotate(45deg)
+    scaleX(0.55);
+}
+
+.ost-stage-orbit-three {
+  transform:
+    translate(-50%, -50%)
+    rotate(-45deg)
+    scaleX(0.55);
+}
+
+.ost-viewport-placeholder {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 390px;
+
+  text-align: center;
+}
+
+.ost-placeholder-symbol {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 126px;
+  height: 126px;
+  margin-bottom: 26px;
+
+  border: 1px solid rgba(220, 203, 233, 0.25);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(220, 203, 233, 0.14),
+      transparent 75%
+    ),
+    rgba(112, 81, 141, 0.1);
+
+  color: var(--ost-beige);
+
+  box-shadow:
+    0 0 70px rgba(148, 117, 176, 0.12),
+    inset 0 0 35px rgba(220, 203, 233, 0.04);
+}
+
+.ost-placeholder-symbol::before {
+  position: absolute;
+  inset: -11px;
+
+  border: 1px dashed rgba(220, 203, 233, 0.16);
+  border-radius: 50%;
+
+  content: "";
+}
+
+.ost-placeholder-symbol::after {
+  position: absolute;
+  top: -4px;
+  right: 13px;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--ost-lavender);
+
+  box-shadow: 0 0 12px rgba(220, 203, 233, 0.6);
+
+  content: "";
+}
+
+.ost-placeholder-eyebrow {
+  margin-bottom: 10px;
+
+  color: var(--ost-lavender);
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 2.2px;
+}
+
+.ost-viewport-placeholder h3 {
+  color: var(--ost-white);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 2.8vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+
+  overflow-wrap: anywhere;
+}
+
+.ost-viewport-placeholder p {
+  max-width: 320px;
+  margin-top: 14px;
+
+  color: rgba(220, 203, 233, 0.68);
+
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.ost-placeholder-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 22px;
+  padding: 8px 13px;
+
+  border: 1px solid rgba(220, 203, 233, 0.15);
+  border-radius: 30px;
+
+  color: var(--ost-lavender);
+  background: rgba(220, 203, 233, 0.04);
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   13. ORIENTATION INDICATOR
+   Illustrative until connected to the 3D camera.
+========================================================= */
+
+.ost-orientation-indicator {
+  position: absolute;
+  right: 22px;
+  bottom: 94px;
+  z-index: 5;
+
+  width: 70px;
+  height: 70px;
+
+  border: 1px solid rgba(220, 203, 233, 0.12);
+  border-radius: 50%;
+
+  background: rgba(32, 21, 41, 0.35);
+
+  pointer-events: none;
+}
+
+.ost-orientation-indicator::before {
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  left: 34px;
+
+  width: 1px;
+  background: rgba(220, 203, 233, 0.3);
+
+  content: "";
+}
+
+.ost-orientation-indicator::after {
+  position: absolute;
+  top: 34px;
+  right: 13px;
+  left: 13px;
+
+  height: 1px;
+  background: rgba(220, 203, 233, 0.3);
+
+  content: "";
+}
+
+.ost-orientation-indicator span {
+  position: absolute;
+
+  color: var(--ost-lavender);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.ost-axis-superior {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ost-axis-right {
+  top: 50%;
+  left: 5px;
+  transform: translateY(-50%);
+}
+
+.ost-axis-anterior {
+  right: 5px;
+  bottom: 5px;
+}
+
+.ost-axis-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+
+  width: 7px;
+  height: 7px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+  background: var(--ost-beige);
+}
+
+/* =========================================================
+   14. VIEWPORT BOTTOM CONTROLS
+========================================================= */
+
+.ost-viewport-bottom {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  flex-shrink: 0;
+  min-height: 72px;
+  padding: 13px 20px;
+
+  border-top: 1px solid rgba(220, 203, 233, 0.12);
+
+  background: rgba(32, 21, 41, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.ost-viewport-bottom > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.ost-viewport-bottom-label {
+  color: rgba(220, 203, 233, 0.55);
+
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 1.1px;
+}
+
+.ost-viewport-bottom strong {
+  color: var(--ost-lavender);
+
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.ost-reset-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 34px;
+  margin-left: auto;
+  padding: 8px 11px;
+
+  border: 1px solid rgba(220, 203, 233, 0.18);
+  border-radius: 7px;
+
+  background: rgba(220, 203, 233, 0.05);
+  color: var(--ost-lavender);
+
+  font-size: 10px;
+  white-space: nowrap;
+
+  transition: background 180ms ease;
+}
+
+.ost-reset-button:hover {
+  background: rgba(220, 203, 233, 0.13);
+}
+
+/* =========================================================
+   15. ANATOMICAL INFORMATION PANEL
+========================================================= */
+
+.ost-information-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d8ccdf transparent;
+}
+
+.ost-structure-card {
+  position: relative;
+
+  padding: 20px 17px;
+
+  overflow: hidden;
+
+  border: 1px solid #e4d8c8;
+  border-radius: 13px;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(201, 182, 162, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #f4ede2,
+      #faf7f1
+    );
+}
+
+.ost-structure-card::after {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+
+  width: 130px;
+  height: 130px;
+
+  border: 1px solid rgba(112, 81, 141, 0.09);
+  border-radius: 50%;
+
+  content: "";
+  pointer-events: none;
+}
+
+.ost-structure-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 53px;
+  height: 53px;
+  margin-bottom: 17px;
+
+  border: 1px solid rgba(112, 81, 141, 0.12);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ost-purple);
+}
+
+.ost-structure-card h3 {
+  margin-top: 5px;
+
+  color: var(--ost-plum);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+
+  overflow-wrap: anywhere;
+}
+
+.ost-structure-card p {
+  margin-top: 8px;
+
+  color: #86788a;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ost-structure-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 17px;
+}
+
+.ost-structure-tags span {
+  padding: 4px 8px;
+
+  border: 1px solid rgba(112, 81, 141, 0.12);
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ost-purple);
+
+  font-size: 9px;
+  font-weight: 550;
+}
+
+/* =========================================================
+   16. ACTIVE EXPLORATION MODE CARD
+========================================================= */
+
+.ost-active-mode-card {
+  margin-top: 13px;
+  padding: 14px;
+
+  border: 1px solid #e2d6eb;
+  border-left: 3px solid var(--ost-purple);
+  border-radius: 8px;
+
+  background: #f1eaf6;
+}
+
+.ost-active-mode-card > span {
+  display: block;
+
+  color: var(--ost-purple);
+
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.ost-active-mode-card strong {
+  display: block;
+  margin-top: 5px;
+
+  color: var(--ost-plum);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ost-active-mode-card p {
+  margin-top: 6px;
+
+  color: #82718e;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   17. ANATOMICAL KNOWLEDGE ACCORDIONS
+========================================================= */
+
+.ost-information-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 25px 0 13px;
+
+  color: var(--ost-purple);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.ost-information-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ost-information-section {
+  overflow: hidden;
+
+  border: 1px solid var(--ost-border);
+  border-radius: 8px;
+
+  background: var(--ost-white);
+
+  transition: border-color 180ms ease;
+}
+
+.ost-information-section:hover {
+  border-color: #d4c3e1;
+}
+
+.ost-information-section > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 43px;
+  padding: 12px;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--ost-text);
+
+  text-align: left;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.ost-information-section > button svg {
+  color: var(--ost-purple);
+}
+
+.ost-information-section.is-expanded {
+  border-color: #d9c9e5;
+}
+
+.ost-information-section.is-expanded > button {
+  background: #f0eaf5;
+  color: var(--ost-plum);
+}
+
+.ost-information-content {
+  padding: 14px 12px;
+
+  border-top: 1px solid #e8dfed;
+}
+
+.ost-content-status {
+  display: inline-block;
+
+  margin-bottom: 9px;
+  padding: 4px 7px;
+
+  border-radius: 4px;
+
+  background: #f3eee5;
+  color: #8b765e;
+
+  font-size: 9px;
+  font-weight: 550;
+}
+
+.ost-information-content p {
+  color: var(--ost-muted);
+
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   18. SKELETAL SYSTEM OVERVIEW
+========================================================= */
+
+.ost-system-overview {
+  margin-top: 24px;
+}
+
+.ost-system-overview h4 {
+  color: var(--ost-plum);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.ost-system-overview > p {
+  margin-top: 9px;
+  margin-bottom: 15px;
+
+  color: var(--ost-muted);
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ost-system-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 8px;
+  padding: 13px;
+
+  border: 1px solid var(--ost-border);
+  border-radius: 8px;
+
+  background: var(--ost-white);
+}
+
+.ost-system-stat span {
+  color: var(--ost-muted);
+  font-size: 11px;
+}
+
+.ost-system-stat strong {
+  color: var(--ost-purple);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.ost-selection-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  margin-top: 18px;
+  padding: 15px;
+
+  border: 1px dashed #d9cbe2;
+  border-radius: 9px;
+
+  background: #f5f0f8;
+  color: var(--ost-purple);
+}
+
+.ost-selection-guide p {
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   19. WORKSPACE STATUS BAR
+========================================================= */
+
+.ost-workspace-footer {
+  position: relative;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 7px 19px;
+
+  border-top: 1px solid rgba(220, 203, 233, 0.12);
+
+  background: var(--ost-dark);
+  color: rgba(220, 203, 233, 0.65);
+
+  font-size: 10px;
+}
+
+.ost-footer-identity,
+.ost-footer-selection,
+.ost-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.ost-footer-identity strong {
+  color: var(--ost-lavender);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.ost-footer-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--ost-success);
+
+  box-shadow: 0 0 7px rgba(96, 132, 113, 0.45);
+}
+
+.ost-footer-divider {
+  width: 1px;
+  height: 12px;
+  flex-shrink: 0;
+
+  background: rgba(220, 203, 233, 0.2);
+}
+
+.ost-footer-selection > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ost-footer-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 25px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: var(--ost-lavender);
+}
+
+.ost-footer-actions button:disabled {
+  opacity: 0.35;
+}
+
+/* =========================================================
+   20. WORKSPACE NOTIFICATIONS
+========================================================= */
+
+.ost-workspace-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+  padding: 11px 20px;
+
+  border-bottom: 1px solid #e0d1bd;
+
+  background: #f4ebdc;
+  color: #7e6850;
+
+  font-size: 12px;
+}
+
+.ost-workspace-notice span {
+  flex: 1;
+}
+
+.ost-workspace-notice button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: inherit;
+}
+
+/* =========================================================
+   21. FULLSCREEN WORKSPACE
+========================================================= */
+
+.ost-workspace:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+
+  background: var(--ost-ivory);
+}
+
+.ost-workspace::backdrop {
+  background: var(--ost-dark);
+}
+
+/* =========================================================
+   22. CUSTOM SCROLLBARS
+========================================================= */
+
+.ost-tree-scroll::-webkit-scrollbar,
+.ost-information-scroll::-webkit-scrollbar,
+.ost-mode-bar::-webkit-scrollbar {
+  width: 5px;
+  height: 4px;
+}
+
+.ost-tree-scroll::-webkit-scrollbar-track,
+.ost-information-scroll::-webkit-scrollbar-track,
+.ost-mode-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ost-tree-scroll::-webkit-scrollbar-thumb,
+.ost-information-scroll::-webkit-scrollbar-thumb,
+.ost-mode-bar::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #d8ccdf;
+}
+
+/* =========================================================
+   23. LARGE DESKTOP WORKSTATIONS
+========================================================= */
+
+@media (min-width: 1600px) {
+  .ost-workspace {
+    --ost-left-width: 320px;
+    --ost-right-width: 360px;
+  }
+
+  .ost-workspace-header {
+    padding-inline: 32px;
+  }
+
+  .ost-panel-heading {
+    padding-inline: 21px;
+  }
+
+  .ost-information-scroll {
+    padding: 20px;
+  }
+
+  .ost-tree-row {
+    font-size: 12px;
+  }
+
+  .ost-mode-button {
+    font-size: 13px;
+  }
+
+  .ost-viewport-placeholder {
+    max-width: 440px;
+  }
+
+  .ost-placeholder-symbol {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* =========================================================
+   24. STANDARD LAPTOP SCREENS
+========================================================= */
+
+@media (max-width: 1350px) {
+  .ost-workspace {
+    --ost-left-width: 260px;
+    --ost-right-width: 285px;
+  }
+
+  .ost-workspace-header {
+    padding-inline: 20px;
+  }
+
+  .ost-mode-bar {
+    padding-inline: 12px;
+  }
+
+  .ost-mode-button {
+    padding-inline: 11px;
+  }
+
+  .ost-viewport-top {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 19px 18px 10px;
+  }
+
+  .ost-viewport-status {
+    font-size: 8px;
+  }
+
+  .ost-viewport-bottom {
+    gap: 13px;
+    padding-inline: 14px;
+  }
+
+  .ost-panel-heading h2 {
+    font-size: 21px;
+  }
+
+  .ost-structure-card h3 {
+    font-size: 26px;
+  }
+}
+
+/* =========================================================
+   25. SMALL LAPTOPS AND LANDSCAPE TABLETS
+========================================================= */
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ost-workspace {
+    --ost-left-width: 245px;
+    --ost-right-width: 300px;
+  }
+
+  .ost-workspace-body.has-right-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ost-workspace-body.has-left-panel.has-right-panel {
+    grid-template-columns:
+      var(--ost-left-width)
+      minmax(0, 1fr);
+  }
+
+  .ost-information-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+
+    width: var(--ost-right-width);
+
+    box-shadow: -12px 0 35px rgba(32, 21, 41, 0.14);
+  }
+
+  .ost-mode-button {
+    flex-grow: 0;
+    min-width: 105px;
+  }
+}
+
+/* =========================================================
+   26. TABLETS AND MOBILE WORKSPACE
+========================================================= */
+
+@media (max-width: 899px) {
+  .ost-workspace-header {
+    min-height: 80px;
+    padding: 12px 16px;
+  }
+
+  .ost-header-identity {
+    gap: 10px;
+  }
+
+  .ost-brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+  }
+
+  .ost-header-title h1 {
+    font-size: 28px;
+  }
+
+  .ost-header-title > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ost-header-title p {
+    font-size: 10px;
+  }
+
+  .ost-development-status {
+    display: none;
+  }
+
+  .ost-mode-bar {
+    min-height: 55px;
+    padding: 7px 10px;
+  }
+
+  .ost-mode-button {
+    flex-grow: 0;
+    min-width: 100px;
+    padding-inline: 12px;
+  }
+
+  .ost-workspace-body,
+  .ost-workspace-body.has-left-panel,
+  .ost-workspace-body.has-right-panel,
+  .ost-workspace-body.has-left-panel.has-right-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ost-skeletal-panel,
+  .ost-information-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 20;
+
+    width: min(86%, 340px);
+
+    box-shadow: 0 0 40px rgba(32, 21, 41, 0.22);
+  }
+
+  .ost-skeletal-panel {
+    left: 0;
+    animation: ost-slide-from-left 220ms ease-out;
+  }
+
+  .ost-information-panel {
+    right: 0;
+    animation: ost-slide-from-right 220ms ease-out;
+  }
+
+  .ost-viewport {
+    width: 100%;
+  }
+
+  .ost-viewport-top {
+    padding: 20px 20px 12px;
+  }
+
+  .ost-viewport-stage {
+    padding-inline: 65px;
+  }
+
+  .ost-placeholder-symbol {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ost-footer-selection {
+    display: none;
+  }
+}
+
+@keyframes ost-slide-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ost-slide-from-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   27. MOBILE PHONES
+========================================================= */
+
+@media (max-width: 560px) {
+  .ost-workspace-header {
+    min-height: 72px;
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .ost-header-identity {
+    gap: 8px;
+  }
+
+  .ost-back-button {
+    width: 34px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .ost-brand-icon {
+    display: none;
+  }
+
+  .ost-header-title h1 {
+    font-size: 25px;
+  }
+
+  .ost-header-title > span {
+    max-width: 150px;
+
+    font-size: 7px;
+    letter-spacing: 0.7px;
+    line-height: 1.4;
+  }
+
+  .ost-header-title p {
+    display: none;
+  }
+
+  .ost-header-actions {
+    gap: 5px;
+  }
+
+  .ost-workspace-header .ost-icon-button {
+    width: 34px;
+    height: 38px;
+  }
+
+  .ost-mode-bar {
+    min-height: 56px;
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .ost-mode-button {
+    min-width: 82px;
+    gap: 6px;
+    padding: 10px;
+
+    font-size: 11px;
+  }
+
+  .ost-mode-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ost-viewport-top {
+    padding: 16px 15px 8px;
+  }
+
+  .ost-viewport-identity h2 {
+    font-size: 26px;
+  }
+
+  .ost-viewport-identity > span {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  .ost-viewport-identity p {
+    font-size: 10px;
+  }
+
+  .ost-viewport-status {
+    padding: 5px 8px;
+  }
+
+  .ost-viewport-tools {
+    top: 50%;
+    left: 9px;
+
+    gap: 3px;
+    padding: 4px;
+
+    transform: translateY(-50%);
+
+    border-radius: 9px;
+  }
+
+  .ost-view-tool {
+    width: 32px;
+    height: 34px;
+  }
+
+  .ost-view-tool svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ost-viewport-stage {
+    padding: 18px 25px 18px 57px;
+  }
+
+  .ost-placeholder-symbol {
+    width: 95px;
+    height: 95px;
+    margin-bottom: 22px;
+  }
+
+  .ost-placeholder-symbol > svg {
+    width: 45px;
+    height: 45px;
+  }
+
+  .ost-placeholder-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  .ost-viewport-placeholder h3 {
+    font-size: 27px;
+  }
+
+  .ost-viewport-placeholder p {
+    margin-top: 10px;
+
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .ost-placeholder-status {
+    margin-top: 16px;
+    padding: 6px 10px;
+
+    font-size: 9px;
+  }
+
+  .ost-stage-orbit {
+    width: 78%;
+  }
+
+  .ost-orientation-indicator {
+    right: 13px;
+    bottom: 82px;
+
+    width: 52px;
+    height: 52px;
+  }
+
+  .ost-orientation-indicator::before {
+    top: 11px;
+    bottom: 11px;
+    left: 25px;
+  }
+
+  .ost-orientation-indicator::after {
+    top: 25px;
+    right: 11px;
+    left: 11px;
+  }
+
+  .ost-orientation-indicator span {
+    font-size: 7px;
+  }
+
+  .ost-viewport-bottom {
+    min-height: 65px;
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .ost-viewport-bottom-label {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .ost-viewport-bottom strong {
+    font-size: 10px;
+  }
+
+  .ost-reset-button {
+    gap: 5px;
+    padding: 7px;
+
+    font-size: 9px;
+  }
+
+  .ost-reset-button svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .ost-workspace-footer {
+    min-height: 34px;
+    padding: 5px 10px;
+
+    font-size: 9px;
+  }
+
+  .ost-footer-identity {
+    gap: 6px;
+  }
+
+  .ost-panel-heading {
+    padding: 17px 14px;
+  }
+
+  .ost-panel-heading h2 {
+    font-size: 23px;
+  }
+
+  .ost-information-scroll {
+    padding: 13px;
+  }
+
+  .ost-tree-row {
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  .ost-information-section > button {
+    min-height: 46px;
+  }
+}
+
+/* =========================================================
+   28. COMPACT MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 360px) {
+  .ost-header-title h1 {
+    font-size: 22px;
+  }
+
+  .ost-header-title > span {
+    max-width: 120px;
+    font-size: 6px;
+  }
+
+  .ost-header-actions {
+    gap: 3px;
+  }
+
+  .ost-workspace-header .ost-icon-button {
+    width: 30px;
+  }
+
+  .ost-viewport-placeholder h3 {
+    font-size: 23px;
+  }
+
+  .ost-placeholder-symbol {
+    width: 80px;
+    height: 80px;
+  }
+
+  .ost-viewport-bottom {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .ost-viewport-bottom > div:nth-child(2) {
+    display: none;
+  }
+
+  .ost-footer-identity > span:last-child {
+    display: none;
+  }
+}
+
+/* =========================================================
+   29. SHORT VIEWPORTS AND LANDSCAPE PHONES
+========================================================= */
+
+@media (max-height: 650px) {
+  .ost-workspace-header {
+    min-height: 65px;
+    padding-block: 9px;
+  }
+
+  .ost-header-title h1 {
+    font-size: 25px;
+  }
+
+  .ost-header-title p {
+    display: none;
+  }
+
+  .ost-mode-bar {
+    min-height: 48px;
+    padding-block: 5px;
+  }
+
+  .ost-mode-button {
+    min-height: 36px;
+    padding-block: 7px;
+  }
+
+  .ost-viewport-top {
+    padding-block: 12px 6px;
+  }
+
+  .ost-viewport-stage {
+    padding-block: 12px;
+    overflow-y: auto;
+    align-items: safe center;
+  }
+
+  .ost-placeholder-symbol {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 15px;
+  }
+
+  .ost-placeholder-symbol > svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ost-viewport-placeholder h3 {
+    font-size: 25px;
+  }
+
+  .ost-viewport-placeholder p {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .ost-placeholder-status {
+    margin-top: 10px;
+  }
+
+  .ost-viewport-tools {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .ost-view-tool {
+    width: 30px;
+    height: 28px;
+  }
+
+  .ost-viewport-bottom {
+    min-height: 52px;
+    padding-block: 8px;
+  }
+
+  .ost-orientation-indicator {
+    display: none;
+  }
+
+  .ost-panel-heading {
+    padding-block: 12px;
+  }
+
+  .ost-skeleton-summary {
+    padding-block: 10px;
+    margin-bottom: 9px;
+  }
+
+  .ost-skeleton-summary strong {
+    font-size: 29px;
+  }
+
+  .ost-full-skeleton-button {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-height: 440px) {
+  .ost-workspace-header {
+    min-height: 55px;
+    padding-block: 6px;
+  }
+
+  .ost-brand-icon {
+    display: none;
+  }
+
+  .ost-viewport-tools {
+    top: auto;
+    bottom: 60px;
+    left: 10px;
+
+    flex-direction: row;
+
+    transform: none;
+  }
+
+  .ost-viewport-stage {
+    padding: 8px 15px 45px;
+  }
+
+  .ost-placeholder-symbol {
+    display: none;
+  }
+
+  .ost-placeholder-eyebrow {
+    margin-bottom: 5px;
+  }
+
+  .ost-viewport-placeholder h3 {
+    font-size: 22px;
+  }
+
+  .ost-viewport-placeholder p {
+    line-height: 1.5;
+  }
+
+  .ost-skeleton-summary {
+    display: none;
+  }
+}
+
+/* =========================================================
+   30. TOUCH INTERACTION
+========================================================= */
+
+@media (pointer: coarse) {
+  .ost-tree-row {
+    min-height: 44px;
+  }
+
+  .ost-information-section > button {
+    min-height: 44px;
+  }
+
+  .ost-mode-button {
+    min-height: 44px;
+  }
+
+  .ost-icon-button {
+    min-height: 44px;
+  }
+
+  .ost-workspace-header .ost-icon-button {
+    min-height: 44px;
+  }
+
+  .ost-back-button {
+    min-height: 44px;
+  }
+
+  .ost-search-result {
+    min-height: 48px;
+  }
+}
+
+@media (hover: none) {
+  .ost-back-button:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   31. REDUCED MOTION AND ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ost-workspace *,
+  .ost-workspace *::before,
+  .ost-workspace *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   END OF OSTEOLOGY WORKSTATION FOUNDATION
+========================================================= */

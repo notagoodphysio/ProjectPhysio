@@ -1,0 +1,1793 @@
+
+import {
+  useState,
+  useMemo,
+  useRef,
+  useEffect,
+} from 'react'
+
+import { Link } from 'react-router'
+
+import AnatomyCanvas from '../../engine/AnatomyCanvas'
+import BoneInformation from './components/BoneInformation'
+
+import './Osteology.css'
+import { getMeshIdsForBone, getBoneIdFromMesh, getMeshMetadata, getMeshDisplayName, validateHierarchy, validateSourceGeometry } from './skeletalMapping'
+
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bone,
+  Search,
+  X,
+  ChevronDown,
+  ChevronRight,
+  PanelLeft,
+  PanelRight,
+  Maximize,
+  Minimize,
+  RotateCcw,
+  Compass,
+  Layers3,
+  Crosshair,
+  Eye,
+  EyeOff,
+  Ruler,
+  Scissors,
+  Activity,
+  Stethoscope,
+  Scan,
+  BookOpen,
+  GraduationCap,
+  Info,
+  Box,
+  CircleDot,
+  Network,
+  Bookmark,
+  Settings,
+  Focus,
+} from 'lucide-react'
+
+/* =========================================================
+   NOTAGOODPHYSIO — OSTEOLOGY LAB
+   Interactive skeletal anatomy workstation
+   Foundation v0.3
+========================================================= */
+
+/* =========================================================
+   EXPLORATION MODES
+========================================================= */
+
+const explorationModes = [
+  {
+    id: 'explore',
+    label: 'Explore',
+    icon: Box,
+    description:
+      'Explore individual bones and skeletal regions.',
+  },
+  {
+    id: 'landmarks',
+    label: 'Landmarks',
+    icon: Crosshair,
+    description:
+      'Discover anatomical landmarks and surface features.',
+  },
+  {
+    id: 'attachments',
+    label: 'Attachments',
+    icon: Network,
+    description:
+      'Explore muscular, ligamentous and capsular attachments.',
+  },
+  {
+    id: 'section',
+    label: 'Section',
+    icon: Scissors,
+    description:
+      'Investigate internal and sectional bone anatomy.',
+  },
+  {
+    id: 'function',
+    label: 'Function',
+    icon: Activity,
+    description:
+      'Understand movement, articulations and biomechanics.',
+  },
+  {
+    id: 'clinical',
+    label: 'Clinical',
+    icon: Stethoscope,
+    description:
+      'Connect skeletal anatomy with clinical practice.',
+  },
+  {
+    id: 'imaging',
+    label: 'Imaging',
+    icon: Scan,
+    description:
+      'Correlate anatomy with radiological imaging.',
+  },
+  {
+    id: 'quiz',
+    label: 'Quiz',
+    icon: GraduationCap,
+    description:
+      'Test anatomical identification and understanding.',
+  },
+]
+
+/* =========================================================
+   SKELETAL HIERARCHY
+========================================================= */
+
+function createBone(id, name, side = null) {
+  return {
+    id,
+    name,
+    side,
+    type: 'bone',
+    count: 1,
+  }
+}
+
+function pairedBones(id, name) {
+  return [
+    createBone(`${id}-right`, name, 'Right'),
+    createBone(`${id}-left`, name, 'Left'),
+  ]
+}
+
+function createGroup(id, name, children) {
+  return {
+    id,
+    name,
+    type: 'group',
+    count: children.reduce(
+      (sum, child) => sum + child.count,
+      0
+    ),
+    children,
+  }
+}
+
+const carpalNames = [
+  'Scaphoid',
+  'Lunate',
+  'Triquetrum',
+  'Pisiform',
+  'Trapezium',
+  'Trapezoid',
+  'Capitate',
+  'Hamate',
+]
+
+const tarsalNames = [
+  'Talus',
+  'Calcaneus',
+  'Navicular',
+  'Cuboid',
+  'Medial cuneiform',
+  'Intermediate cuneiform',
+  'Lateral cuneiform',
+]
+
+function createNamedBones(names, prefix, side) {
+  return names.map((name) =>
+    createBone(
+      `${prefix}-${name.toLowerCase().replaceAll(' ', '-')}-${side.toLowerCase()}`,
+      name,
+      side
+    )
+  )
+}
+
+function createNumberedBones(prefix, name, count, side) {
+  return Array.from({ length: count }, (_, index) =>
+    createBone(
+      `${prefix}-${index + 1}-${side.toLowerCase()}`,
+      `${name} ${index + 1}`,
+      side
+    )
+  )
+}
+
+function createPhalanges(region, side) {
+  return [1, 2, 3, 4, 5].flatMap((digit) => {
+    const segments =
+      digit === 1
+        ? ['Proximal', 'Distal']
+        : ['Proximal', 'Middle', 'Distal']
+
+    return segments.map((segment) =>
+      createBone(
+        `${region}-digit-${digit}-${segment.toLowerCase()}-${side.toLowerCase()}`,
+        `${segment} phalanx — Digit ${digit}`,
+        side
+      )
+    )
+  })
+}
+
+function createUpperLimb(side) {
+  const suffix = side.toLowerCase()
+
+  return createGroup(
+    `upper-limb-${suffix}`,
+    `${side} upper limb`,
+    [
+      createBone(`humerus-${suffix}`, 'Humerus', side),
+      createBone(`radius-${suffix}`, 'Radius', side),
+      createBone(`ulna-${suffix}`, 'Ulna', side),
+
+      createGroup(
+        `carpals-${suffix}`,
+        'Carpal bones',
+        createNamedBones(carpalNames, 'carpal', side)
+      ),
+
+      createGroup(
+        `metacarpals-${suffix}`,
+        'Metacarpals',
+        createNumberedBones(
+          'metacarpal',
+          'Metacarpal',
+          5,
+          side
+        )
+      ),
+
+      createGroup(
+        `hand-phalanges-${suffix}`,
+        'Hand phalanges',
+        createPhalanges('hand', side)
+      ),
+    ]
+  )
+}
+
+function createLowerLimb(side) {
+  const suffix = side.toLowerCase()
+
+  return createGroup(
+    `lower-limb-${suffix}`,
+    `${side} lower limb`,
+    [
+      createBone(`femur-${suffix}`, 'Femur', side),
+      createBone(`patella-${suffix}`, 'Patella', side),
+      createBone(`tibia-${suffix}`, 'Tibia', side),
+      createBone(`fibula-${suffix}`, 'Fibula', side),
+
+      createGroup(
+        `tarsals-${suffix}`,
+        'Tarsal bones',
+        createNamedBones(tarsalNames, 'tarsal', side)
+      ),
+
+      createGroup(
+        `metatarsals-${suffix}`,
+        'Metatarsals',
+        createNumberedBones(
+          'metatarsal',
+          'Metatarsal',
+          5,
+          side
+        )
+      ),
+
+      createGroup(
+        `foot-phalanges-${suffix}`,
+        'Foot phalanges',
+        createPhalanges('foot', side)
+      ),
+    ]
+  )
+}
+
+const skeletalHierarchy = [
+  createGroup('axial', 'Axial skeleton', [
+    createGroup('skull', 'Skull', [
+      createGroup('cranial', 'Cranial bones', [
+        createBone('frontal', 'Frontal bone'),
+        ...pairedBones('parietal', 'Parietal bone'),
+        ...pairedBones('temporal', 'Temporal bone'),
+        createBone('occipital', 'Occipital bone'),
+        createBone('sphenoid', 'Sphenoid'),
+        createBone('ethmoid', 'Ethmoid'),
+      ]),
+
+      createGroup('facial', 'Facial bones', [
+        ...pairedBones('maxilla', 'Maxilla'),
+        ...pairedBones('zygomatic', 'Zygomatic bone'),
+        ...pairedBones('nasal', 'Nasal bone'),
+        ...pairedBones('lacrimal', 'Lacrimal bone'),
+        ...pairedBones('palatine', 'Palatine bone'),
+        ...pairedBones(
+          'inferior-nasal-concha',
+          'Inferior nasal concha'
+        ),
+        createBone('vomer', 'Vomer'),
+        createBone('mandible', 'Mandible'),
+      ]),
+    ]),
+
+    createGroup(
+      'auditory-ossicles',
+      'Auditory ossicles',
+      [
+        ...pairedBones('malleus', 'Malleus'),
+        ...pairedBones('incus', 'Incus'),
+        ...pairedBones('stapes', 'Stapes'),
+      ]
+    ),
+
+    createBone('hyoid', 'Hyoid bone'),
+
+    createGroup(
+      'vertebral-column',
+      'Vertebral column',
+      [
+        createGroup(
+          'cervical',
+          'Cervical vertebrae',
+          Array.from({ length: 7 }, (_, index) =>
+            createBone(
+              `c${index + 1}`,
+              index === 0
+                ? 'C1 — Atlas'
+                : index === 1
+                  ? 'C2 — Axis'
+                  : `C${index + 1}`
+            )
+          )
+        ),
+
+        createGroup(
+          'thoracic-vertebrae',
+          'Thoracic vertebrae',
+          Array.from({ length: 12 }, (_, index) =>
+            createBone(`t${index + 1}`, `T${index + 1}`)
+          )
+        ),
+
+        createGroup(
+          'lumbar',
+          'Lumbar vertebrae',
+          Array.from({ length: 5 }, (_, index) =>
+            createBone(`l${index + 1}`, `L${index + 1}`)
+          )
+        ),
+
+        createBone('sacrum', 'Sacrum'),
+        createBone('coccyx', 'Coccyx'),
+      ]
+    ),
+
+    createGroup('thoracic-cage', 'Thoracic cage', [
+      createGroup(
+        'ribs',
+        'Ribs',
+        Array.from({ length: 12 }, (_, index) =>
+          pairedBones(
+            `rib-${index + 1}`,
+            `Rib ${index + 1}`
+          )
+        ).flat()
+      ),
+
+      createBone('sternum', 'Sternum'),
+    ]),
+  ]),
+
+  createGroup('appendicular', 'Appendicular skeleton', [
+    createGroup('pectoral-girdles', 'Pectoral girdles', [
+      ...pairedBones('clavicle', 'Clavicle'),
+      ...pairedBones('scapula', 'Scapula'),
+    ]),
+
+    createGroup('upper-limbs', 'Upper limbs', [
+      createUpperLimb('Right'),
+      createUpperLimb('Left'),
+    ]),
+
+    createGroup('pelvic-girdle', 'Pelvic girdle', [
+      ...pairedBones('hip-bone', 'Hip bone'),
+    ]),
+
+    createGroup('lower-limbs', 'Lower limbs', [
+      createLowerLimb('Right'),
+      createLowerLimb('Left'),
+    ]),
+  ]),
+]
+
+/* =========================================================
+   HIERARCHY UTILITIES
+========================================================= */
+
+function flattenBones(nodes, ancestors = []) {
+  return nodes.flatMap((node) => {
+    if (node.children) {
+      return flattenBones(
+        node.children,
+        [...ancestors, node.name]
+      )
+    }
+
+    return [
+      {
+        ...node,
+        ancestry: ancestors,
+      },
+    ]
+  })
+}
+
+const allBones = flattenBones(skeletalHierarchy)
+const totalBones = allBones.length
+
+function getBoneLabel(bone) {
+  return bone.side
+    ? `${bone.side} ${bone.name}`
+    : bone.name
+}
+
+/* =========================================================
+   GEOMETRY IDENTIFIER BRIDGE
+
+   Only explicitly inspected names are treated as
+   confirmed mappings.
+
+   Additional mappings will be validated against
+   MSKMap_SkeletalCatalogue.csv.
+========================================================= */
+
+const hierarchyValidation = validateHierarchy(allBones.map(bone => bone.id))
+if (!hierarchyValidation.valid) console.error('Hierarchy mismatch', hierarchyValidation)
+
+function getBoneFromMesh(meshId) {
+  return allBones.find(bone => bone.id === getBoneIdFromMesh(meshId)) || null
+}
+
+function findAncestorIds(nodes, id, parents = []) {
+  for (const node of nodes) {
+    if (node.id === id) return parents
+    if (node.children) {
+      const result = findAncestorIds(node.children, id, [...parents, node.id])
+      if (result) return result
+    }
+  }
+  return null
+}
+
+/* =========================================================
+   INFORMATION CATEGORIES
+========================================================= */
+
+
+
+/* =========================================================
+   WORKSPACE HEADER
+========================================================= */
+
+function WorkspaceHeader({
+  leftPanelOpen,
+  rightPanelOpen,
+  onToggleLeft,
+  onToggleRight,
+  fullscreen,
+  onFullscreen,
+}) {
+  return (
+    <header className="ost-workspace-header">
+      <div className="ost-header-identity">
+        <Link
+          to="/anatomy/explorer"
+          className="ost-back-button"
+          aria-label="Return to Anatomy Explorer"
+          title="Return to Anatomy Explorer"
+        >
+          <ArrowLeft size={19} />
+        </Link>
+
+        <div className="ost-brand-icon">
+          <Bone size={24} strokeWidth={1.6} />
+        </div>
+
+        <div className="ost-header-title">
+          <span>NOTAGOODPHYSIO · ANATOMY LAB</span>
+          <h1>Osteology</h1>
+          <p>The skeletal anatomy workstation</p>
+        </div>
+      </div>
+
+      <div className="ost-header-actions">
+        <span className="ost-development-status">
+          <CircleDot size={13} />
+          3D Prototype
+        </span>
+
+        <button
+          type="button"
+          className={`ost-icon-button ${
+            leftPanelOpen ? 'is-active' : ''
+          }`}
+          onClick={onToggleLeft}
+          title="Toggle skeletal hierarchy"
+          aria-label="Toggle skeletal hierarchy"
+          aria-pressed={leftPanelOpen}
+        >
+          <PanelLeft size={19} />
+        </button>
+
+        <button
+          type="button"
+          className={`ost-icon-button ${
+            rightPanelOpen ? 'is-active' : ''
+          }`}
+          onClick={onToggleRight}
+          title="Toggle information panel"
+          aria-label="Toggle information panel"
+          aria-pressed={rightPanelOpen}
+        >
+          <PanelRight size={19} />
+        </button>
+
+        <button
+          type="button"
+          className="ost-icon-button"
+          onClick={onFullscreen}
+          title={
+            fullscreen
+              ? 'Exit fullscreen'
+              : 'Enter fullscreen'
+          }
+          aria-label={
+            fullscreen
+              ? 'Exit fullscreen'
+              : 'Enter fullscreen'
+          }
+        >
+          {fullscreen ? (
+            <Minimize size={19} />
+          ) : (
+            <Maximize size={19} />
+          )}
+        </button>
+      </div>
+    </header>
+  )
+}
+
+/* =========================================================
+   EXPLORATION MODE BAR
+========================================================= */
+
+function ModeBar({ activeMode, onModeChange }) {
+  return (
+    <nav
+      className="ost-mode-bar"
+      aria-label="Osteology exploration modes"
+    >
+      {explorationModes.map((mode) => {
+        const Icon = mode.icon
+
+        return (
+          <button
+            key={mode.id}
+            type="button"
+            className={`ost-mode-button ${
+              activeMode === mode.id
+                ? 'is-active'
+                : ''
+            }`}
+            onClick={() => onModeChange(mode.id)}
+            aria-pressed={activeMode === mode.id}
+            title={mode.description}
+          >
+            <Icon size={17} strokeWidth={1.7} />
+            <span>{mode.label}</span>
+          </button>
+        )
+      })}
+    </nav>
+  )
+}
+
+/* =========================================================
+   RECURSIVE ANATOMICAL TREE
+========================================================= */
+
+function TreeNode({
+  node,
+  depth,
+  expanded,
+  selectedId,
+  onToggle,
+  onSelect,
+}) {
+  const isGroup = Boolean(node.children)
+  const isExpanded = expanded.has(node.id)
+  const isSelected = selectedId === node.id
+
+  return (
+    <div className="ost-tree-node">
+      <button
+        type="button"
+        className={`ost-tree-row ${
+          isSelected ? 'is-selected' : ''
+        } ${isGroup ? 'is-group' : 'is-bone'}`}
+        style={{
+          paddingInlineStart: `${12 + depth * 14}px`,
+        }}
+        onClick={() =>
+          isGroup
+            ? onToggle(node.id)
+            : onSelect(node.id)
+        }
+        aria-expanded={
+          isGroup ? isExpanded : undefined
+        }
+        aria-pressed={
+          !isGroup ? isSelected : undefined
+        }
+      >
+        {isGroup ? (
+          isExpanded ? (
+            <ChevronDown size={15} />
+          ) : (
+            <ChevronRight size={15} />
+          )
+        ) : (
+          <Bone size={15} strokeWidth={1.6} />
+        )}
+
+        <span className="ost-tree-label">
+          {node.name}
+
+          {!isGroup && node.side && (
+            <small>{node.side}</small>
+          )}
+        </span>
+
+        {isGroup && (
+          <span className="ost-tree-count">
+            {node.count}
+          </span>
+        )}
+      </button>
+
+      {isGroup && isExpanded && (
+        <div className="ost-tree-children">
+          {node.children.map((child) => (
+            <TreeNode
+              key={child.id}
+              node={child}
+              depth={depth + 1}
+              expanded={expanded}
+              selectedId={selectedId}
+              onToggle={onToggle}
+              onSelect={onSelect}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* =========================================================
+   SKELETAL HIERARCHY PANEL
+========================================================= */
+
+function SkeletalPanel({
+  selectedBone,
+  onSelect,
+  onReset,
+  onClose,
+}) {
+  const [search, setSearch] = useState('')
+
+  const [expanded, setExpanded] = useState(
+    () => new Set(['axial', 'appendicular'])
+  )
+
+  useEffect(() => {
+    if (!selectedBone) return
+    const parents = findAncestorIds(skeletalHierarchy, selectedBone.id) || []
+    setExpanded(previous => new Set([...previous, ...parents]))
+  }, [selectedBone])
+
+  const filteredBones = useMemo(() => {
+    const query = search.trim().toLowerCase()
+
+    if (!query) return []
+
+    const words = query.split(/\s+/)
+
+    return allBones.filter((bone) => {
+      const searchableText = [
+        getBoneLabel(bone),
+        bone.name,
+        bone.side,
+        bone.id,
+        ...bone.ancestry,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+
+      return words.every((word) =>
+        searchableText.includes(word)
+      )
+    })
+  }, [search])
+
+  function toggleGroup(id) {
+    setExpanded((previous) => {
+      const next = new Set(previous)
+
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+
+      return next
+    })
+  }
+
+  return (
+    <aside
+      className="ost-skeletal-panel"
+      aria-label="Skeletal structure browser"
+    >
+      <div className="ost-panel-heading">
+        <div>
+          <span className="ost-panel-eyebrow">
+            STRUCTURE BROWSER
+          </span>
+          <h2>Skeletal atlas</h2>
+        </div>
+
+        <button
+          type="button"
+          className="ost-icon-button"
+          onClick={onClose}
+          aria-label="Close skeletal panel"
+        >
+          <X size={17} />
+        </button>
+      </div>
+
+      <div className="ost-search-wrapper">
+        <Search size={17} />
+
+        <input
+          type="search"
+          value={search}
+          onChange={(event) =>
+            setSearch(event.target.value)
+          }
+          placeholder="Search bones..."
+          aria-label="Search skeletal structures"
+        />
+
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch('')}
+            aria-label="Clear search"
+          >
+            <X size={15} />
+          </button>
+        )}
+      </div>
+
+      <div className="ost-skeleton-summary">
+        <div>
+          <strong>{totalBones}</strong>
+          <span>Standard adult bones</span>
+        </div>
+
+        <Bone size={27} strokeWidth={1.2} />
+      </div>
+
+      <button
+        type="button"
+        className={`ost-full-skeleton-button ${
+          !selectedBone ? 'is-selected' : ''
+        }`}
+        onClick={onReset}
+      >
+        <Box size={17} />
+        <span>Complete skeleton</span>
+        <ArrowRight size={14} />
+      </button>
+
+      <div className="ost-tree-heading">
+        <span>
+          {search.trim()
+            ? 'SEARCH RESULTS'
+            : 'ANATOMICAL HIERARCHY'}
+        </span>
+
+        <span>
+          {search.trim()
+            ? filteredBones.length
+            : totalBones}
+        </span>
+      </div>
+
+      <div className="ost-tree-scroll">
+        {search.trim() ? (
+          filteredBones.length > 0 ? (
+            filteredBones.map((bone) => (
+              <button
+                key={bone.id}
+                type="button"
+                className={`ost-search-result ${
+                  selectedBone?.id === bone.id
+                    ? 'is-selected'
+                    : ''
+                }`}
+                onClick={() => onSelect(bone.id)}
+              >
+                <Bone size={16} />
+
+                <div>
+                  <strong>
+                    {getBoneLabel(bone)}
+                  </strong>
+
+                  <small>
+                    {bone.ancestry
+                      .slice(-2)
+                      .join(' / ')}
+                  </small>
+                </div>
+              </button>
+            ))
+          ) : (
+            <div className="ost-empty-search">
+              <Search size={24} />
+              <strong>No structures found</strong>
+              <p>Try another anatomical term.</p>
+            </div>
+          )
+        ) : (
+          skeletalHierarchy.map((node) => (
+            <TreeNode
+              key={node.id}
+              node={node}
+              depth={0}
+              expanded={expanded}
+              selectedId={selectedBone?.id}
+              onToggle={toggleGroup}
+              onSelect={onSelect}
+            />
+          ))
+        )}
+      </div>
+
+      <div className="ost-panel-footer">
+        <Info size={15} />
+        <span>
+          Standard adult skeletal classification
+        </span>
+      </div>
+    </aside>
+  )
+}
+
+/* =========================================================
+   VIEWPORT TOOL BUTTON
+========================================================= */
+
+function ViewportTool({
+  icon: Icon,
+  label,
+  onClick,
+  active = false,
+  disabled = false,
+}) {
+  return (
+    <button
+      type="button"
+      className={`ost-view-tool ${
+        active ? 'is-active' : ''
+      }`}
+      onClick={onClick}
+      disabled={disabled}
+      title={label}
+      aria-label={label}
+      aria-pressed={active}
+      style={
+        active
+          ? {
+              background: '#70518D',
+              color: '#FFFFFF',
+              borderColor: '#B58BE3',
+            }
+          : undefined
+      }
+    >
+      <Icon size={19} strokeWidth={1.6} />
+    </button>
+  )
+}
+
+/* =========================================================
+   INTERACTIVE 3D VIEWPORT
+========================================================= */
+
+function AnatomyViewport({
+  selectedBone,
+  selectedMesh,
+  activeMode,
+  onStructureSelect,
+  isolatedMesh,
+  onToggleIsolation,
+  hiddenStructures,
+  onHideSelected,
+  onRevealAll,
+  opacity,
+  onOpacityChange,
+  resetKey,
+  onResetCamera,
+  focusKey,
+  focusStructures,
+  onGeometryReady,
+  onReset,
+}) {
+  const mode = explorationModes.find(
+    (item) => item.id === activeMode
+  )
+
+  const structureName = selectedBone
+    ? getBoneLabel(selectedBone)
+    : selectedMesh?.name || 'Human skeleton'
+
+  return (
+    <section
+      className="ost-viewport"
+      aria-label="Anatomical model viewport"
+    >
+      <div className="ost-viewport-top">
+        <div className="ost-viewport-identity">
+          <span>
+            OSTEOLOGY / {mode.label.toUpperCase()}
+          </span>
+
+          <h2>{structureName}</h2>
+
+          <p>
+            {selectedBone
+              ? selectedBone.ancestry.join(' / ')
+              : selectedMesh
+                ? 'Source mesh selection'
+                : 'Interactive skeletal anatomy'}
+          </p>
+        </div>
+
+        <div className="ost-viewport-status">
+          <span className="ost-status-dot" />
+          3D Prototype
+        </div>
+      </div>
+
+      <div
+        className="ost-viewport-stage"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'block',
+          overflow: 'hidden',
+          pointerEvents: 'auto',
+          zIndex: 0,
+        }}
+      >
+        <AnatomyCanvas
+          selectedStructures={selectedMesh?.meshIds || []}
+          onStructureSelect={onStructureSelect}
+          isolatedStructures={isolatedMesh}
+          focusKey={focusKey}
+          focusStructures={focusStructures}
+          onGeometryReady={onGeometryReady}
+          hiddenStructures={hiddenStructures}
+          opacity={opacity}
+          resetKey={resetKey}
+        />
+      </div>
+
+      <div
+        className="ost-viewport-tools"
+        style={{ zIndex: 5 }}
+      >
+        <ViewportTool
+          icon={Compass}
+          label="Reset camera"
+          onClick={onResetCamera}
+        />
+
+        <ViewportTool
+          icon={Focus}
+          label={
+            isolatedMesh
+              ? 'Exit isolation'
+              : 'Isolate selected structure'
+          }
+          active={Boolean(isolatedMesh)}
+          disabled={!selectedMesh && !isolatedMesh}
+          onClick={onToggleIsolation}
+        />
+
+        <ViewportTool
+          icon={EyeOff}
+          label="Hide selected structure"
+          disabled={!selectedMesh}
+          onClick={onHideSelected}
+        />
+
+        <ViewportTool
+          icon={Eye}
+          label="Reveal all structures"
+          onClick={onRevealAll}
+        />
+
+        <ViewportTool
+          icon={Layers3}
+          label="Toggle transparency"
+          active={opacity < 1}
+          onClick={() =>
+            onOpacityChange(
+              opacity === 1 ? 0.35 : 1
+            )
+          }
+        />
+
+        <ViewportTool
+          icon={Ruler}
+          label="Measurement — in development"
+          disabled
+        />
+
+        <ViewportTool
+          icon={Scissors}
+          label="Sectioning — in development"
+          disabled
+        />
+      </div>
+
+      <div
+        style={{
+          position: 'absolute',
+          right: '16px',
+          top: '105px',
+          maxWidth: '160px',
+          padding: '8px 10px',
+          color: '#DCCBE9',
+          fontSize: '10px',
+          lineHeight: 1.7,
+          background: 'rgba(36, 28, 48, 0.7)',
+          borderRadius: '8px',
+          pointerEvents: 'none',
+          zIndex: 2,
+        }}
+      >
+        <div>Drag · Rotate</div>
+        <div>Scroll / Pinch · Zoom</div>
+        <div>Right drag · Pan</div>
+        <div>Click / Tap · Select</div>
+      </div>
+
+      {selectedBone && !selectedMesh && (
+        <div
+          role="status"
+          style={{
+            position: 'absolute',
+            left: '50%',
+            bottom: '100px',
+            transform: 'translateX(-50%)',
+            width: 'max-content',
+            maxWidth: '75%',
+            padding: '10px 14px',
+            border: '1px solid rgba(220,203,233,0.3)',
+            borderRadius: '10px',
+            background: 'rgba(36,28,48,0.92)',
+            color: '#FAF8F4',
+            fontSize: '12px',
+            textAlign: 'center',
+            zIndex: 4,
+            pointerEvents: 'none',
+          }}
+        >
+          Geometry mapping for this bone is
+          awaiting verification.
+        </div>
+      )}
+
+      <div
+        className="ost-viewport-bottom"
+        style={{ zIndex: 5 }}
+      >
+        <div>
+          <span className="ost-viewport-bottom-label">
+            ACTIVE MODE
+          </span>
+          <strong>{mode.label}</strong>
+        </div>
+
+        <div>
+          <span className="ost-viewport-bottom-label">
+            SELECTION
+          </span>
+
+          <strong>
+            {isolatedMesh
+              ? 'Isolated structure'
+              : selectedMesh
+                ? 'Selected structure'
+                : selectedBone
+                  ? 'Atlas entry'
+                  : 'Full skeleton'}
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          className="ost-reset-button"
+          onClick={onReset}
+        >
+          <RotateCcw size={15} />
+          Reset workspace
+        </button>
+      </div>
+
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '70px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          fontSize: '9px',
+          color: '#C9B6D8',
+          textAlign: 'center',
+          width: '70%',
+          pointerEvents: 'none',
+          zIndex: 2,
+        }}
+      >
+        MSK Map · Z-Anatomy · BodyParts3D
+        <br />
+        Development geometry · Anatomical review pending
+      </div>
+    </section>
+  )
+}
+
+/* =========================================================
+   ANATOMICAL INFORMATION PANEL
+========================================================= */
+
+function InformationPanel({
+  selectedBone,
+  selectedMesh,
+  activeMode,
+  onClose,
+}) {
+  const mode = explorationModes.find(
+    (item) => item.id === activeMode
+  )
+
+  const hasSelection = Boolean(
+    selectedBone || selectedMesh
+  )
+
+  const structureName = selectedBone
+    ? getBoneLabel(selectedBone)
+    : selectedMesh?.name || 'Skeletal system'
+
+  return (
+    <aside
+      className="ost-information-panel"
+      aria-label="Anatomical information"
+    >
+      <div className="ost-panel-heading">
+        <div>
+          <span className="ost-panel-eyebrow">
+            ANATOMICAL INTELLIGENCE
+          </span>
+          <h2>Structure details</h2>
+        </div>
+
+        <button
+          type="button"
+          className="ost-icon-button"
+          onClick={onClose}
+          aria-label="Close information panel"
+        >
+          <X size={17} />
+        </button>
+      </div>
+
+      <div className="ost-information-scroll">
+        <div className="ost-structure-card">
+          <div className="ost-structure-icon">
+            <Bone size={30} strokeWidth={1.3} />
+          </div>
+
+          <span className="ost-panel-eyebrow">
+            {hasSelection
+              ? 'SELECTED STRUCTURE'
+              : 'CURRENT SYSTEM'}
+          </span>
+
+          <h3>{structureName}</h3>
+
+          <p>
+            {selectedBone
+              ? selectedBone.ancestry.join(' / ')
+              : selectedMesh
+                ? (selectedMesh.category || 'Unclassified source geometry')
+                : 'Axial and appendicular skeleton'}
+          </p>
+
+          <div className="ost-structure-tags">
+            <span>
+              {selectedBone
+                ? 'Individual bone'
+                : selectedMesh
+                  ? (selectedMesh.category || 'Source mesh')
+                  : '206 bones'}
+            </span>
+
+            {selectedBone?.side && (
+              <span>{selectedBone.side}</span>
+            )}
+
+            <span>Osteology</span>
+          </div>
+
+          {selectedMesh && (
+            <p
+              style={{
+                marginTop: '12px',
+                fontSize: '11px',
+                overflowWrap: 'anywhere',
+              }}
+            >
+              Geometry IDs: {selectedMesh.meshIds.join(', ')}
+            </p>
+          )}
+        </div>
+
+        <div className="ost-active-mode-card">
+          <span>ACTIVE EXPLORATION MODE</span>
+          <strong>{mode.label}</strong>
+          <p>{mode.description}</p>
+        </div>
+
+        {hasSelection ? (
+          <>
+            <div className="ost-information-heading">
+              <BookOpen size={16} />
+              <span>ANATOMICAL KNOWLEDGE</span>
+            </div>
+
+            {selectedBone ? (
+              <BoneInformation
+                boneId={selectedBone.id}
+                activeMode={activeMode}
+              />
+            ) : (
+              <div className="ost-information-content">
+                <p>
+                  This supplementary structure is not part of the
+                  standard 206-bone academic registry. Its detailed
+                  academic information is not yet available.
+                </p>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="ost-system-overview">
+            <h4>Understanding the skeleton</h4>
+
+            <p>
+              The standard adult human skeleton
+              consists of 206 bones, organised
+              into axial and appendicular
+              divisions.
+            </p>
+
+            <div className="ost-system-stat">
+              <span>Axial skeleton</span>
+              <strong>80</strong>
+            </div>
+
+            <div className="ost-system-stat">
+              <span>Appendicular skeleton</span>
+              <strong>126</strong>
+            </div>
+
+            <div className="ost-selection-guide">
+              <Crosshair size={20} />
+
+              <p>
+                Select a structure directly on the
+                3D model or through the skeletal
+                hierarchy.
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div
+          className="ost-system-overview"
+          style={{ marginTop: '16px' }}
+        >
+          <h4>Geometry provenance</h4>
+
+          <p>
+            Prototype geometry adapted by MSK Map
+            from Z-Anatomy and BodyParts3D.
+            Anatomical verification is ongoing.
+          </p>
+
+          <p>
+            Model licence:{' '}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              CC BY-SA 4.0
+            </a>
+          </p>
+
+          <p>
+            <a
+              href="https://mskmap.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              MSK Map
+            </a>
+            {' · '}
+            <a
+              href="https://github.com/LluisV/Z-Anatomy"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Z-Anatomy
+            </a>
+            {' · '}
+            <a
+              href="https://dbarchive.biosciencedbc.jp/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              BodyParts3D / DBCLS
+            </a>
+          </p>
+
+          <p>
+            <a
+              href={`${import.meta.env.BASE_URL}models/anatomy/osteology/LICENSE.md`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View model licence and attribution
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div className="ost-panel-footer">
+        <Info size={15} />
+        <span>
+          Referenced anatomical content in development
+        </span>
+      </div>
+    </aside>
+  )
+}
+
+/* =========================================================
+   WORKSPACE STATUS BAR
+========================================================= */
+
+function WorkspaceStatusBar({
+  selectedBone,
+  selectedMesh,
+  activeMode,
+  hiddenCount,
+}) {
+  return (
+    <footer className="ost-workspace-footer">
+      <div className="ost-footer-identity">
+        <span className="ost-footer-dot" />
+        <strong>Osteology Lab</strong>
+        <span>Foundation v0.3</span>
+      </div>
+
+      <div className="ost-footer-selection">
+        <span>
+          {selectedBone
+            ? getBoneLabel(selectedBone)
+            : selectedMesh?.name ||
+              'Complete skeleton'}
+        </span>
+
+        <span className="ost-footer-divider" />
+
+        <span>
+          {
+            explorationModes.find(
+              (mode) => mode.id === activeMode
+            )?.label
+          }
+        </span>
+
+        {hiddenCount > 0 && (
+          <>
+            <span className="ost-footer-divider" />
+            <span>{hiddenCount} hidden</span>
+          </>
+        )}
+      </div>
+
+      <div className="ost-footer-actions">
+        <button
+          type="button"
+          disabled
+          title="Saved views — planned"
+          aria-label="Saved views — not yet available"
+        >
+          <Bookmark size={15} />
+        </button>
+
+        <button
+          type="button"
+          disabled
+          title="Workspace settings — planned"
+          aria-label="Workspace settings — not yet available"
+        >
+          <Settings size={15} />
+        </button>
+      </div>
+    </footer>
+  )
+}
+
+/* =========================================================
+   MAIN OSTEOLOGY WORKSTATION
+========================================================= */
+
+function Osteology() {
+  const workspaceRef = useRef(null)
+
+  const [selectedId, setSelectedId] =
+    useState(null)
+
+  const [selectedMesh, setSelectedMesh] =
+    useState(null)
+
+  const [activeMode, setActiveMode] =
+    useState('explore')
+
+  const [isolatedMesh, setIsolatedMesh] =
+    useState(null)
+
+  const [hiddenStructures, setHiddenStructures] =
+    useState([])
+
+  const [opacity, setOpacity] = useState(1)
+
+  const [resetKey, setResetKey] = useState(0)
+  const [focusKey, setFocusKey] = useState(0)
+  const [focusStructures, setFocusStructures] = useState([])
+
+  function handleGeometryReady({ meshNames }) {
+    const result = validateSourceGeometry(meshNames)
+    console.info('Osteology runtime geometry validation:', result)
+    if (!result.valid) setWorkspaceNotice('Runtime geometry identifiers differ from the catalogue. See browser console.')
+  }
+
+  function focusMeshes(ids) {
+    setFocusStructures(ids)
+    setFocusKey(previous => previous + 1)
+  }
+
+  const [leftPanelOpen, setLeftPanelOpen] =
+    useState(() => window.innerWidth >= 900)
+
+  const [rightPanelOpen, setRightPanelOpen] =
+    useState(() => window.innerWidth >= 1200)
+
+  const [fullscreen, setFullscreen] =
+    useState(false)
+
+  const [workspaceNotice, setWorkspaceNotice] =
+    useState('')
+
+  const selectedBone = useMemo(
+    () =>
+      allBones.find(
+        (bone) => bone.id === selectedId
+      ) || null,
+    [selectedId]
+  )
+
+  /* Fullscreen synchronisation */
+
+  useEffect(() => {
+    function handleFullscreenChange() {
+      setFullscreen(
+        document.fullscreenElement ===
+          workspaceRef.current
+      )
+    }
+
+    document.addEventListener(
+      'fullscreenchange',
+      handleFullscreenChange
+    )
+
+    return () => {
+      document.removeEventListener(
+        'fullscreenchange',
+        handleFullscreenChange
+      )
+    }
+  }, [])
+
+  /* Responsive panel management */
+
+  useEffect(() => {
+    function handleResize() {
+      if (window.innerWidth < 900) {
+        setLeftPanelOpen(false)
+        setRightPanelOpen(false)
+      } else if (window.innerWidth < 1200) {
+        setRightPanelOpen(false)
+      }
+    }
+
+    window.addEventListener(
+      'resize',
+      handleResize
+    )
+
+    return () => {
+      window.removeEventListener(
+        'resize',
+        handleResize
+      )
+    }
+  }, [])
+
+  function openInformationPanel() {
+    setRightPanelOpen(true)
+
+    if (window.innerWidth < 900) {
+      setLeftPanelOpen(false)
+    }
+  }
+
+  /* Hierarchy-to-geometry selection */
+
+  function handleSelect(id) {
+    const bone = allBones.find(item => item.id === id)
+    if (!bone) return
+    const meshIds = getMeshIdsForBone(id)
+    setSelectedId(id)
+    setIsolatedMesh(null)
+    setSelectedMesh(meshIds.length ? { id: meshIds[0], meshIds, name: getBoneLabel(bone), category: 'standard-bone' } : null)
+    setHiddenStructures(previous => previous.filter(item => !meshIds.includes(item)))
+    if (meshIds.length) focusMeshes(meshIds)
+    openInformationPanel()
+  }
+
+  function handleStructureSelect(structure) {
+    if (!structure) {
+      setSelectedId(null)
+      setSelectedMesh(null)
+      return
+    }
+    const bone = getBoneFromMesh(structure.id)
+    const metadata = getMeshMetadata(structure.id)
+    const meshIds = bone ? getMeshIdsForBone(bone.id) : [structure.id]
+    setSelectedId(bone?.id || null)
+    setSelectedMesh({ ...structure, meshIds, name: bone ? getBoneLabel(bone) : getMeshDisplayName(structure.id), category: metadata?.category || 'Unclassified' })
+    setHiddenStructures(previous => previous.filter(item => !meshIds.includes(item)))
+    openInformationPanel()
+  }
+
+  function toggleIsolation() {
+    if (isolatedMesh) {
+      setIsolatedMesh(null)
+      resetCamera()
+      return
+    }
+    if (!selectedMesh) return
+    const ids = selectedMesh.meshIds
+    setHiddenStructures(previous => previous.filter(item => !ids.includes(item)))
+    setIsolatedMesh(ids)
+    focusMeshes(ids)
+  }
+
+  function hideSelectedStructure() {
+    if (!selectedMesh) return
+    setHiddenStructures(previous => [...new Set([...previous, ...selectedMesh.meshIds])])
+    setSelectedMesh(null)
+    setSelectedId(null)
+    setIsolatedMesh(null)
+  }
+
+  function revealAllStructures() {
+    setHiddenStructures([])
+    setIsolatedMesh(null)
+    resetCamera()
+  }
+
+  function resetCamera() {
+    setResetKey((previous) => previous + 1)
+  }
+
+  function handleReset() {
+    setSelectedId(null)
+    setSelectedMesh(null)
+    setIsolatedMesh(null)
+    setHiddenStructures([])
+    setOpacity(1)
+    setResetKey((previous) => previous + 1)
+  }
+
+  /* Panel controls */
+
+  function toggleLeftPanel() {
+    setLeftPanelOpen((previous) => !previous)
+
+    if (window.innerWidth < 900) {
+      setRightPanelOpen(false)
+    }
+  }
+
+  function toggleRightPanel() {
+    setRightPanelOpen((previous) => !previous)
+
+    if (window.innerWidth < 900) {
+      setLeftPanelOpen(false)
+    }
+  }
+
+  async function toggleFullscreen() {
+    setWorkspaceNotice('')
+
+    try {
+      if (
+        document.fullscreenElement ===
+        workspaceRef.current
+      ) {
+        await document.exitFullscreen()
+      } else if (
+        workspaceRef.current?.requestFullscreen
+      ) {
+        await workspaceRef.current.requestFullscreen()
+      } else {
+        setWorkspaceNotice(
+          'Fullscreen is not supported by this browser.'
+        )
+      }
+    } catch {
+      setWorkspaceNotice(
+        'Fullscreen could not be activated.'
+      )
+    }
+  }
+
+  return (
+    <main
+      ref={workspaceRef}
+      className="ost-workspace"
+    >
+      <WorkspaceHeader
+        leftPanelOpen={leftPanelOpen}
+        rightPanelOpen={rightPanelOpen}
+        onToggleLeft={toggleLeftPanel}
+        onToggleRight={toggleRightPanel}
+        fullscreen={fullscreen}
+        onFullscreen={toggleFullscreen}
+      />
+
+      <ModeBar
+        activeMode={activeMode}
+        onModeChange={setActiveMode}
+      />
+
+      {workspaceNotice && (
+        <div
+          className="ost-workspace-notice"
+          role="status"
+        >
+          <Info size={16} />
+
+          <span>{workspaceNotice}</span>
+
+          <button
+            type="button"
+            onClick={() =>
+              setWorkspaceNotice('')
+            }
+            aria-label="Dismiss notification"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+      <div
+        className={[
+          'ost-workspace-body',
+          leftPanelOpen ? 'has-left-panel' : '',
+          rightPanelOpen ? 'has-right-panel' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {leftPanelOpen && (
+          <SkeletalPanel
+            selectedBone={selectedBone}
+            onSelect={handleSelect}
+            onReset={handleReset}
+            onClose={() =>
+              setLeftPanelOpen(false)
+            }
+          />
+        )}
+
+        <AnatomyViewport
+          selectedBone={selectedBone}
+          selectedMesh={selectedMesh}
+          activeMode={activeMode}
+          onStructureSelect={handleStructureSelect}
+          isolatedMesh={isolatedMesh}
+          onToggleIsolation={toggleIsolation}
+          hiddenStructures={hiddenStructures}
+          onHideSelected={hideSelectedStructure}
+          onRevealAll={revealAllStructures}
+          opacity={opacity}
+          onOpacityChange={setOpacity}
+          resetKey={resetKey}
+          onResetCamera={resetCamera}
+          focusKey={focusKey}
+          focusStructures={focusStructures}
+          onGeometryReady={handleGeometryReady}
+          onReset={handleReset}
+        />
+
+        {rightPanelOpen && (
+          <InformationPanel
+            selectedBone={selectedBone}
+            selectedMesh={selectedMesh}
+            activeMode={activeMode}
+            onClose={() =>
+              setRightPanelOpen(false)
+            }
+          />
+        )}
+      </div>
+
+      <WorkspaceStatusBar
+        selectedBone={selectedBone}
+        selectedMesh={selectedMesh}
+        activeMode={activeMode}
+        hiddenCount={hiddenStructures.length}
+      />
+    </main>
+  )
+}
+
+export default Osteology

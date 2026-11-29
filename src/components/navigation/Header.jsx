@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router'
 import {
   Search,
   Menu,
@@ -24,11 +25,6 @@ function Header() {
   const finalItems = navigationItems.filter(
     (item) => ['Help & Support', 'Contact Us'].includes(item.label)
   )
-
-  const orderedItems = [
-    ...primaryItems,
-    ...finalItems,
-  ]
 
   const toggleMenu = (label) => {
     setActiveMenu((current) => current === label ? null : label)
@@ -98,8 +94,8 @@ function Header() {
     <header className="site-header">
       <div className="header-inner">
 
-        <a
-          href="/"
+        <Link
+          to="/"
           className="brand"
           aria-label="NOTAGOODPHYSIO homepage"
           onClick={closeNavigation}
@@ -110,16 +106,20 @@ function Header() {
           <span className="brand-tagline">
             EXPLORE. UNDERSTAND. REHABILITATE.
           </span>
-        </a>
+        </Link>
 
         <nav className="desktop-navigation" aria-label="Main navigation">
 
           {primaryItems.map(renderDesktopMenuItem)}
 
-          <a href="#anatomy" className="nav-link">
+          <Link
+            to="/anatomy"
+            className="nav-link"
+            onClick={closeNavigation}
+          >
             <Bone size={17} />
             Anatomy Lab
-          </a>
+          </Link>
 
           <a href="#research" className="nav-link">
             <BookOpen size={17} />
@@ -207,10 +207,10 @@ function Header() {
 
           {primaryItems.map(renderMobileMenuItem)}
 
-          <a href="#anatomy" onClick={closeNavigation}>
+          <Link to="/anatomy" onClick={closeNavigation}>
             <Bone size={19} />
             Anatomy Lab
-          </a>
+          </Link>
 
           <a href="#research" onClick={closeNavigation}>
             <BookOpen size={19} />

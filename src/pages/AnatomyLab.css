@@ -1,0 +1,1323 @@
+/* =========================================================
+   NOTAGOODPHYSIO — ANATOMY LAB
+
+   EDITORIAL ANATOMY STUDIO
+
+   Deep aubergine / Royal orchid / Warm porcelain
+   Champagne sand / Soft lavender / Pearl white
+
+   Lightweight landing page stylesheet.
+========================================================= */
+
+.anatomy-page {
+  --al-deep: #291c36;
+  --al-dark: #201529;
+  --al-plum: #49345f;
+  --al-orchid: #79549a;
+  --al-lavender: #dccbe9;
+  --al-champagne: #d6c1a5;
+  --al-porcelain: #faf7f2;
+  --al-white: #ffffff;
+  --al-text: #302638;
+  --al-muted: #766c7d;
+  --al-border: rgba(73, 52, 95, 0.14);
+
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+
+  background: var(--al-porcelain);
+  color: var(--al-text);
+  font-family: inherit;
+}
+
+.anatomy-page *,
+.anatomy-page *::before,
+.anatomy-page *::after {
+  box-sizing: border-box;
+}
+
+.anatomy-page a {
+  text-decoration: none;
+}
+
+.anatomy-page a:focus-visible {
+  outline: 3px solid #ad8dcb;
+  outline-offset: 5px;
+}
+
+.anatomy-page svg {
+  flex-shrink: 0;
+}
+
+.al-container {
+  width: min(90%, 1440px);
+  margin-inline: auto;
+}
+
+.al-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--al-orchid);
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.al-eyebrow-light {
+  color: var(--al-champagne);
+}
+
+.al-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* =========================================================
+   HERO — EDITORIAL ANATOMY STUDIO
+========================================================= */
+
+.al-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 85px 0 0;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 35%,
+      rgba(150, 106, 187, 0.22),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 10% 100%,
+      rgba(214, 193, 165, 0.07),
+      transparent 40%
+    ),
+    linear-gradient(
+      120deg,
+      #201529 0%,
+      #291c36 48%,
+      #3b294b 100%
+    );
+
+  color: var(--al-porcelain);
+}
+
+.al-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  content: '';
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black
+  );
+
+  pointer-events: none;
+}
+
+.al-hero-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+
+  gap: clamp(35px, 6vw, 100px);
+}
+
+.al-hero-content {
+  min-width: 0;
+  padding-block: 25px;
+}
+
+.al-hero-edition {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-top: 38px;
+
+  color: rgba(250, 247, 242, 0.62);
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.6px;
+  line-height: 1.8;
+}
+
+.al-hero-edition i {
+  width: 25px;
+  height: 1px;
+
+  background: rgba(214, 193, 165, 0.5);
+}
+
+.al-hero-content h1 {
+  max-width: 850px;
+
+  margin: 22px 0 28px;
+
+  color: var(--al-porcelain);
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(52px, 5.9vw, 90px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.al-hero-content h1 em {
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--al-lavender);
+  font-weight: 400;
+}
+
+.al-hero-description {
+  max-width: 570px;
+
+  margin: 0;
+
+  color: rgba(250, 247, 242, 0.78);
+
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.al-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 24px;
+  margin-top: 36px;
+}
+
+/* =========================================================
+   PRIMARY HERO ACTION
+========================================================= */
+
+.al-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 60px;
+  gap: 25px;
+  padding: 7px 7px 7px 20px;
+
+  border: 1px solid var(--al-lavender);
+  border-radius: 6px;
+
+  background: var(--al-lavender);
+  color: var(--al-deep);
+
+  font-size: 13px;
+  font-weight: 750;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.al-primary-action > span {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 4px;
+
+  background: var(--al-deep);
+  color: var(--al-porcelain);
+
+  transition: transform 0.25s ease;
+}
+
+.al-primary-action:hover {
+  transform: translateY(-4px);
+
+  background: var(--al-white);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.al-primary-action:hover > span {
+  transform: rotate(5deg);
+}
+
+.al-secondary-action {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+  min-height: 44px;
+
+  color: var(--al-champagne);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  transition: color 0.2s ease;
+}
+
+.al-secondary-action:hover {
+  color: var(--al-white);
+}
+
+.al-secondary-action svg {
+  transition: transform 0.2s ease;
+}
+
+.al-secondary-action:hover svg {
+  transform: translateX(4px);
+}
+
+.al-hero-note {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  margin-top: 38px;
+
+  color: rgba(250, 247, 242, 0.58);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.al-hero-note svg {
+  color: var(--al-champagne);
+}
+
+/* =========================================================
+   ORIGINAL HUMAN FORM ARTWORK
+========================================================= */
+
+.al-illustration {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  padding: 20px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(220, 203, 233, 0.18);
+  border-radius: 12px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(220, 203, 233, 0.06),
+      transparent 70%
+    ),
+    rgba(255, 255, 255, 0.018);
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.15),
+    inset 0 0 50px rgba(220, 203, 233, 0.025);
+}
+
+.al-illustration-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(220, 203, 233, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(220, 203, 233, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 25px 25px;
+
+  pointer-events: none;
+}
+
+.al-illustration-header,
+.al-illustration-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  color: rgba(250, 247, 242, 0.64);
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.6px;
+  line-height: 1.6;
+}
+
+.al-illustration-stage {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  margin: 18px 0;
+  padding: 10px;
+
+  border-top: 1px solid rgba(220, 203, 233, 0.12);
+  border-bottom: 1px solid rgba(220, 203, 233, 0.12);
+}
+
+.al-human-art {
+  display: block;
+
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+
+  animation: al-human-float 7s ease-in-out infinite;
+}
+
+@keyframes al-human-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.al-coordinate {
+  position: absolute;
+
+  color: rgba(214, 193, 165, 0.65);
+
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.al-coordinate-top {
+  top: 12px;
+  left: 0;
+}
+
+.al-coordinate-bottom {
+  right: 0;
+  bottom: 12px;
+}
+
+.al-hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-top: 65px;
+  padding: 20px 0;
+
+  border-top: 1px solid rgba(220, 203, 233, 0.13);
+
+  color: rgba(250, 247, 242, 0.48);
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.4px;
+}
+
+/* =========================================================
+   FOUR WORKSPACES SECTION
+========================================================= */
+
+.al-workspaces {
+  padding: 95px 0 100px;
+
+  scroll-margin-top: 100px;
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(214, 193, 165, 0.18),
+      transparent 45%
+    ),
+    var(--al-porcelain);
+}
+
+.al-section-heading {
+  display: grid;
+  grid-template-columns: 1fr 0.6fr;
+  align-items: end;
+
+  gap: 50px;
+  margin-bottom: 45px;
+}
+
+.al-section-heading h2 {
+  margin: 17px 0 0;
+
+  color: var(--al-deep);
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(39px, 4.6vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.al-section-heading h2 em {
+  display: block;
+
+  color: var(--al-orchid);
+  font-weight: 400;
+}
+
+.al-section-heading > p {
+  max-width: 430px;
+  margin: 0;
+
+  color: var(--al-muted);
+
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.al-workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+/* =========================================================
+   SHARED WORKSPACE CARD
+========================================================= */
+
+.al-workspace-card {
+  --card-bg: #ffffff;
+  --card-text: #302638;
+  --card-muted: #766c7d;
+  --card-accent: #79549a;
+  --card-border: rgba(73, 52, 95, 0.15);
+  --card-icon-bg: rgba(121, 84, 154, 0.08);
+  --card-watermark: rgba(121, 84, 154, 0.06);
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 365px;
+  padding: 30px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+
+  background: var(--card-bg);
+  color: var(--card-text);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.al-workspace-card::before {
+  position: absolute;
+  z-index: -1;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  content: '';
+
+  background: var(--card-accent);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.3s ease;
+}
+
+.al-workspace-card:hover {
+  transform: translateY(-6px);
+
+  border-color: var(--card-accent);
+
+  box-shadow:
+    0 22px 45px rgba(41, 28, 54, 0.11);
+}
+
+.al-workspace-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   INDIVIDUAL CARD COLOUR IDENTITIES
+========================================================= */
+
+.al-card-dashboard {
+  --card-bg: #f0e8db;
+  --card-text: #392e32;
+  --card-muted: #76675e;
+  --card-accent: #93775d;
+  --card-border: rgba(147, 119, 93, 0.22);
+  --card-icon-bg: rgba(147, 119, 93, 0.09);
+  --card-watermark: rgba(147, 119, 93, 0.09);
+}
+
+.al-card-explorer {
+  --card-bg: #49345f;
+  --card-text: #faf7f2;
+  --card-muted: #ded2e7;
+  --card-accent: #dccbe9;
+  --card-border: rgba(220, 203, 233, 0.23);
+  --card-icon-bg: rgba(220, 203, 233, 0.1);
+  --card-watermark: rgba(220, 203, 233, 0.09);
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(220, 203, 233, 0.14),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #30213f,
+      #49345f 65%,
+      #61457a
+    );
+}
+
+.al-card-modules {
+  --card-bg: #eee6f4;
+  --card-text: #49345f;
+  --card-muted: #776487;
+  --card-accent: #79549a;
+  --card-border: rgba(121, 84, 154, 0.18);
+  --card-icon-bg: rgba(121, 84, 154, 0.08);
+  --card-watermark: rgba(121, 84, 154, 0.07);
+}
+
+.al-card-clinical {
+  --card-bg: #eaece4;
+  --card-text: #344039;
+  --card-muted: #667268;
+  --card-accent: #627969;
+  --card-border: rgba(98, 121, 105, 0.2);
+  --card-icon-bg: rgba(98, 121, 105, 0.09);
+  --card-watermark: rgba(98, 121, 105, 0.08);
+}
+
+.al-card-featured::before {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.al-card-top {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.al-card-index {
+  color: var(--card-accent);
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
+}
+
+.al-card-icon {
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+
+  background: var(--card-icon-bg);
+  color: var(--card-accent);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.al-workspace-card:hover .al-card-icon {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.al-card-watermark {
+  position: absolute;
+  z-index: -1;
+
+  top: 55px;
+  right: -35px;
+
+  color: var(--card-watermark);
+
+  transform: rotate(-13deg);
+
+  pointer-events: none;
+
+  transition: transform 0.5s ease;
+}
+
+.al-workspace-card:hover .al-card-watermark {
+  transform: rotate(-5deg) scale(1.08);
+}
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.al-card-content {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+
+  padding: 25px 0 28px;
+}
+
+.al-card-category {
+  display: block;
+
+  color: var(--card-accent);
+
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  line-height: 1.6;
+}
+
+.al-card-content h3 {
+  max-width: 470px;
+
+  margin: 13px 0 15px;
+
+  color: var(--card-text);
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.al-card-content p {
+  max-width: 480px;
+  margin: 0;
+
+  color: var(--card-muted);
+
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.al-card-features {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.al-card-features > span {
+  padding: 7px 10px;
+
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+
+  color: var(--card-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   CARD FOOTER
+========================================================= */
+
+.al-card-footer {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  padding-top: 17px;
+
+  border-top: 1px solid var(--card-border);
+
+  color: var(--card-accent);
+}
+
+.al-card-footer > span {
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.al-card-arrow {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.al-workspace-card:hover .al-card-arrow {
+  transform: rotate(5deg);
+
+  background: var(--card-accent);
+  color: var(--card-bg);
+}
+
+/* =========================================================
+   EDUCATIONAL MISSION
+========================================================= */
+
+.al-mission {
+  padding: 0 0 75px;
+
+  background: var(--al-porcelain);
+}
+
+.al-mission-inner {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns: 85px 1fr auto;
+  align-items: center;
+
+  gap: 30px;
+  padding: 35px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--al-border);
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #f0e8dc,
+      #f7f1e9
+    );
+}
+
+.al-mission-inner::after {
+  position: absolute;
+  z-index: -1;
+
+  top: -100px;
+  right: -70px;
+
+  width: 350px;
+  height: 350px;
+
+  content: '';
+
+  border: 1px solid rgba(121, 84, 154, 0.09);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 30px rgba(121, 84, 154, 0.025),
+    0 0 0 60px rgba(121, 84, 154, 0.018);
+}
+
+.al-mission-icon {
+  display: grid;
+  place-items: center;
+
+  width: 85px;
+  height: 85px;
+
+  border: 1px solid var(--al-border);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--al-orchid);
+}
+
+.al-mission-content h2 {
+  margin: 10px 0;
+
+  color: var(--al-deep);
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.al-mission-content p {
+  max-width: 750px;
+  margin: 0;
+
+  color: var(--al-muted);
+
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.al-mission-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--al-orchid);
+}
+
+.al-mission-signature > span {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 48px;
+  letter-spacing: -3px;
+}
+
+.al-mission-signature small {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================================
+   LIGHTWEIGHT FOOTER
+========================================================= */
+
+.al-footer {
+  padding: 26px 0;
+
+  border-top: 1px solid var(--al-border);
+
+  background: var(--al-porcelain);
+}
+
+.al-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+}
+
+.al-footer-brand {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.al-footer-brand > span {
+  color: var(--al-deep);
+
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.al-footer-brand strong {
+  color: var(--al-orchid);
+}
+
+.al-footer-brand small {
+  color: var(--al-muted);
+
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 2px;
+}
+
+.al-footer-inner > p {
+  margin: 0;
+
+  color: var(--al-plum);
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.al-footer-edition {
+  color: var(--al-muted);
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.3px;
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL DESKTOPS
+========================================================= */
+
+@media (max-width: 1150px) {
+  .al-hero-layout {
+    gap: 35px;
+  }
+
+  .al-hero-content h1 {
+    font-size: clamp(48px, 5.9vw, 72px);
+  }
+
+  .al-hero-actions {
+    gap: 15px;
+  }
+
+  .al-workspace-card {
+    min-height: 350px;
+    padding: 26px;
+  }
+
+  .al-mission-inner {
+    grid-template-columns: 70px 1fr;
+  }
+
+  .al-mission-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .al-mission-signature {
+    display: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETS
+========================================================= */
+
+@media (max-width: 850px) {
+  .al-hero {
+    padding-top: 50px;
+  }
+
+  .al-hero-layout {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+  }
+
+  .al-hero-content {
+    max-width: 720px;
+    padding-block: 10px;
+  }
+
+  .al-hero-content h1 {
+    font-size: clamp(50px, 9vw, 76px);
+  }
+
+  .al-illustration {
+    width: 100%;
+    max-width: 520px;
+
+    margin-inline: auto;
+  }
+
+  .al-human-art {
+    max-width: 300px;
+  }
+
+  .al-hero-bottom {
+    margin-top: 40px;
+  }
+
+  .al-section-heading {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .al-workspaces {
+    padding: 65px 0;
+  }
+
+  .al-workspace-grid {
+    gap: 16px;
+  }
+
+  .al-workspace-card {
+    min-height: 360px;
+    padding: 23px;
+  }
+
+  .al-card-content h3 {
+    font-size: 31px;
+  }
+
+  .al-card-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .al-card-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .al-mission {
+    padding-bottom: 55px;
+  }
+
+  .al-footer-inner {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 560px) {
+  .al-container {
+    width: calc(100% - 36px);
+  }
+
+  .al-hero {
+    padding-top: 35px;
+  }
+
+  .al-hero-content {
+    padding-block: 5px;
+  }
+
+  .al-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .al-hero-edition {
+    gap: 8px;
+    margin-top: 25px;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .al-hero-content h1 {
+    margin: 20px 0 22px;
+
+    font-size: clamp(42px, 11vw, 59px);
+    letter-spacing: -0.05em;
+  }
+
+  .al-hero-description {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .al-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .al-primary-action {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .al-secondary-action {
+    font-size: 12px;
+  }
+
+  .al-hero-note {
+    margin-top: 22px;
+
+    font-size: 10px;
+  }
+
+  .al-illustration {
+    padding: 13px;
+  }
+
+  .al-human-art {
+    max-width: 250px;
+  }
+
+  .al-illustration-header,
+  .al-illustration-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .al-hero-bottom {
+    gap: 12px;
+    margin-top: 30px;
+
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .al-workspaces {
+    padding: 45px 0;
+  }
+
+  .al-section-heading h2 {
+    font-size: 40px;
+  }
+
+  .al-section-heading > p {
+    font-size: 13px;
+  }
+
+  .al-workspace-grid {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .al-workspace-card {
+    min-height: 320px;
+    padding: 23px;
+  }
+
+  .al-card-content {
+    padding: 22px 0;
+  }
+
+  .al-card-content h3 {
+    font-size: 33px;
+  }
+
+  .al-card-content p {
+    font-size: 13px;
+  }
+
+  .al-card-features {
+    margin-top: 18px;
+  }
+
+  .al-mission {
+    padding-bottom: 40px;
+  }
+
+  .al-mission-inner {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .al-mission-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .al-mission-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .al-mission-content h2 {
+    font-size: 29px;
+  }
+
+  .al-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+  }
+}
+
+/* =========================================================
+   TOUCH DEVICE OPTIMISATION
+========================================================= */
+
+@media (hover: none) {
+  .al-workspace-card:hover,
+  .al-primary-action:hover {
+    transform: none;
+  }
+
+  .al-workspace-card:hover .al-card-icon,
+  .al-workspace-card:hover .al-card-watermark,
+  .al-workspace-card:hover .al-card-arrow {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .anatomy-page *,
+  .anatomy-page *::before,
+  .anatomy-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
