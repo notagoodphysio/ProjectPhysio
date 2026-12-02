@@ -383,7 +383,7 @@ export function registerBoneLoader(
 ========================================================= */
 
 const discoveredRecordFiles =
-  typeof import.meta.glob === 'function'
+  typeof import.meta.env !== 'undefined'
     ? import.meta.glob(
         './bones/**/*.bone.js'
       )

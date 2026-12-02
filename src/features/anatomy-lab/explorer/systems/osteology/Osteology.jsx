@@ -11,6 +11,31 @@ import { Link } from 'react-router'
 import AnatomyCanvas from '../../engine/AnatomyCanvas'
 import BoneInformation from './components/BoneInformation'
 
+import LandmarkCaptureTool from '../../engine/landmarks/LandmarkCaptureTool.jsx'
+
+import {
+  createDraftCollection,
+  createLandmarkDraft,
+  upsertLandmarkDraft,
+  getLandmarkDraft,
+  getContextLandmarkDrafts,
+  updateLandmarkDraftMetadata,
+  removeLandmarkDraft,
+  clearContextLandmarkDrafts,
+  hasUnsavedLandmarkDrafts,
+  getLandmarkDraftProgress,
+  prepareLandmarkDraftBatch,
+} from '../../engine/landmarks/landmarkDraftManager.js'
+
+import {
+  registerLandmark,
+  getAllLandmarkRegistrations,
+} from '../../engine/landmarks/landmarkRegistry.js'
+
+import {
+  loadBoneContext,
+} from './data/boneRegistry.js'
+
 import './Osteology.css'
 import { getMeshIdsForBone, getBoneIdFromMesh, getMeshMetadata, getMeshDisplayName, validateHierarchy, validateSourceGeometry } from './skeletalMapping'
 
@@ -57,6 +82,17 @@ import {
 /* =========================================================
    EXPLORATION MODES
 ========================================================= */
+
+const LANDMARK_DEVELOPMENT_ENABLED =
+  import.meta.env.DEV
+
+const OSTEOLOGY_LANDMARK_ASSET = Object.freeze({
+  id: 'mskmap-osteology-skeleton',
+  version: 'sha256:ace5c3f298b34abfdef820d3a80da4571c564f58cd8ec3ad5b7bb9a0dedf51ff',
+  units: 'm',
+})
+
+const EMPTY_LANDMARK_ITEMS = Object.freeze([])
 
 const explorationModes = [
   {
@@ -939,6 +975,15 @@ function AnatomyViewport({
   focusStructures,
   onGeometryReady,
   onReset,
+
+  landmarkRegistrations,
+  landmarkCaptureEnabled,
+  landmarkDraftGeometry,
+  landmarkDrafts,
+  activeDraftLandmarkId,
+  selectedLandmarkKey,
+  onLandmarkCapture,
+  onLandmarkSelect,
 }) {
   const mode = explorationModes.find(
     (item) => item.id === activeMode
@@ -997,6 +1042,60 @@ function AnatomyViewport({
           hiddenStructures={hiddenStructures}
           opacity={opacity}
           resetKey={resetKey}
+
+          landmarkRegistrations={
+            landmarkRegistrations
+          }
+
+          landmarkAssetId={
+            OSTEOLOGY_LANDMARK_ASSET.id
+          }
+
+          landmarkAssetVersion={
+            OSTEOLOGY_LANDMARK_ASSET.version
+          }
+
+          landmarkUnits={
+            OSTEOLOGY_LANDMARK_ASSET.units
+          }
+
+          landmarksEnabled={
+            activeMode === 'landmarks'
+          }
+
+          landmarkCaptureEnabled={
+            landmarkCaptureEnabled
+          }
+
+          landmarkDraftGeometry={
+            landmarkDraftGeometry
+          }
+
+          landmarkDrafts={landmarkDrafts}
+
+          activeDraftLandmarkId={
+            activeDraftLandmarkId
+          }
+
+          selectedLandmarkKey={
+            selectedLandmarkKey
+          }
+
+          showLandmarkLabels={true}
+
+          showLandmarkReviewStatus={true}
+
+          verifiedLandmarksOnly={
+            !LANDMARK_DEVELOPMENT_ENABLED
+          }
+
+          onLandmarkCapture={
+            onLandmarkCapture
+          }
+
+          onLandmarkSelect={
+            onLandmarkSelect
+          }
         />
       </div>
 
@@ -1078,7 +1177,11 @@ function AnatomyViewport({
         <div>Drag · Rotate</div>
         <div>Scroll / Pinch · Zoom</div>
         <div>Right drag · Pan</div>
-        <div>Click / Tap · Select</div>
+        <div>
+          {landmarkCaptureEnabled
+            ? 'Click / Tap · Position draft'
+            : 'Click / Tap · Select'}
+        </div>
       </div>
 
       {selectedBone && !selectedMesh && (
@@ -1175,6 +1278,21 @@ function InformationPanel({
   selectedMesh,
   activeMode,
   onClose,
+
+  landmarkContext,
+  landmarkContextStatus,
+  landmarkCaptureOpen,
+  landmarkCaptureEnabled,
+  capturedLandmarkGeometry,
+  landmarkRegistrations,
+  activeDraftLandmarkId,
+  onDraftLandmarkChange,
+
+  onOpenLandmarkCapture,
+  onCloseLandmarkCapture,
+  onLandmarkCaptureModeChange,
+  onClearLandmarkCapture,
+  onSaveLandmarkRegistration,
 }) {
   const mode = explorationModes.find(
     (item) => item.id === activeMode
@@ -1267,6 +1385,170 @@ function InformationPanel({
           <strong>{mode.label}</strong>
           <p>{mode.description}</p>
         </div>
+
+        {LANDMARK_DEVELOPMENT_ENABLED &&
+          activeMode === 'landmarks' &&
+          selectedBone && (
+            <div
+              style={{
+                display: 'grid',
+                gap: '12px',
+                marginTop: '16px',
+                marginBottom: '16px',
+                minWidth: 0,
+              }}
+            >
+              {!landmarkCaptureOpen && (
+                <button
+                  type="button"
+                  onClick={onOpenLandmarkCapture}
+                  disabled={
+                    landmarkContextStatus !== 'ready' ||
+                    !landmarkContext?.record?.landmarks?.length
+                  }
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    minHeight: '44px',
+                    padding: '10px 14px',
+                    border: '1px solid #70518D',
+                    borderRadius: '9px',
+                    background: '#70518D',
+                    color: '#FFFFFF',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor:
+                      landmarkContextStatus === 'ready' &&
+                      landmarkContext?.record?.landmarks?.length
+                        ? 'pointer'
+                        : 'not-allowed',
+                    opacity:
+                      landmarkContextStatus === 'ready' &&
+                      landmarkContext?.record?.landmarks?.length
+                        ? 1
+                        : 0.5,
+                  }}
+                >
+                  <Crosshair size={17} />
+                  Open landmark registration
+                </button>
+              )}
+
+              {landmarkContextStatus === 'loading' && (
+                <p
+                  role="status"
+                  style={{
+                    fontSize: '12px',
+                    color: '#70518D',
+                  }}
+                >
+                  Loading academic landmarks...
+                </p>
+              )}
+
+              {landmarkContextStatus === 'unavailable' && (
+                <p
+                  style={{
+                    fontSize: '12px',
+                    color: '#82788B',
+                  }}
+                >
+                  Academic landmark records are not
+                  available for this structure yet.
+                </p>
+              )}
+
+              {landmarkContextStatus === 'error' && (
+                <p role="alert">
+                  Unable to load academic landmarks.
+                </p>
+              )}
+
+              <LandmarkCaptureTool
+                key={selectedBone.id}
+
+                open={landmarkCaptureOpen}
+
+                system="osteology"
+
+                structureId={selectedBone.id}
+
+                structureName={
+                  getBoneLabel(selectedBone)
+                }
+
+                academicId={
+                  landmarkContext?.academicEntry?.id ||
+                  null
+                }
+
+                side={
+                  selectedBone.side?.toLowerCase() ||
+                  null
+                }
+
+                landmarks={
+                  landmarkContext?.record?.landmarks ||
+                  EMPTY_LANDMARK_ITEMS
+                }
+
+                allowedMeshIds={
+                  selectedMesh?.meshIds ||
+                  EMPTY_LANDMARK_ITEMS
+                }
+
+                assetId={
+                  OSTEOLOGY_LANDMARK_ASSET.id
+                }
+
+                assetVersion={
+                  OSTEOLOGY_LANDMARK_ASSET.version
+                }
+
+                units={
+                  OSTEOLOGY_LANDMARK_ASSET.units
+                }
+
+                captureEnabled={
+                  landmarkCaptureEnabled
+                }
+
+                capturedGeometry={
+                  capturedLandmarkGeometry
+                }
+
+                selectedLandmarkId={
+                  activeDraftLandmarkId
+                }
+
+                onSelectedLandmarkChange={
+                  onDraftLandmarkChange
+                }
+
+                existingRegistrations={
+                  landmarkRegistrations
+                }
+
+                onCaptureModeChange={
+                  onLandmarkCaptureModeChange
+                }
+
+                onClearCapture={
+                  onClearLandmarkCapture
+                }
+
+                onSaveRegistration={
+                  onSaveLandmarkRegistration
+                }
+
+                onClose={
+                  onCloseLandmarkCapture
+                }
+              />
+            </div>
+          )}
 
         {hasSelection ? (
           <>
@@ -1477,6 +1759,33 @@ function Osteology() {
   const [activeMode, setActiveMode] =
     useState('explore')
 
+  const [landmarkCaptureOpen, setLandmarkCaptureOpen] =
+    useState(false)
+
+  const [landmarkCaptureEnabled, setLandmarkCaptureEnabled] =
+    useState(false)
+
+
+  // Independent landmark drafts.
+
+  const [landmarkDrafts, setLandmarkDrafts] =
+    useState(createDraftCollection)
+
+  const [activeDraftLandmarkId, setActiveDraftLandmarkId] =
+    useState('')
+
+  const [landmarkContext, setLandmarkContext] =
+    useState(null)
+
+  const [landmarkContextStatus, setLandmarkContextStatus] =
+    useState('idle')
+
+  const [landmarkRegistrations, setLandmarkRegistrations] =
+    useState(() => getAllLandmarkRegistrations())
+
+  const [selectedLandmarkKey, setSelectedLandmarkKey] =
+    useState(null)
+
   const [isolatedMesh, setIsolatedMesh] =
     useState(null)
 
@@ -1519,6 +1828,493 @@ function Osteology() {
       ) || null,
     [selectedId]
   )
+
+  /* =====================================================
+     MULTI-LANDMARK DRAFT FOUNDATION
+  ===================================================== */
+
+  const landmarkDraftContext = useMemo(
+    () => ({
+      system: 'osteology',
+      structureId: selectedId,
+      academicId:
+        landmarkContext?.academicEntry?.id || null,
+      assetId: OSTEOLOGY_LANDMARK_ASSET.id,
+      assetVersion: OSTEOLOGY_LANDMARK_ASSET.version,
+    }),
+    [selectedId, landmarkContext]
+  )
+
+  const currentLandmarkDrafts = useMemo(
+    () => {
+      if (!selectedId) return EMPTY_LANDMARK_ITEMS
+
+      return getContextLandmarkDrafts(
+        landmarkDrafts,
+        landmarkDraftContext
+      )
+    },
+    [
+      landmarkDrafts,
+      landmarkDraftContext,
+      selectedId,
+    ]
+  )
+
+  const activeLandmarkDraft = useMemo(
+    () => {
+      if (!selectedId || !activeDraftLandmarkId) {
+        return null
+      }
+
+      return getLandmarkDraft(
+        landmarkDrafts,
+        {
+          ...landmarkDraftContext,
+          landmarkId: activeDraftLandmarkId,
+        }
+      )
+    },
+    [
+      landmarkDrafts,
+      landmarkDraftContext,
+      activeDraftLandmarkId,
+      selectedId,
+    ]
+  )
+
+  const capturedLandmarkGeometry =
+    activeLandmarkDraft?.geometry || null
+
+  const hasPendingLandmarkDrafts =
+    currentLandmarkDrafts.length > 0
+
+  const landmarkDraftProgress = useMemo(
+    () => {
+      if (!selectedId) return null
+
+      return getLandmarkDraftProgress({
+        landmarks:
+          landmarkContext?.record?.landmarks ||
+          EMPTY_LANDMARK_ITEMS,
+        collection: landmarkDrafts,
+        registrations: landmarkRegistrations,
+        context: landmarkDraftContext,
+      })
+    },
+    [
+      selectedId,
+      landmarkContext,
+      landmarkDrafts,
+      landmarkRegistrations,
+      landmarkDraftContext,
+    ]
+  )
+
+  /* Academic landmark context */
+
+  useEffect(() => {
+    let cancelled = false
+
+    setLandmarkContext(null)
+    setActiveDraftLandmarkId('')
+    setLandmarkCaptureOpen(false)
+    setLandmarkCaptureEnabled(false)
+    setSelectedLandmarkKey(null)
+
+    if (
+      !LANDMARK_DEVELOPMENT_ENABLED ||
+      !selectedId ||
+      activeMode !== 'landmarks'
+    ) {
+      setLandmarkContextStatus('idle')
+      return
+    }
+
+    setLandmarkContextStatus('loading')
+
+    loadBoneContext(selectedId)
+      .then(context => {
+        if (cancelled) return
+
+        setLandmarkContext(context)
+
+        setLandmarkContextStatus(
+          context?.record?.landmarks?.length
+            ? 'ready'
+            : 'unavailable'
+        )
+      })
+      .catch(error => {
+        if (cancelled) return
+
+        console.error(
+          'Landmark context loading failed:',
+          error
+        )
+
+        setLandmarkContextStatus('error')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [selectedId, activeMode])
+
+  useEffect(() => {
+    if (!rightPanelOpen) {
+      setLandmarkCaptureOpen(false)
+      setLandmarkCaptureEnabled(false)
+    }
+  }, [rightPanelOpen])
+
+  function closeLandmarkCapture() {
+    setLandmarkCaptureOpen(false)
+    setLandmarkCaptureEnabled(false)
+  }
+
+  function clearLandmarkCapture() {
+    setLandmarkCaptureEnabled(false)
+
+    if (!activeLandmarkDraft) return
+
+    const key = activeLandmarkDraft.key
+
+    setLandmarkDrafts(previous => {
+      const result = removeLandmarkDraft(
+        previous,
+        key
+      )
+
+      return result.success
+        ? result.collection
+        : previous
+    })
+
+    setWorkspaceNotice(
+      'Selected landmark draft discarded.'
+    )
+  }
+
+  function handleDraftLandmarkChange(landmarkId) {
+    if (landmarkId === activeDraftLandmarkId) {
+      return
+    }
+
+    if (
+      landmarkId &&
+      !landmarkContext?.record?.landmarks?.some(
+        item => item.id === landmarkId
+      )
+    ) {
+      return
+    }
+
+    setLandmarkCaptureEnabled(false)
+    setActiveDraftLandmarkId(landmarkId)
+
+    const draft = landmarkId
+      ? getLandmarkDraft(
+          landmarkDrafts,
+          {
+            ...landmarkDraftContext,
+            landmarkId,
+          }
+        )
+      : null
+
+    setWorkspaceNotice(
+      draft
+        ? 'Existing landmark draft restored.'
+        : ''
+    )
+  }
+
+  function openLandmarkCapture() {
+    if (
+      !LANDMARK_DEVELOPMENT_ENABLED ||
+      activeMode !== 'landmarks' ||
+      !selectedBone ||
+      !selectedMesh?.meshIds?.length ||
+      landmarkContextStatus !== 'ready' ||
+      landmarkContext?.instance?.id !== selectedId
+    ) {
+      return
+    }
+
+    const meshIds = selectedMesh.meshIds
+
+    setHiddenStructures(previous =>
+      previous.filter(id => !meshIds.includes(id))
+    )
+
+    setIsolatedMesh(meshIds)
+    setOpacity(1)
+
+    focusMeshes(meshIds)
+
+    setActiveDraftLandmarkId('')
+    setLandmarkCaptureEnabled(false)
+    setLandmarkCaptureOpen(true)
+  }
+
+  function handleLandmarkCaptureModeChange(enabled) {
+    if (!enabled) {
+      setLandmarkCaptureEnabled(false)
+
+      if (capturedLandmarkGeometry) {
+        setWorkspaceNotice(
+          'Capture finished. Review the draft coordinates before registration.'
+        )
+      } else {
+        setWorkspaceNotice('')
+      }
+
+      return
+    }
+
+    if (
+      !LANDMARK_DEVELOPMENT_ENABLED ||
+      !landmarkCaptureOpen ||
+      !rightPanelOpen ||
+      activeMode !== 'landmarks' ||
+      !selectedBone ||
+      !selectedMesh?.meshIds?.length
+    ) {
+      return
+    }
+
+    const meshIds = selectedMesh.meshIds
+
+    setHiddenStructures(previous =>
+      previous.filter(id => !meshIds.includes(id))
+    )
+
+    setIsolatedMesh(meshIds)
+    setOpacity(1)
+
+    // Preserve the current draft until
+    // another valid surface point is captured.
+
+    setLandmarkCaptureEnabled(true)
+
+    setWorkspaceNotice(
+      'Surface capture active. Click or tap the bone to position the draft.'
+    )
+  }
+
+  function handleLandmarkCapture(payload) {
+    if (
+      !LANDMARK_DEVELOPMENT_ENABLED ||
+      !landmarkCaptureOpen ||
+      !landmarkCaptureEnabled ||
+      activeMode !== 'landmarks'
+    ) {
+      return
+    }
+
+    const geometry = payload?.geometry
+
+    if (
+      !geometry ||
+      !selectedMesh?.meshIds?.includes(
+        geometry.meshId
+      ) ||
+      geometry.assetId !==
+        OSTEOLOGY_LANDMARK_ASSET.id ||
+      geometry.assetVersion !==
+        OSTEOLOGY_LANDMARK_ASSET.version ||
+      geometry.units !==
+        OSTEOLOGY_LANDMARK_ASSET.units ||
+      geometry.coordinateSpace !== 'mesh-local' ||
+      !Array.isArray(geometry.position) ||
+      geometry.position.length !== 3 ||
+      !geometry.position.every(Number.isFinite)
+    ) {
+      setWorkspaceNotice(
+        'Capture rejected: select a valid surface on the active bone.'
+      )
+
+      return
+    }
+
+    const landmark =
+      landmarkContext?.record?.landmarks?.find(
+        item => item.id === activeDraftLandmarkId
+      )
+
+    if (
+      !landmark ||
+      landmarkContext?.instance?.id !== selectedId
+    ) {
+      setWorkspaceNotice(
+        'Select a valid anatomical landmark before capturing coordinates.'
+      )
+      return
+    }
+
+    const alreadyRegistered =
+      landmarkRegistrations.some(record =>
+        record.system === 'osteology' &&
+        record.structureId === selectedId &&
+        record.landmarkId === landmark.id &&
+        record.geometry?.assetId ===
+          OSTEOLOGY_LANDMARK_ASSET.id &&
+        record.geometry?.assetVersion ===
+          OSTEOLOGY_LANDMARK_ASSET.version
+      )
+
+    if (alreadyRegistered) {
+      setWorkspaceNotice(
+        'This landmark already has a registration.'
+      )
+      return
+    }
+
+    const result = createLandmarkDraft({
+      ...landmarkDraftContext,
+      landmarkId: landmark.id,
+      name: landmark.name,
+      region: landmark.region || null,
+      side: landmarkContext?.instance?.side || null,
+      units: OSTEOLOGY_LANDMARK_ASSET.units,
+      geometry,
+      registeredBy:
+        activeLandmarkDraft?.registeredBy || '',
+      notes:
+        activeLandmarkDraft?.notes || '',
+    })
+
+    if (!result.success) {
+      setWorkspaceNotice(
+        result.errors.join(' ')
+      )
+      return
+    }
+
+    const allowedMeshIds = selectedMesh.meshIds
+
+    setLandmarkDrafts(previous => {
+      const existing = getLandmarkDraft(
+        previous,
+        result.draft.key
+      )
+
+      const update = upsertLandmarkDraft(
+        previous,
+        {
+          ...result.draft,
+          registeredBy:
+            existing?.registeredBy ||
+            result.draft.registeredBy,
+          notes:
+            existing?.notes ||
+            result.draft.notes,
+        },
+        { allowedMeshIds }
+      )
+
+      return update.success
+        ? update.collection
+        : previous
+    })
+
+    setWorkspaceNotice(
+      'Draft surface captured. Select another point to reposition it, or finish capture.'
+    )
+  }
+
+  function handleSaveLandmarkRegistration(record) {
+    if (
+      !LANDMARK_DEVELOPMENT_ENABLED ||
+      !landmarkCaptureOpen ||
+      activeMode !== 'landmarks' ||
+      landmarkCaptureEnabled ||
+      record?.structureId !== selectedId ||
+      record?.landmarkId !== activeDraftLandmarkId ||
+      !activeLandmarkDraft ||
+      record?.academicId !== landmarkContext?.academicEntry?.id ||
+      !landmarkContext?.record?.landmarks?.some(
+        item => item.id === record?.landmarkId
+      ) ||
+      !selectedMesh?.meshIds?.includes(
+        record?.geometry?.meshId
+      ) ||
+      record?.geometry?.assetId !==
+        OSTEOLOGY_LANDMARK_ASSET.id ||
+      record?.geometry?.assetVersion !==
+        OSTEOLOGY_LANDMARK_ASSET.version ||
+      record?.geometry?.units !==
+        OSTEOLOGY_LANDMARK_ASSET.units ||
+      !capturedLandmarkGeometry ||
+      JSON.stringify(record.geometry.position) !==
+        JSON.stringify(capturedLandmarkGeometry.position)
+    ) {
+      return {
+        success: false,
+        errors: [
+          'Registration does not match the active capture context.',
+        ],
+      }
+    }
+
+    const result = registerLandmark(record)
+
+    if (result.success) {
+      const savedDraftKey =
+        activeLandmarkDraft.key
+
+      setLandmarkDrafts(previous => {
+        const removal = removeLandmarkDraft(
+          previous,
+          savedDraftKey
+        )
+
+        return removal.success
+          ? removal.collection
+          : previous
+      })
+
+      setLandmarkCaptureEnabled(false)
+
+      setLandmarkRegistrations(
+        getAllLandmarkRegistrations()
+      )
+
+      setSelectedLandmarkKey(result.key)
+
+      setWorkspaceNotice(
+        'Landmark registered for this session. Anatomical review pending.'
+      )
+    }
+
+    return result
+  }
+
+  function handleLandmarkSelect(landmark) {
+    setSelectedLandmarkKey(
+      landmark?.key || null
+    )
+
+    if (landmark) {
+      setWorkspaceNotice(
+        `${landmark.name} - ${
+          landmark.verified
+            ? 'Anatomically verified'
+            : 'Anatomical review pending'
+        }`
+      )
+    }
+  }
+
+  function handleModeChange(mode) {
+    if (mode === activeMode) return
+
+
+    closeLandmarkCapture()
+    setSelectedLandmarkKey(null)
+    setActiveMode(mode)
+  }
 
   /* Fullscreen synchronisation */
 
@@ -1581,6 +2377,21 @@ function Osteology() {
   function handleSelect(id) {
     const bone = allBones.find(item => item.id === id)
     if (!bone) return
+
+    if (
+      landmarkCaptureOpen &&
+      activeMode === 'landmarks'
+    ) {
+      if (id === selectedId) {
+        openInformationPanel()
+        return
+      }
+
+
+    }
+
+    closeLandmarkCapture()
+    setSelectedLandmarkKey(null)
     const meshIds = getMeshIdsForBone(id)
     setSelectedId(id)
     setIsolatedMesh(null)
@@ -1591,6 +2402,28 @@ function Osteology() {
   }
 
   function handleStructureSelect(structure) {
+    // Clicking the current bone or empty
+    // viewport must not discard an active draft.
+
+    if (
+      landmarkCaptureOpen &&
+      activeMode === 'landmarks'
+    ) {
+      if (
+        !structure ||
+        selectedMesh?.meshIds?.includes(
+          structure.id
+        )
+      ) {
+        return
+      }
+
+
+    }
+
+    closeLandmarkCapture()
+    setSelectedLandmarkKey(null)
+
     if (!structure) {
       setSelectedId(null)
       setSelectedMesh(null)
@@ -1606,6 +2439,8 @@ function Osteology() {
   }
 
   function toggleIsolation() {
+    closeLandmarkCapture()
+
     if (isolatedMesh) {
       setIsolatedMesh(null)
       resetCamera()
@@ -1620,6 +2455,9 @@ function Osteology() {
 
   function hideSelectedStructure() {
     if (!selectedMesh) return
+
+    closeLandmarkCapture()
+    setSelectedLandmarkKey(null)
     setHiddenStructures(previous => [...new Set([...previous, ...selectedMesh.meshIds])])
     setSelectedMesh(null)
     setSelectedId(null)
@@ -1627,6 +2465,7 @@ function Osteology() {
   }
 
   function revealAllStructures() {
+    closeLandmarkCapture()
     setHiddenStructures([])
     setIsolatedMesh(null)
     resetCamera()
@@ -1637,6 +2476,9 @@ function Osteology() {
   }
 
   function handleReset() {
+    closeLandmarkCapture()
+    setSelectedLandmarkKey(null)
+    setActiveMode('explore')
     setSelectedId(null)
     setSelectedMesh(null)
     setIsolatedMesh(null)
@@ -1704,7 +2546,7 @@ function Osteology() {
 
       <ModeBar
         activeMode={activeMode}
-        onModeChange={setActiveMode}
+        onModeChange={handleModeChange}
       />
 
       {workspaceNotice && (
@@ -1759,13 +2601,69 @@ function Osteology() {
           onHideSelected={hideSelectedStructure}
           onRevealAll={revealAllStructures}
           opacity={opacity}
-          onOpacityChange={setOpacity}
+          onOpacityChange={value => {
+            if (landmarkCaptureEnabled) {
+              setWorkspaceNotice(
+                'Finish surface capture before changing transparency.'
+              )
+              return
+            }
+
+            setOpacity(value)
+          }}
           resetKey={resetKey}
           onResetCamera={resetCamera}
           focusKey={focusKey}
           focusStructures={focusStructures}
           onGeometryReady={handleGeometryReady}
           onReset={handleReset}
+
+          landmarkRegistrations={
+            landmarkRegistrations
+          }
+
+          landmarkCaptureEnabled={
+            LANDMARK_DEVELOPMENT_ENABLED &&
+            landmarkCaptureEnabled &&
+            landmarkCaptureOpen &&
+            rightPanelOpen &&
+            activeMode === 'landmarks'
+          }
+
+          landmarkDraftGeometry={
+            LANDMARK_DEVELOPMENT_ENABLED &&
+            landmarkCaptureOpen &&
+            rightPanelOpen &&
+            activeMode === 'landmarks'
+              ? capturedLandmarkGeometry
+              : null
+          }
+
+          landmarkDrafts={
+            LANDMARK_DEVELOPMENT_ENABLED &&
+            activeMode === 'landmarks'
+              ? currentLandmarkDrafts
+              : EMPTY_LANDMARK_ITEMS
+          }
+
+          activeDraftLandmarkId={
+            landmarkCaptureOpen &&
+            rightPanelOpen
+              ? activeDraftLandmarkId
+              : null
+          }
+
+          selectedLandmarkKey={
+            selectedLandmarkKey
+          }
+
+          onLandmarkCapture={
+            handleLandmarkCapture
+          }
+
+          onLandmarkSelect={
+            handleLandmarkSelect
+          }
         />
 
         {rightPanelOpen && (
@@ -1773,9 +2671,63 @@ function Osteology() {
             selectedBone={selectedBone}
             selectedMesh={selectedMesh}
             activeMode={activeMode}
-            onClose={() =>
-              setRightPanelOpen(false)
+
+            landmarkContext={
+              landmarkContext
             }
+
+            landmarkContextStatus={
+              landmarkContextStatus
+            }
+
+            landmarkCaptureOpen={
+              landmarkCaptureOpen
+            }
+
+            landmarkCaptureEnabled={
+              landmarkCaptureEnabled
+            }
+
+            capturedLandmarkGeometry={
+              capturedLandmarkGeometry
+            }
+
+            activeDraftLandmarkId={
+              activeDraftLandmarkId
+            }
+
+            onDraftLandmarkChange={
+              handleDraftLandmarkChange
+            }
+
+            landmarkRegistrations={
+              landmarkRegistrations
+            }
+
+            onOpenLandmarkCapture={
+              openLandmarkCapture
+            }
+
+            onCloseLandmarkCapture={
+              closeLandmarkCapture
+            }
+
+            onLandmarkCaptureModeChange={
+              handleLandmarkCaptureModeChange
+            }
+
+            onClearLandmarkCapture={
+              clearLandmarkCapture
+            }
+
+            onSaveLandmarkRegistration={
+              handleSaveLandmarkRegistration
+            }
+
+            onClose={() => {
+              closeLandmarkCapture()
+              setRightPanelOpen(false)
+            }}
           />
         )}
       </div>

@@ -2649,3 +2649,623 @@
 /* =========================================================
    END OF OSTEOLOGY WORKSTATION FOUNDATION
 ========================================================= */
+
+
+/* =========================================================
+   32. INTERACTIVE WORKSTATION REFINEMENT
+   NOTAGOODPHYSIO
+   Canvas layout / Academic readability / Responsive controls
+========================================================= */
+
+/* WORKSTATION DESIGN TOKENS */
+
+.ost-workspace {
+  --ost-muted: #706578;
+  --ost-academic-text: #403747;
+  --ost-academic-border: #e4dbe9;
+  --ost-academic-surface: #f7f3f9;
+}
+
+/* CENTRAL VIEWPORT LAYOUT */
+
+.ost-workspace .ost-viewport {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  grid-template-rows:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* VIEWPORT HEADER */
+
+.ost-workspace .ost-viewport-top {
+  grid-column: 1;
+  grid-row: 1;
+
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 15px 20px;
+
+  background: #291e35;
+
+  border-bottom:
+    1px solid rgba(220, 203, 233, 0.10);
+}
+
+.ost-viewport-identity h2 {
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+.ost-viewport-identity p {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* DEDICATED INTERACTIVE CANVAS */
+
+.ost-workspace .ost-viewport-stage {
+  grid-column: 1;
+  grid-row: 2;
+
+  position: relative !important;
+  inset: auto !important;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  display: block;
+  isolation: isolate;
+
+  background: transparent;
+}
+
+.ost-viewport-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+
+/* VIEWPORT TOOL PALETTE */
+
+.ost-workspace .ost-viewport-tools {
+  position: absolute;
+
+  top: 50%;
+  bottom: auto;
+  left: 12px;
+
+  z-index: 12;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+  padding: 5px;
+
+  max-height: 65%;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+
+  border:
+    1px solid rgba(220, 203, 233, 0.16);
+
+  border-radius: 11px;
+
+  background: rgba(32, 21, 41, 0.88);
+
+  backdrop-filter: blur(8px);
+}
+
+.ost-workspace .ost-view-tool {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border-radius: 7px;
+}
+
+.ost-view-tool.is-active {
+  background: rgba(148, 117, 176, 0.24);
+  color: #ffffff;
+
+  border-color:
+    rgba(220, 203, 233, 0.24);
+}
+
+/* BOTTOM WORKSPACE CONTROLS */
+
+.ost-workspace .ost-viewport-bottom {
+  grid-column: 1;
+  grid-row: 3;
+
+  position: relative;
+
+  inset: auto;
+  z-index: 15;
+
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  min-height: 54px;
+
+  padding: 9px 16px;
+
+  background: #241a30;
+
+  backdrop-filter: none;
+
+  border-top:
+    1px solid rgba(220, 203, 233, 0.13);
+}
+
+.ost-viewport-bottom > div {
+  gap: 3px;
+}
+
+.ost-viewport-bottom-label {
+  font-size: 9px;
+  color: #b8a7c7;
+}
+
+.ost-viewport-bottom strong {
+  font-size: 12px;
+  color: #e6d9ef;
+}
+
+.ost-reset-button {
+  min-height: 36px;
+
+  padding: 8px 12px;
+
+  background:
+    rgba(220, 203, 233, 0.07);
+
+  font-size: 11px;
+}
+
+/* ANATOMICAL PANEL DIMENSIONS */
+
+.ost-workspace {
+  --ost-left-width: 270px;
+  --ost-right-width: 350px;
+}
+
+.ost-panel-heading {
+  padding: 14px 16px;
+}
+
+.ost-panel-heading h2 {
+  font-size: 22px;
+}
+
+.ost-information-scroll {
+  padding: 13px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  scrollbar-gutter: stable;
+}
+
+/* COMPACT STRUCTURE IDENTITY */
+
+.ost-structure-card {
+  padding: 13px;
+
+  border-radius: 10px;
+}
+
+.ost-structure-icon {
+  width: 36px;
+  height: 36px;
+
+  margin-bottom: 9px;
+
+  border-radius: 9px;
+}
+
+.ost-structure-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.ost-structure-card h3 {
+  margin-top: 4px;
+
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.ost-structure-card p {
+  margin-top: 5px;
+
+  color: #706578;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ost-structure-tags {
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.ost-structure-tags span {
+  padding: 3px 6px;
+
+  font-size: 10px;
+}
+
+/* COMPACT EXPLORATION MODE */
+
+.ost-active-mode-card {
+  margin-top: 9px;
+  padding: 10px 12px;
+
+  border-radius: 7px;
+}
+
+.ost-active-mode-card > span {
+  font-size: 8px;
+}
+
+.ost-active-mode-card strong {
+  margin-top: 3px;
+
+  font-size: 13px;
+}
+
+.ost-active-mode-card p {
+  margin-top: 3px;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ACADEMIC INFORMATION */
+
+.ost-information-heading {
+  margin: 16px 0 10px;
+
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ost-information-sections {
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.ost-information-section {
+  min-width: 0;
+
+  border-color: var(--ost-academic-border);
+
+  border-radius: 9px;
+
+  background: #ffffff;
+}
+
+.ost-information-section > button {
+  min-height: 44px;
+
+  padding: 11px 12px;
+
+  color: var(--ost-academic-text);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+.ost-information-section.is-expanded {
+  border-color: #cdb9df;
+}
+
+.ost-information-section.is-expanded > button {
+  background: #eee6f5;
+
+  color: #49345f;
+}
+
+.ost-information-content {
+  min-width: 0;
+
+  padding: 13px 11px;
+
+  overflow-wrap: anywhere;
+
+  background: #ffffff;
+}
+
+.ost-information-content p {
+  color: var(--ost-academic-text);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ost-information-content h3,
+.ost-information-content h4 {
+  color: var(--ost-plum);
+
+  line-height: 1.5;
+}
+
+.ost-information-content ul,
+.ost-information-content ol {
+  padding-left: 19px;
+
+  color: var(--ost-academic-text);
+
+  line-height: 1.8;
+}
+
+.ost-information-content li {
+  margin-bottom: 5px;
+
+  overflow-wrap: anywhere;
+}
+
+.ost-information-content a {
+  color: var(--ost-purple);
+
+  text-decoration: underline;
+
+  text-underline-offset: 3px;
+}
+
+.ost-information-content button {
+  max-width: 100%;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+}
+
+/* SKELETAL BROWSER REFINEMENT */
+
+.ost-skeleton-summary {
+  padding: 12px 14px;
+
+  margin-bottom: 10px;
+}
+
+.ost-skeleton-summary strong {
+  font-size: 32px;
+}
+
+.ost-search-wrapper {
+  margin-top: 12px;
+}
+
+.ost-full-skeleton-button {
+  margin-bottom: 12px;
+}
+
+.ost-tree-row {
+  font-size: 12px;
+}
+
+/* LARGE DESKTOPS */
+
+@media (min-width: 1600px) {
+  .ost-workspace {
+    --ost-left-width: 295px;
+    --ost-right-width: 380px;
+  }
+
+  .ost-information-scroll {
+    padding: 16px;
+  }
+}
+
+/* STANDARD LAPTOPS */
+
+@media (min-width: 1200px) and (max-width: 1350px) {
+  .ost-workspace {
+    --ost-left-width: 245px;
+    --ost-right-width: 310px;
+  }
+
+  .ost-workspace .ost-viewport-top {
+    padding: 12px 15px;
+  }
+
+  .ost-workspace .ost-viewport-bottom {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+}
+
+/* SMALL LAPTOPS AND TABLETS */
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ost-workspace {
+    --ost-left-width: 245px;
+    --ost-right-width: 320px;
+  }
+}
+
+/* MOBILE AND TABLET PANELS */
+
+@media (max-width: 899px) {
+  .ost-information-panel {
+    width: min(90%, 380px);
+  }
+
+  .ost-workspace .ost-viewport-top {
+    padding: 12px 15px;
+  }
+
+  .ost-workspace .ost-viewport-bottom {
+    gap: 12px;
+    padding-inline: 12px;
+  }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 560px) {
+  .ost-workspace .ost-viewport-top {
+    padding: 10px 12px;
+
+    gap: 7px;
+  }
+
+  .ost-viewport-identity h2 {
+    font-size: 23px;
+  }
+
+  .ost-viewport-identity p {
+    font-size: 10px;
+  }
+
+  .ost-workspace .ost-viewport-tools {
+    left: 7px;
+
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .ost-workspace .ost-view-tool {
+    width: 34px;
+    height: 36px;
+  }
+
+  .ost-workspace .ost-viewport-bottom {
+    min-height: 49px;
+
+    gap: 8px;
+    padding: 7px 10px;
+  }
+
+  .ost-viewport-bottom-label {
+    font-size: 8px;
+  }
+
+  .ost-viewport-bottom strong {
+    font-size: 10px;
+  }
+
+  .ost-reset-button {
+    min-height: 36px;
+
+    padding: 7px;
+
+    font-size: 10px;
+  }
+
+  .ost-information-scroll {
+    padding: 12px;
+  }
+
+  .ost-information-section > button {
+    min-height: 46px;
+  }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+  .ost-workspace .ost-viewport-top {
+    padding-block: 8px;
+  }
+
+  .ost-workspace .ost-viewport-bottom {
+    min-height: 44px;
+
+    padding-block: 5px;
+  }
+
+  .ost-workspace .ost-viewport-tools {
+    max-height: 55%;
+  }
+}
+
+/* LANDSCAPE PHONES */
+
+@media (max-height: 440px) {
+  .ost-workspace .ost-viewport-tools {
+    top: auto;
+    bottom: 49px;
+    left: 8px;
+
+    flex-direction: row;
+
+    max-width: calc(100% - 16px);
+    max-height: none;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    transform: none;
+  }
+
+  .ost-workspace .ost-view-tool {
+    width: 32px;
+    height: 30px;
+  }
+
+  .ost-viewport-identity h2 {
+    font-size: 20px;
+  }
+}
+
+/* TOUCH ACCESSIBILITY */
+
+@media (pointer: coarse) {
+  .ost-workspace .ost-view-tool {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ost-reset-button {
+    min-height: 44px;
+  }
+
+  .ost-information-section > button {
+    min-height: 46px;
+  }
+}
+
+/* =========================================================
+   END OF INTERACTIVE WORKSTATION REFINEMENT
+========================================================= */

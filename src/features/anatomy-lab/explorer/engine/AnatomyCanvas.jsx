@@ -7,11 +7,13 @@ import {
   useMemo,
   useRef,
   useCallback,
+  useState,
 } from 'react'
 
 import {
   Canvas,
   useThree,
+  useFrame,
 } from '@react-three/fiber'
 
 import {
@@ -22,16 +24,27 @@ import {
 
 import * as THREE from 'three'
 
+import LandmarkLayer from './landmarks/LandmarkLayer.jsx'
+
+import {
+  captureLandmarkGeometry,
+  findLandmarkMesh,
+  localToWorldPosition,
+} from './landmarks/landmarkRegistry.js'
+
 /* =========================================================
    NOTAGOODPHYSIO
    SHARED ANATOMICAL RENDERING ENGINE
-   Foundation v0.2
+   Foundation v0.3
+   Landmark draft preview support
 ========================================================= */
 
 const DEFAULT_MODEL_URL =
   `${import.meta.env.BASE_URL}models/anatomy/osteology/skeleton.glb`
 
 const EMPTY_STRUCTURES = Object.freeze([])
+
+const EMPTY_LANDMARKS = Object.freeze([])
 
 const ENGINE_CONFIG = {
   background: '#241C30',
@@ -294,7 +307,7 @@ function frameCamera({
   controls,
   bounds,
   direction,
-  margin = 1.25,
+  margin = 1.18,
 }) {
   if (!bounds || bounds.isEmpty()) {
     return false
@@ -313,28 +326,93 @@ function frameCamera({
     0.001
   )
 
-  const verticalFov =
-    THREE.MathUtils.degToRad(camera.fov)
-
-  const horizontalFov =
-    2 *
-    Math.atan(
-      Math.tan(verticalFov / 2) *
-        Math.max(camera.aspect, 0.01)
-    )
-
-  const limitingFov = Math.min(
-    verticalFov,
-    horizontalFov
-  )
-
-  const distance =
-    (radius / Math.sin(limitingFov / 2)) *
-    margin
-
   const viewDirection = direction
     ? direction.clone().normalize()
     : new THREE.Vector3(0, 0, 1)
+
+  if (viewDirection.lengthSq() < 0.000001) {
+    viewDirection.set(0, 0, 1)
+  }
+
+  const referenceUp = camera.up.clone().normalize()
+
+  if (
+    Math.abs(
+      referenceUp.dot(viewDirection)
+    ) > 0.999
+  ) {
+    referenceUp.set(0, 0, 1)
+  }
+
+  const right = new THREE.Vector3()
+    .crossVectors(referenceUp, viewDirection)
+    .normalize()
+
+  const up = new THREE.Vector3()
+    .crossVectors(viewDirection, right)
+    .normalize()
+
+  const verticalFov =
+    THREE.MathUtils.degToRad(camera.fov)
+
+  const verticalTangent = Math.tan(
+    verticalFov / 2
+  )
+
+  const horizontalTangent =
+    verticalTangent *
+    Math.max(camera.aspect, 0.01)
+
+  const corners = []
+
+  for (const x of [bounds.min.x, bounds.max.x]) {
+    for (const y of [bounds.min.y, bounds.max.y]) {
+      for (const z of [bounds.min.z, bounds.max.z]) {
+        corners.push(
+          new THREE.Vector3(x, y, z)
+        )
+      }
+    }
+  }
+
+  let requiredDistance = 0
+
+  const offset = new THREE.Vector3()
+
+  for (const corner of corners) {
+    offset.copy(corner).sub(center)
+
+    const horizontal = Math.abs(
+      offset.dot(right)
+    )
+
+    const vertical = Math.abs(
+      offset.dot(up)
+    )
+
+    const depth = offset.dot(viewDirection)
+
+    const horizontalDistance =
+      horizontal / horizontalTangent
+
+    const verticalDistance =
+      vertical / verticalTangent
+
+    requiredDistance = Math.max(
+      requiredDistance,
+      depth +
+        Math.max(
+          horizontalDistance,
+          verticalDistance
+        ) * margin
+    )
+  }
+
+  const distance = Math.max(
+    requiredDistance,
+    radius * 0.1,
+    0.001
+  )
 
   camera.position
     .copy(center)
@@ -356,7 +434,6 @@ function frameCamera({
   camera.zoom = 1
 
   camera.lookAt(center)
-
   camera.updateProjectionMatrix()
 
   if (controls) {
@@ -391,6 +468,12 @@ function AnatomyModel({
   onStructureSelect,
   onModelReady,
   onModelDispose,
+
+  landmarkCaptureEnabled,
+  landmarkAssetId,
+  landmarkAssetVersion,
+  landmarkUnits,
+  onLandmarkCapture,
 }) {
   const { scene } = useGLTF(
     modelUrl,
@@ -567,6 +650,28 @@ function AnatomyModel({
 
     event.stopPropagation()
 
+    if (landmarkCaptureEnabled) {
+      const geometry = captureLandmarkGeometry(
+        event,
+        {
+          assetId: landmarkAssetId,
+          assetVersion: landmarkAssetVersion,
+          units: landmarkUnits,
+        }
+      )
+
+      if (geometry) {
+        onLandmarkCapture?.({
+          meshId: object.name,
+          name: formatStructureName(object.name),
+          geometry,
+          type: 'landmark-surface-capture',
+        })
+      }
+
+      return
+    }
+
     onStructureSelect?.({
       id: object.name,
       name: formatStructureName(
@@ -640,7 +745,7 @@ function AnatomyCameraController({
       controls,
       bounds: data.fullBounds,
       direction: new THREE.Vector3(0, 0, 1),
-      margin: 1.25,
+      margin: 1.18,
     })
 
     if (!success) return
@@ -701,7 +806,7 @@ function AnatomyCameraController({
       controls,
       bounds: data.fullBounds,
       direction,
-      margin: 1.25,
+      margin: 1.18,
     })
 
     invalidate()
@@ -748,7 +853,7 @@ function AnatomyCameraController({
       controls,
       bounds,
       direction,
-      margin: 1.35,
+      margin: 1.22,
     })
 
     invalidate()
@@ -835,6 +940,331 @@ function AnatomyLighting() {
 }
 
 /* =========================================================
+   LANDMARK DRAFT PREVIEW
+
+   Temporary, non-interactive surface marker.
+   Never writes to the landmark registry.
+========================================================= */
+
+const DRAFT_PREVIEW_CONFIG = Object.freeze({
+  colour: '#75E0CF',
+  centreColour: '#D9FFF7',
+  radiusPixels: 8,
+  minimumScale: 0.000001,
+  maximumScale: 100,
+  occlusionTolerancePixels: 1.5,
+})
+
+function LandmarkDraftPreview({
+  active = true,
+  model,
+  geometry,
+  assetId,
+  assetVersion,
+  units,
+  selectedIds,
+  enabled,
+}) {
+  const markerRef = useRef(null)
+
+  const invalidate = useThree(
+    state => state.invalidate
+  )
+
+  const targetMesh = useMemo(() => {
+    if (
+      !enabled ||
+      !model ||
+      !geometry ||
+      geometry.assetId !== assetId ||
+      geometry.assetVersion !== assetVersion ||
+      geometry.units !== units ||
+      geometry.coordinateSpace !== 'mesh-local' ||
+      !selectedIds.includes(geometry.meshId) ||
+      !Array.isArray(geometry.position) ||
+      geometry.position.length !== 3 ||
+      !geometry.position.every(Number.isFinite)
+    ) {
+      return null
+    }
+
+    return findLandmarkMesh(
+      model,
+      geometry.meshId
+    )
+  }, [
+    model,
+    geometry,
+    assetId,
+    assetVersion,
+    units,
+    selectedIds,
+    enabled,
+  ])
+
+  const cameraSpace = useMemo(
+    () => new THREE.Vector3(),
+    []
+  )
+
+  const projected = useMemo(
+    () => new THREE.Vector3(),
+    []
+  )
+
+  const raycaster = useMemo(
+    () => new THREE.Raycaster(),
+    []
+  )
+
+  const direction = useMemo(
+    () => new THREE.Vector3(),
+    []
+  )
+
+  const intersections = useMemo(
+    () => [],
+    []
+  )
+
+  useEffect(() => {
+    invalidate()
+  }, [
+    geometry,
+    targetMesh,
+    enabled,
+    invalidate,
+  ])
+
+  useFrame(({ camera, size }) => {
+    const marker = markerRef.current
+
+    if (!marker) return
+
+    marker.visible = false
+
+    if (
+      !enabled ||
+      !targetMesh ||
+      !geometry ||
+      size.height <= 0
+    ) {
+      return
+    }
+
+    let object = targetMesh
+
+    while (object) {
+      if (!object.visible) return
+      object = object.parent
+    }
+
+    const position = localToWorldPosition(
+      targetMesh,
+      geometry.position
+    )
+
+    if (!position) return
+
+    camera.updateMatrixWorld()
+
+    cameraSpace
+      .copy(position)
+      .applyMatrix4(
+        camera.matrixWorldInverse
+      )
+
+    const depth = -cameraSpace.z
+
+    if (
+      !Number.isFinite(depth) ||
+      depth <= 0
+    ) {
+      return
+    }
+
+    let unitsPerPixel = null
+
+    if (camera.isPerspectiveCamera) {
+      const fov = THREE.MathUtils.degToRad(
+        camera.getEffectiveFOV()
+      )
+
+      unitsPerPixel =
+        (2 * depth * Math.tan(fov / 2)) /
+        size.height
+    } else if (camera.isOrthographicCamera) {
+      unitsPerPixel =
+        (camera.top - camera.bottom) /
+        camera.zoom /
+        size.height
+    }
+
+    if (
+      !Number.isFinite(unitsPerPixel) ||
+      unitsPerPixel <= 0
+    ) {
+      return
+    }
+
+    projected
+      .copy(position)
+      .project(camera)
+
+    if (
+      Math.abs(projected.x) > 1 ||
+      Math.abs(projected.y) > 1 ||
+      Math.abs(projected.z) > 1
+    ) {
+      return
+    }
+
+    // Only anatomical geometry can occlude
+    // the draft preview.
+
+    raycaster.setFromCamera(
+      projected,
+      camera
+    )
+
+    direction
+      .copy(position)
+      .sub(raycaster.ray.origin)
+
+    const targetDistance = direction.dot(
+      raycaster.ray.direction
+    )
+
+    if (targetDistance <= 0) return
+
+    raycaster.near = 0
+
+    raycaster.far = Math.max(
+      0,
+      targetDistance -
+        unitsPerPixel *
+          DRAFT_PREVIEW_CONFIG.occlusionTolerancePixels
+    )
+
+    intersections.length = 0
+
+    raycaster.intersectObject(
+      model,
+      true,
+      intersections
+    )
+
+    const blocked = intersections.some(
+      intersection => {
+        if (!intersection.object.isMesh) {
+          return false
+        }
+
+        let ancestor = intersection.object
+
+        while (ancestor) {
+          if (!ancestor.visible) {
+            return false
+          }
+
+          ancestor = ancestor.parent
+        }
+
+        return true
+      }
+    )
+
+    if (blocked) return
+
+    const scale = THREE.MathUtils.clamp(
+      unitsPerPixel *
+        (active ? DRAFT_PREVIEW_CONFIG.radiusPixels : 5),
+      DRAFT_PREVIEW_CONFIG.minimumScale,
+      DRAFT_PREVIEW_CONFIG.maximumScale
+    )
+
+    marker.position.copy(position)
+
+    // Orient the preview ring towards
+    // the camera for consistent readability.
+
+    marker.quaternion.copy(
+      camera.quaternion
+    )
+
+    marker.scale.setScalar(scale)
+
+    marker.visible = true
+  })
+
+  if (!targetMesh) return null
+
+  return (
+    <group
+      ref={markerRef}
+      name="landmark-draft-preview"
+      visible={false}
+      scale={0.000001}
+    >
+      <mesh
+        renderOrder={100}
+        raycast={() => {}}
+      >
+        <ringGeometry
+          args={[0.76, 1, 48]}
+        />
+
+        <meshBasicMaterial
+          color={active ? '#D9FFF7' : DRAFT_PREVIEW_CONFIG.colour}
+          side={THREE.DoubleSide}
+          transparent
+          opacity={0.95}
+          depthTest={false}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
+      <mesh
+        renderOrder={101}
+        raycast={() => {}}
+      >
+        <circleGeometry
+          args={[0.29, 32]}
+        />
+
+        <meshBasicMaterial
+          color={DRAFT_PREVIEW_CONFIG.centreColour}
+          side={THREE.DoubleSide}
+          depthTest={false}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
+      <mesh
+        renderOrder={99}
+        raycast={() => {}}
+      >
+        <circleGeometry
+          args={[1.35, 48]}
+        />
+
+        <meshBasicMaterial
+          color={active ? '#D9FFF7' : DRAFT_PREVIEW_CONFIG.colour}
+          side={THREE.DoubleSide}
+          transparent
+          opacity={0.12}
+          depthTest={false}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  )
+}
+
+/* =========================================================
    INTERNAL ANATOMICAL SCENE
 ========================================================= */
 
@@ -849,9 +1279,51 @@ function AnatomyScene({
   focusIds,
   onStructureSelect,
   onGeometryReady,
+
+  landmarkRegistrations,
+  landmarkAssetId,
+  landmarkAssetVersion,
+  landmarkUnits,
+
+  landmarksEnabled,
+  landmarkCaptureEnabled,
+  landmarkDraftGeometry,
+  landmarkDrafts,
+  activeDraftLandmarkId,
+  selectedLandmarkKey,
+
+  showLandmarkLabels,
+  showLandmarkReviewStatus,
+  verifiedLandmarksOnly,
+  landmarkMarkerSize,
+  landmarkSurfaceTolerance,
+
+  onLandmarkSelect,
+  onLandmarkHover,
+  onLandmarkCapture,
+  onLandmarksResolved,
 }) {
   const controlsRef = useRef(null)
   const modelDataRef = useRef(null)
+
+  const [activeModel, setActiveModel] =
+    useState(null)
+
+  const [modelRevision, setModelRevision] =
+    useState(0)
+
+  const [visibilityRevision, setVisibilityRevision] =
+    useState(0)
+
+  useLayoutEffect(() => {
+    setVisibilityRevision(
+      revision => revision + 1
+    )
+  }, [
+    activeModel,
+    hiddenIds,
+    isolatedIds,
+  ])
 
   const invalidate = useThree(
     (state) => state.invalidate
@@ -866,15 +1338,17 @@ function AnatomyScene({
       onGeometryReady
   }, [onGeometryReady])
 
-  const revisionRef = useRef(0)
-
-  const cameraControllerRef = useRef(null)
+  // Model readiness is now tracked reactively.
 
   const handleModelReady = useCallback(
     (data) => {
       modelDataRef.current = data
 
-      revisionRef.current += 1
+      setActiveModel(data.model)
+
+      setModelRevision(
+        revision => revision + 1
+      )
 
       const controls = controlsRef.current
 
@@ -888,7 +1362,7 @@ function AnatomyScene({
             0,
             1
           ),
-          margin: 1.25,
+          margin: 1.18,
         })
       }
 
@@ -912,6 +1386,12 @@ function AnatomyScene({
         modelDataRef.current?.model === model
       ) {
         modelDataRef.current = null
+
+        setActiveModel(current =>
+          current === model
+            ? null
+            : current
+        )
       }
     },
     []
@@ -944,17 +1424,141 @@ function AnatomyScene({
           onModelDispose={
             handleModelDispose
           }
+
+          landmarkCaptureEnabled={
+            landmarkCaptureEnabled
+          }
+
+          landmarkAssetId={
+            landmarkAssetId
+          }
+
+          landmarkAssetVersion={
+            landmarkAssetVersion
+          }
+
+          landmarkUnits={
+            landmarkUnits
+          }
+
+          onLandmarkCapture={
+            onLandmarkCapture
+          }
         />
 
+        <LandmarkLayer
+          model={activeModel}
+
+          registrations={
+            landmarkRegistrations
+          }
+
+          assetId={
+            landmarkAssetId
+          }
+
+          assetVersion={
+            landmarkAssetVersion
+          }
+
+          enabled={
+            landmarksEnabled &&
+            !landmarkCaptureEnabled
+          }
+
+          selectedLandmarkKey={
+            selectedLandmarkKey
+          }
+
+          hiddenStructures={
+            hiddenIds
+          }
+
+          isolatedStructures={
+            isolatedIds
+          }
+
+          showLabels={
+            showLandmarkLabels
+          }
+
+          showReviewStatus={
+            showLandmarkReviewStatus
+          }
+
+          verifiedOnly={
+            verifiedLandmarksOnly
+          }
+
+          markerSize={
+            landmarkMarkerSize
+          }
+
+          surfaceTolerance={
+            landmarkSurfaceTolerance
+          }
+
+          visibilityRevision={
+            visibilityRevision
+          }
+
+          onLandmarkSelect={
+            onLandmarkSelect
+          }
+
+          onLandmarkHover={
+            onLandmarkHover
+          }
+
+          onLandmarksResolved={
+            onLandmarksResolved
+          }
+        />
+
+        {Array.isArray(landmarkDrafts) ? (
+          landmarkDrafts.map((draft) => (
+            <LandmarkDraftPreview
+              key={draft.key}
+              active={
+                draft.landmarkId === activeDraftLandmarkId
+              }
+              model={activeModel}
+              geometry={draft.geometry}
+              assetId={landmarkAssetId}
+              assetVersion={landmarkAssetVersion}
+              units={landmarkUnits}
+              selectedIds={selectedIds}
+              enabled={
+                landmarksEnabled &&
+                !verifiedLandmarksOnly &&
+                Boolean(draft.geometry)
+              }
+            />
+          ))
+        ) : (
+          <LandmarkDraftPreview
+            model={activeModel}
+            geometry={landmarkDraftGeometry}
+            assetId={landmarkAssetId}
+            assetVersion={landmarkAssetVersion}
+            units={landmarkUnits}
+            selectedIds={selectedIds}
+            enabled={
+              landmarksEnabled &&
+              !verifiedLandmarksOnly &&
+              Boolean(landmarkDraftGeometry)
+            }
+          />
+        )}
+
         <AnatomyCameraController
-          ref={cameraControllerRef}
           modelDataRef={modelDataRef}
           controlsRef={controlsRef}
           resetKey={resetKey}
           focusKey={focusKey}
           focusIds={focusIds}
           modelRevision={
-            revisionRef.current
+            modelRevision
           }
         />
       </Suspense>
@@ -997,6 +1601,32 @@ function AnatomyCanvas({
 
   onStructureSelect,
   onGeometryReady,
+
+  landmarkRegistrations = EMPTY_LANDMARKS,
+
+  landmarkAssetId = null,
+  landmarkAssetVersion = null,
+  landmarkUnits = null,
+
+  landmarksEnabled = false,
+  landmarkCaptureEnabled = false,
+  landmarkDraftGeometry = null,
+  landmarkDrafts = null,
+  activeDraftLandmarkId = null,
+
+  selectedLandmarkKey = null,
+
+  showLandmarkLabels = true,
+  showLandmarkReviewStatus = true,
+  verifiedLandmarksOnly = false,
+
+  landmarkMarkerSize = 1,
+  landmarkSurfaceTolerance = null,
+
+  onLandmarkSelect,
+  onLandmarkHover,
+  onLandmarkCapture,
+  onLandmarksResolved,
 }) {
   const selectedIds = useMemo(
     () =>
@@ -1090,6 +1720,10 @@ function AnatomyCanvas({
           onPointerMissed={(event) => {
             if (event.button !== 0) return
 
+            if (landmarkCaptureEnabled) {
+              return
+            }
+
             onStructureSelect?.(null)
           }}
         >
@@ -1108,6 +1742,80 @@ function AnatomyCanvas({
             }
             onGeometryReady={
               onGeometryReady
+            }
+
+            landmarkRegistrations={
+              landmarkRegistrations
+            }
+
+            landmarkAssetId={
+              landmarkAssetId
+            }
+
+            landmarkAssetVersion={
+              landmarkAssetVersion
+            }
+
+            landmarkUnits={
+              landmarkUnits
+            }
+
+            landmarksEnabled={
+              landmarksEnabled
+            }
+
+            landmarkCaptureEnabled={
+              landmarkCaptureEnabled
+            }
+
+            landmarkDraftGeometry={
+              landmarkDraftGeometry
+            }
+
+            landmarkDrafts={landmarkDrafts}
+
+            activeDraftLandmarkId={
+              activeDraftLandmarkId
+            }
+
+            selectedLandmarkKey={
+              selectedLandmarkKey
+            }
+
+            showLandmarkLabels={
+              showLandmarkLabels
+            }
+
+            showLandmarkReviewStatus={
+              showLandmarkReviewStatus
+            }
+
+            verifiedLandmarksOnly={
+              verifiedLandmarksOnly
+            }
+
+            landmarkMarkerSize={
+              landmarkMarkerSize
+            }
+
+            landmarkSurfaceTolerance={
+              landmarkSurfaceTolerance
+            }
+
+            onLandmarkSelect={
+              onLandmarkSelect
+            }
+
+            onLandmarkHover={
+              onLandmarkHover
+            }
+
+            onLandmarkCapture={
+              onLandmarkCapture
+            }
+
+            onLandmarksResolved={
+              onLandmarksResolved
             }
           />
         </Canvas>
