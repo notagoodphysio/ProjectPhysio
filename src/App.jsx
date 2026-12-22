@@ -7,6 +7,8 @@ import Students from './pages/Students'
 import SubjectsSyllabus from './pages/SubjectsSyllabus'
 import AnatomyLab from './pages/AnatomyLab'
 
+import LandmarkMetadataProvider from './features/anatomy-lab/explorer/engine/landmarks/LandmarkMetadataProvider.jsx'
+
 /* =========================================================
    LAZY-LOADED FEATURE PAGES
 ========================================================= */
@@ -82,53 +84,55 @@ function PageLoader() {
 
 function App() {
   return (
-    <BrowserRouter basename="/ProjectPhysio">
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
+    <LandmarkMetadataProvider>
+      <BrowserRouter basename="/ProjectPhysio">
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
 
-          {/* MAIN WEBSITE */}
+            {/* MAIN WEBSITE */}
 
-          <Route
-            path="/"
-            element={<Home />}
-          />
+            <Route
+              path="/"
+              element={<Home />}
+            />
 
-          {/* STUDENT ECOSYSTEM */}
+            {/* STUDENT ECOSYSTEM */}
 
-          <Route
-            path="/students"
-            element={<Students />}
-          />
+            <Route
+              path="/students"
+              element={<Students />}
+            />
 
-          <Route
-            path="/students/subjects-syllabus"
-            element={<SubjectsSyllabus />}
-          />
+            <Route
+              path="/students/subjects-syllabus"
+              element={<SubjectsSyllabus />}
+            />
 
-          {/* ANATOMY LAB */}
+            {/* ANATOMY LAB */}
 
-          <Route
-            path="/anatomy"
-            element={<AnatomyLab />}
-          />
+            <Route
+              path="/anatomy"
+              element={<AnatomyLab />}
+            />
 
-          {/* 3D ANATOMY EXPLORER */}
+            {/* 3D ANATOMY EXPLORER */}
 
-          <Route
-            path="/anatomy/explorer"
-            element={<AnatomyExplorer />}
-          />
+            <Route
+              path="/anatomy/explorer"
+              element={<AnatomyExplorer />}
+            />
 
-          {/* OSTEOLOGY — SKELETAL SYSTEM */}
+            {/* OSTEOLOGY - SKELETAL SYSTEM */}
 
-          <Route
-            path="/anatomy/explorer/osteology"
-            element={<Osteology />}
-          />
+            <Route
+              path="/anatomy/explorer/osteology"
+              element={<Osteology />}
+            />
 
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </LandmarkMetadataProvider>
   )
 }
 

@@ -1,3 +1,12 @@
+import LandmarkWorkspaceStatus from '../../engine/landmarks/LandmarkWorkspaceStatus.jsx'
+import { useLandmarkMetadata } from '../../engine/landmarks/LandmarkMetadataProvider.jsx'
+
+import useLandmarkWorkspace from '../../engine/landmarks/useLandmarkWorkspace.js'
+
+import {
+  createLandmarkRegistration as createBatchLandmarkRecord,
+} from '../../engine/landmarks/landmarkRegistry.js'
+
 
 import {
   useState,
@@ -9,6 +18,7 @@ import {
 import { Link } from 'react-router'
 
 import AnatomyCanvas from '../../engine/AnatomyCanvas'
+import AnatomySourceCredits from '../../engine/AnatomySourceCredits.jsx'
 import BoneInformation from './components/BoneInformation'
 
 import LandmarkCaptureTool from '../../engine/landmarks/LandmarkCaptureTool.jsx'
@@ -90,6 +100,27 @@ const OSTEOLOGY_LANDMARK_ASSET = Object.freeze({
   id: 'mskmap-osteology-skeleton',
   version: 'sha256:ace5c3f298b34abfdef820d3a80da4571c564f58cd8ec3ad5b7bb9a0dedf51ff',
   units: 'm',
+})
+
+// Model provenance is explicit and independent of the landmark identity.
+// Keep the distributed model's original licence file and notices intact.
+const OSTEOLOGY_MODEL_SOURCE = Object.freeze({
+  title: 'Skeletal model',
+  attribution: 'Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D © DBCLS (CC BY 4.0), adapted by MSK Map.',
+  sources: [
+    { label: 'MSK Map model credits and modifications', url: 'https://mskmap.com/credits/' },
+    { label: 'Z-Anatomy', url: 'https://github.com/LluisV/Z-Anatomy', licence: {
+      label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    } },
+    { label: 'BodyParts3D / DBCLS', url: 'https://dbarchive.biosciencedbc.jp/', licence: {
+      label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/',
+    } },
+  ],
+  licence: { label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  licenceFile: `${import.meta.env.BASE_URL}models/anatomy/osteology/LICENSE.md`,
+  reuseNotice: 'Attribution and ShareAlike conditions apply to redistribution and adaptations of this model.',
+  modificationNotice: 'MSK Map adapted the source geometry for web use; its credits page documents those changes. NOTAGOODPHYSIO uses its own viewer, selection controls and academic data overlays. No geometry changes are made by this interface update.',
+  reviewNotice: 'Prototype geometry. Anatomical verification is ongoing. Not a clinically validated diagnostic model.',
 })
 
 const EMPTY_LANDMARK_ITEMS = Object.freeze([])
@@ -605,6 +636,20 @@ function ModeBar({ activeMode, onModeChange }) {
       className="ost-mode-bar"
       aria-label="Osteology exploration modes"
     >
+      <label className="ost-mode-picker">
+        <span>Mode</span>
+        <select
+          aria-label="Exploration mode"
+          value={activeMode}
+          onChange={event => onModeChange(event.target.value)}
+        >
+          {explorationModes.map(mode => (
+            <option key={mode.id} value={mode.id}>
+              {mode.label}
+            </option>
+          ))}
+        </select>
+      </label>
       {explorationModes.map((mode) => {
         const Icon = mode.icon
 
@@ -1015,24 +1060,24 @@ function AnatomyViewport({
           </p>
         </div>
 
-        <div className="ost-viewport-status">
-          <span className="ost-status-dot" />
-          3D Prototype
+        <div className="ost-gesture-guide">
+          <span className="ost-mouse-guide">
+            Drag to rotate · Scroll to zoom · Right-drag to pan
+          </span>
+          <span className="ost-touch-guide">
+            Drag to rotate · Pinch to zoom · Two fingers to pan
+          </span>
+          <span>
+            {landmarkCaptureEnabled
+              ? 'Tap or click to position draft'
+              : 'Tap or click to select'}
+          </span>
         </div>
       </div>
 
-      <div
-        className="ost-viewport-stage"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          display: 'block',
-          overflow: 'hidden',
-          pointerEvents: 'auto',
-          zIndex: 0,
-        }}
-      >
+      <div className="ost-viewport-stage">
         <AnatomyCanvas
+          minHeight={0}
           selectedStructures={selectedMesh?.meshIds || []}
           onStructureSelect={onStructureSelect}
           isolatedStructures={isolatedMesh}
@@ -1099,10 +1144,7 @@ function AnatomyViewport({
         />
       </div>
 
-      <div
-        className="ost-viewport-tools"
-        style={{ zIndex: 5 }}
-      >
+      <div className="ost-viewport-tools" role="group" aria-label="3D model controls">
         <ViewportTool
           icon={Compass}
           label="Reset camera"
@@ -1158,62 +1200,13 @@ function AnatomyViewport({
         />
       </div>
 
-      <div
-        style={{
-          position: 'absolute',
-          right: '16px',
-          top: '105px',
-          maxWidth: '160px',
-          padding: '8px 10px',
-          color: '#DCCBE9',
-          fontSize: '10px',
-          lineHeight: 1.7,
-          background: 'rgba(36, 28, 48, 0.7)',
-          borderRadius: '8px',
-          pointerEvents: 'none',
-          zIndex: 2,
-        }}
-      >
-        <div>Drag · Rotate</div>
-        <div>Scroll / Pinch · Zoom</div>
-        <div>Right drag · Pan</div>
-        <div>
-          {landmarkCaptureEnabled
-            ? 'Click / Tap · Position draft'
-            : 'Click / Tap · Select'}
-        </div>
-      </div>
-
       {selectedBone && !selectedMesh && (
-        <div
-          role="status"
-          style={{
-            position: 'absolute',
-            left: '50%',
-            bottom: '100px',
-            transform: 'translateX(-50%)',
-            width: 'max-content',
-            maxWidth: '75%',
-            padding: '10px 14px',
-            border: '1px solid rgba(220,203,233,0.3)',
-            borderRadius: '10px',
-            background: 'rgba(36,28,48,0.92)',
-            color: '#FAF8F4',
-            fontSize: '12px',
-            textAlign: 'center',
-            zIndex: 4,
-            pointerEvents: 'none',
-          }}
-        >
-          Geometry mapping for this bone is
-          awaiting verification.
+        <div role="status" className="ost-geometry-warning">
+          Geometry mapping for this bone is awaiting verification.
         </div>
       )}
 
-      <div
-        className="ost-viewport-bottom"
-        style={{ zIndex: 5 }}
-      >
+      <div className="ost-viewport-bottom">
         <div>
           <span className="ost-viewport-bottom-label">
             ACTIVE MODE
@@ -1247,23 +1240,9 @@ function AnatomyViewport({
         </button>
       </div>
 
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '70px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          fontSize: '9px',
-          color: '#C9B6D8',
-          textAlign: 'center',
-          width: '70%',
-          pointerEvents: 'none',
-          zIndex: 2,
-        }}
-      >
-        MSK Map · Z-Anatomy · BodyParts3D
-        <br />
-        Development geometry · Anatomical review pending
+      <div className="ost-model-credit">
+        <span>3D geometry · Review pending</span>
+        <AnatomySourceCredits model={OSTEOLOGY_MODEL_SOURCE} />
       </div>
     </section>
   )
@@ -1274,6 +1253,13 @@ function AnatomyViewport({
 ========================================================= */
 
 function InformationPanel({
+  persistentLandmarkWorkspace,
+  metadataBuffers,
+  setMetadataBuffers,
+  metadataSaving,
+  setMetadataSaving,
+  metadataError,
+  setMetadataError,
   selectedBone,
   selectedMesh,
   activeMode,
@@ -1287,6 +1273,11 @@ function InformationPanel({
   landmarkRegistrations,
   activeDraftLandmarkId,
   onDraftLandmarkChange,
+  activeLandmarkDraft,
+  landmarkDraftProgress,
+  currentLandmarkDrafts,
+  onRegisterLandmarkBatch,
+  onDraftMetadataChange,
 
   onOpenLandmarkCapture,
   onCloseLandmarkCapture,
@@ -1330,6 +1321,22 @@ function InformationPanel({
       </div>
 
       <div className="ost-information-scroll">
+
+        {LANDMARK_DEVELOPMENT_ENABLED && (
+          <div style={{
+            marginBottom: '14px',
+            minWidth: 0,
+          }}>
+            <LandmarkWorkspaceStatus
+              workspace={persistentLandmarkWorkspace}
+              metadataSaving={metadataSaving}
+              bufferedMetadataCount={
+                Object.keys(metadataBuffers || {}).length
+              }
+            />
+          </div>
+        )}
+
         <div className="ost-structure-card">
           <div className="ost-structure-icon">
             <Bone size={30} strokeWidth={1.3} />
@@ -1467,6 +1474,12 @@ function InformationPanel({
               )}
 
               <LandmarkCaptureTool
+                metadataBuffers={metadataBuffers}
+                setMetadataBuffers={setMetadataBuffers}
+                metadataSaving={metadataSaving}
+                setMetadataSaving={setMetadataSaving}
+                metadataError={metadataError}
+                setMetadataError={setMetadataError}
                 key={selectedBone.id}
 
                 open={landmarkCaptureOpen}
@@ -1525,6 +1538,26 @@ function InformationPanel({
 
                 onSelectedLandmarkChange={
                   onDraftLandmarkChange
+                }
+
+                activeDraft={
+                  activeLandmarkDraft
+                }
+
+                landmarkProgress={
+                  landmarkDraftProgress
+                }
+
+                batchDrafts={
+                  currentLandmarkDrafts
+                }
+
+                onRegisterBatch={
+                  onRegisterLandmarkBatch
+                }
+
+                onDraftMetadataChange={
+                  onDraftMetadataChange
                 }
 
                 existingRegistrations={
@@ -1605,65 +1638,7 @@ function InformationPanel({
           </div>
         )}
 
-        <div
-          className="ost-system-overview"
-          style={{ marginTop: '16px' }}
-        >
-          <h4>Geometry provenance</h4>
 
-          <p>
-            Prototype geometry adapted by MSK Map
-            from Z-Anatomy and BodyParts3D.
-            Anatomical verification is ongoing.
-          </p>
-
-          <p>
-            Model licence:{' '}
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              CC BY-SA 4.0
-            </a>
-          </p>
-
-          <p>
-            <a
-              href="https://mskmap.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              MSK Map
-            </a>
-            {' · '}
-            <a
-              href="https://github.com/LluisV/Z-Anatomy"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Z-Anatomy
-            </a>
-            {' · '}
-            <a
-              href="https://dbarchive.biosciencedbc.jp/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              BodyParts3D / DBCLS
-            </a>
-          </p>
-
-          <p>
-            <a
-              href={`${import.meta.env.BASE_URL}models/anatomy/osteology/LICENSE.md`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View model licence and attribution
-            </a>
-          </p>
-        </div>
       </div>
 
       <div className="ost-panel-footer">
@@ -1748,6 +1723,39 @@ function WorkspaceStatusBar({
 ========================================================= */
 
 function Osteology() {
+
+  const landmarkExpectedAssets = useMemo(
+    () => ({
+      osteology: OSTEOLOGY_LANDMARK_ASSET,
+    }),
+    []
+  )
+
+  const persistentLandmarkWorkspace =
+    useLandmarkWorkspace({
+      enabled: LANDMARK_DEVELOPMENT_ENABLED,
+      expectedAssets: landmarkExpectedAssets,
+    })
+
+  useEffect(() => {
+    if (!LANDMARK_DEVELOPMENT_ENABLED) return
+
+    console.info(
+      '[NOTAGOODPHYSIO] Landmark workspace:',
+      {
+        status: persistentLandmarkWorkspace.status,
+        initialized: persistentLandmarkWorkspace.initialized,
+        writable: persistentLandmarkWorkspace.writable,
+        errors: persistentLandmarkWorkspace.errors,
+      }
+    )
+  }, [
+    persistentLandmarkWorkspace.status,
+    persistentLandmarkWorkspace.initialized,
+    persistentLandmarkWorkspace.writable,
+    persistentLandmarkWorkspace.errors,
+  ])
+
   const workspaceRef = useRef(null)
 
   const [selectedId, setSelectedId] =
@@ -1768,8 +1776,21 @@ function Osteology() {
 
   // Independent landmark drafts.
 
-  const [landmarkDrafts, setLandmarkDrafts] =
-    useState(createDraftCollection)
+  const landmarkDrafts =
+    persistentLandmarkWorkspace.collection
+
+  const landmarkWriteInProgress = useRef(false)
+
+  const {
+    metadataBuffers,
+    setMetadataBuffers,
+    metadataSaving,
+    setMetadataSaving,
+    metadataError,
+    setMetadataError,
+  } = useLandmarkMetadata()
+
+
 
   const [activeDraftLandmarkId, setActiveDraftLandmarkId] =
     useState('')
@@ -1780,8 +1801,10 @@ function Osteology() {
   const [landmarkContextStatus, setLandmarkContextStatus] =
     useState('idle')
 
-  const [landmarkRegistrations, setLandmarkRegistrations] =
-    useState(() => getAllLandmarkRegistrations())
+  const landmarkRegistrations =
+    LANDMARK_DEVELOPMENT_ENABLED
+      ? persistentLandmarkWorkspace.registrations
+      : getAllLandmarkRegistrations()
 
   const [selectedLandmarkKey, setSelectedLandmarkKey] =
     useState(null)
@@ -1810,10 +1833,10 @@ function Osteology() {
   }
 
   const [leftPanelOpen, setLeftPanelOpen] =
-    useState(() => window.innerWidth >= 900)
+    useState(() => window.matchMedia('(min-width: 1200px)').matches)
 
   const [rightPanelOpen, setRightPanelOpen] =
-    useState(() => window.innerWidth >= 1200)
+    useState(() => window.matchMedia('(min-width: 1200px)').matches)
 
   const [fullscreen, setFullscreen] =
     useState(false)
@@ -1973,27 +1996,122 @@ function Osteology() {
     setLandmarkCaptureEnabled(false)
   }
 
-  function clearLandmarkCapture() {
+  async function executeLandmarkWrite(operation) {
+    if (
+      !persistentLandmarkWorkspace.canEdit ||
+      landmarkWriteInProgress.current
+    ) {
+      const message =
+        'Workspace is read-only, initializing, or saving.'
+
+      setWorkspaceNotice(message)
+
+      return {
+        success: false,
+        errors: [message],
+      }
+    }
+
+    landmarkWriteInProgress.current = true
+
+    try {
+      const result = await operation()
+
+      if (!result.success) {
+        setWorkspaceNotice(
+          result.errors?.join(' ') ||
+          'Anatomical changes could not be saved.'
+        )
+      }
+
+      return result
+    } catch (error) {
+      const message =
+        error?.message || 'Workspace operation failed.'
+
+      setWorkspaceNotice(message)
+
+      return {
+        success: false,
+        errors: [message],
+      }
+    } finally {
+      landmarkWriteInProgress.current = false
+    }
+  }
+
+  async function clearLandmarkCapture() {
     setLandmarkCaptureEnabled(false)
 
     if (!activeLandmarkDraft) return
 
-    const key = activeLandmarkDraft.key
-
-    setLandmarkDrafts(previous => {
-      const result = removeLandmarkDraft(
-        previous,
-        key
+    const result = await executeLandmarkWrite(
+      () => persistentLandmarkWorkspace.deleteDraft(
+        activeLandmarkDraft.key
       )
-
-      return result.success
-        ? result.collection
-        : previous
-    })
-
-    setWorkspaceNotice(
-      'Selected landmark draft discarded.'
     )
+
+    if (result.success) {
+      setWorkspaceNotice(
+        'Selected landmark draft permanently discarded.'
+      )
+    }
+
+    return result
+  }
+
+  async function handleDraftMetadataChange(metadata) {
+    if (
+      !LANDMARK_DEVELOPMENT_ENABLED ||
+      !landmarkCaptureOpen ||
+      activeMode !== 'landmarks' ||
+      !activeLandmarkDraft ||
+      !metadata ||
+      typeof metadata !== 'object'
+    ) {
+      return
+    }
+
+    const draftKey = activeLandmarkDraft.key
+
+    const changes = {}
+
+    if (typeof metadata.registeredBy === 'string') {
+      changes.registeredBy = metadata.registeredBy
+    }
+
+    if (typeof metadata.notes === 'string') {
+      changes.notes = metadata.notes
+    }
+
+    if (Object.keys(changes).length === 0) {
+      return
+    }
+
+    const update = updateLandmarkDraftMetadata(
+      landmarkDrafts,
+      draftKey,
+      changes
+    )
+
+    if (!update.success) {
+      setWorkspaceNotice(update.errors.join(' '))
+      return update
+    }
+
+    const result = await executeLandmarkWrite(
+      () => persistentLandmarkWorkspace.saveDraft(
+        update.draft
+      )
+    )
+
+    if (result.success) {
+      setWorkspaceNotice(
+        'Landmark metadata saved.'
+      )
+    }
+
+    return result
   }
 
   function handleDraftLandmarkChange(landmarkId) {
@@ -2031,6 +2149,14 @@ function Osteology() {
   }
 
   function openLandmarkCapture() {
+    if (!persistentLandmarkWorkspace.canEdit) {
+      setWorkspaceNotice(
+        persistentLandmarkWorkspace.message ||
+        'Anatomical workspace is not writable.'
+      )
+      return
+    }
+
     if (
       !LANDMARK_DEVELOPMENT_ENABLED ||
       activeMode !== 'landmarks' ||
@@ -2059,6 +2185,16 @@ function Osteology() {
   }
 
   function handleLandmarkCaptureModeChange(enabled) {
+    if (
+      enabled &&
+      !persistentLandmarkWorkspace.canEdit
+    ) {
+      setWorkspaceNotice(
+        'Anatomical workspace is not writable.'
+      )
+      return
+    }
+
     if (!enabled) {
       setLandmarkCaptureEnabled(false)
 
@@ -2103,7 +2239,7 @@ function Osteology() {
     )
   }
 
-  function handleLandmarkCapture(payload) {
+  async function handleLandmarkCapture(payload) {
     if (
       !LANDMARK_DEVELOPMENT_ENABLED ||
       !landmarkCaptureOpen ||
@@ -2180,9 +2316,9 @@ function Osteology() {
       units: OSTEOLOGY_LANDMARK_ASSET.units,
       geometry,
       registeredBy:
-        activeLandmarkDraft?.registeredBy || '',
+        activeLandmarkDraft?.registeredBy ?? '',
       notes:
-        activeLandmarkDraft?.notes || '',
+        activeLandmarkDraft?.notes ?? '',
     })
 
     if (!result.success) {
@@ -2194,37 +2330,46 @@ function Osteology() {
 
     const allowedMeshIds = selectedMesh.meshIds
 
-    setLandmarkDrafts(previous => {
-      const existing = getLandmarkDraft(
-        previous,
-        result.draft.key
-      )
-
-      const update = upsertLandmarkDraft(
-        previous,
-        {
-          ...result.draft,
-          registeredBy:
-            existing?.registeredBy ||
-            result.draft.registeredBy,
-          notes:
-            existing?.notes ||
-            result.draft.notes,
-        },
-        { allowedMeshIds }
-      )
-
-      return update.success
-        ? update.collection
-        : previous
-    })
-
-    setWorkspaceNotice(
-      'Draft surface captured. Select another point to reposition it, or finish capture.'
+    const existing = getLandmarkDraft(
+      landmarkDrafts,
+      result.draft.key
     )
+
+    const update = upsertLandmarkDraft(
+      landmarkDrafts,
+      {
+        ...result.draft,
+        registeredBy:
+          existing?.registeredBy ??
+          result.draft.registeredBy,
+        notes:
+          existing?.notes ??
+          result.draft.notes,
+      },
+      { allowedMeshIds }
+    )
+
+    if (!update.success) {
+      setWorkspaceNotice(update.errors.join(' '))
+      return update
+    }
+
+    const saved = await executeLandmarkWrite(
+      () => persistentLandmarkWorkspace.saveDraft(
+        update.draft
+      )
+    )
+
+    if (saved.success) {
+      setWorkspaceNotice(
+        'Draft surface captured and saved to database.'
+      )
+    }
+
+    return saved
   }
 
-  function handleSaveLandmarkRegistration(record) {
+  async function handleSaveLandmarkRegistration(record) {
     if (
       !LANDMARK_DEVELOPMENT_ENABLED ||
       !landmarkCaptureOpen ||
@@ -2258,37 +2403,284 @@ function Osteology() {
       }
     }
 
-    const result = registerLandmark(record)
+    const result = await executeLandmarkWrite(
+      () => persistentLandmarkWorkspace.registerDraft({
+        registration: record,
+        draft: activeLandmarkDraft,
+      })
+    )
 
     if (result.success) {
-      const savedDraftKey =
-        activeLandmarkDraft.key
-
-      setLandmarkDrafts(previous => {
-        const removal = removeLandmarkDraft(
-          previous,
-          savedDraftKey
-        )
-
-        return removal.success
-          ? removal.collection
-          : previous
-      })
-
       setLandmarkCaptureEnabled(false)
 
-      setLandmarkRegistrations(
-        getAllLandmarkRegistrations()
-      )
-
-      setSelectedLandmarkKey(result.key)
+      setSelectedLandmarkKey(null)
 
       setWorkspaceNotice(
-        'Landmark registered for this session. Anatomical review pending.'
+        'Landmark saved permanently to the local database. Anatomical review pending.'
       )
     }
 
     return result
+  }
+
+  async function handleRegisterLandmarkBatch() {
+    const failure = (errors, rejected = []) => ({
+      success: false,
+      registeredCount: 0,
+      errors,
+      rejected,
+    })
+
+    if (
+      !LANDMARK_DEVELOPMENT_ENABLED ||
+      !landmarkCaptureOpen ||
+      !rightPanelOpen ||
+      landmarkCaptureEnabled ||
+      activeMode !== 'landmarks' ||
+      !selectedId ||
+      !selectedBone ||
+      !selectedMesh ||
+      landmarkContextStatus !== 'ready' ||
+      landmarkContext?.instance?.id !== selectedId
+    ) {
+      return failure([
+        'The selected landmark workspace is not ready for batch registration.',
+      ])
+    }
+
+    const academicId =
+      landmarkContext?.academicEntry?.id
+
+    const academicLandmarks =
+      landmarkContext?.record?.landmarks ||
+      EMPTY_LANDMARK_ITEMS
+
+    const allowedMeshIds =
+      selectedMesh?.meshIds ||
+      EMPTY_LANDMARK_ITEMS
+
+    if (
+      !academicId ||
+      !academicLandmarks.length ||
+      !allowedMeshIds.length
+    ) {
+      return failure([
+        'Academic or geometry context is unavailable.',
+      ])
+    }
+
+    const prepared =
+      prepareLandmarkDraftBatch(
+        landmarkDrafts,
+        landmarkDraftContext
+      )
+
+    if (!prepared.success) {
+      return failure(
+        prepared.errors,
+        prepared.rejectedDrafts || []
+      )
+    }
+
+    const records = []
+    const rejected = []
+
+    for (const draft of prepared.drafts) {
+      const errors = []
+
+      const academicLandmark =
+        academicLandmarks.find(
+          item => item.id === draft.landmarkId
+        )
+
+      const geometry = draft.geometry
+
+      if (
+        draft.system !== 'osteology' ||
+        draft.structureId !== selectedId ||
+        draft.academicId !== academicId
+      ) {
+        errors.push(
+          'Draft does not belong to the selected bone.'
+        )
+      }
+
+      if (!academicLandmark) {
+        errors.push(
+          'Academic landmark could not be identified.'
+        )
+      }
+
+      if (
+        draft.assetId !==
+          OSTEOLOGY_LANDMARK_ASSET.id ||
+        draft.assetVersion !==
+          OSTEOLOGY_LANDMARK_ASSET.version ||
+        draft.units !==
+          OSTEOLOGY_LANDMARK_ASSET.units
+      ) {
+        errors.push(
+          'Draft asset identity or units do not match.'
+        )
+      }
+
+      if (
+        !geometry ||
+        !allowedMeshIds.includes(
+          geometry.meshId
+        ) ||
+        geometry.assetId !==
+          OSTEOLOGY_LANDMARK_ASSET.id ||
+        geometry.assetVersion !==
+          OSTEOLOGY_LANDMARK_ASSET.version ||
+        geometry.units !==
+          OSTEOLOGY_LANDMARK_ASSET.units ||
+        geometry.coordinateSpace !==
+          'mesh-local' ||
+        !Array.isArray(geometry.position) ||
+        geometry.position.length !== 3 ||
+        !geometry.position.every(
+          Number.isFinite
+        )
+      ) {
+        errors.push(
+          'Captured geometry is invalid for the selected bone.'
+        )
+      }
+
+      if (
+        typeof draft.registeredBy !== 'string' ||
+        !draft.registeredBy.trim()
+      ) {
+        errors.push(
+          'Registration author is required.'
+        )
+      }
+
+      if (errors.length > 0) {
+        rejected.push({
+          landmarkId: draft.landmarkId,
+          errors,
+        })
+
+        continue
+      }
+
+      try {
+        const record =
+          createBatchLandmarkRecord({
+            landmarkId:
+              academicLandmark.id,
+
+            structureId: selectedId,
+            academicId,
+            system: 'osteology',
+
+            name: academicLandmark.name,
+
+            region:
+              academicLandmark.region || '',
+
+            side:
+              selectedBone.side?.toLowerCase() ||
+              null,
+
+            displayType: 'point',
+
+            geometry: {
+              ...geometry,
+            },
+
+            registration: {
+              status: 'pending-review',
+
+              method:
+                'interactive-surface-raycast',
+
+              registeredBy:
+                draft.registeredBy.trim(),
+
+              registeredAt:
+                new Date().toISOString(),
+
+              reviewedBy: '',
+              reviewedAt: null,
+
+              notes:
+                typeof draft.notes === 'string'
+                  ? draft.notes
+                  : '',
+            },
+
+            referenceIds:
+              academicLandmark.referenceIds ||
+              EMPTY_LANDMARK_ITEMS,
+
+            relatedStructureIds:
+              academicLandmark.relatedStructureIds ||
+              EMPTY_LANDMARK_ITEMS,
+
+            attachmentIds:
+              academicLandmark.attachmentIds ||
+              EMPTY_LANDMARK_ITEMS,
+          })
+
+        records.push(record)
+      } catch (error) {
+        rejected.push({
+          landmarkId: draft.landmarkId,
+
+          errors: [
+            error?.message ||
+              'Unable to prepare registration.',
+          ],
+        })
+      }
+    }
+
+    if (
+      rejected.length > 0 ||
+      records.length !== prepared.drafts.length
+    ) {
+      return failure(
+        rejected.flatMap(item =>
+          item.errors.map(
+            error =>
+              `${item.landmarkId}: ${error}`
+          )
+        ),
+        rejected
+      )
+    }
+
+    // Prepare draft removal without mutating state.
+    // If preparation fails, nothing is registered.
+
+    const result = await executeLandmarkWrite(
+      () => persistentLandmarkWorkspace.registerBatch({
+        registrations: records,
+        drafts: prepared.drafts,
+      })
+    )
+
+    if (!result.success) {
+      return result
+    }
+
+    setLandmarkCaptureEnabled(false)
+    setSelectedLandmarkKey(null)
+
+    const registeredCount =
+      result.registrationCount ?? records.length
+
+    setWorkspaceNotice(
+      `${registeredCount} landmarks saved to the database. Anatomical review pending.`
+    )
+
+    return {
+      ...result,
+      registeredCount,
+    }
   }
 
   function handleLandmarkSelect(landmark) {
@@ -2339,35 +2731,28 @@ function Osteology() {
     }
   }, [])
 
-  /* Responsive panel management */
+  /* Respond only to breakpoint transitions, not every viewport resize.
+     Keep information (and active capture) available when narrowing. */
 
   useEffect(() => {
-    function handleResize() {
-      if (window.innerWidth < 900) {
+    const desktop = window.matchMedia('(min-width: 1200px)')
+
+    function handleBreakpointChange(event) {
+      if (!event.matches && rightPanelOpen && leftPanelOpen) {
         setLeftPanelOpen(false)
-        setRightPanelOpen(false)
-      } else if (window.innerWidth < 1200) {
-        setRightPanelOpen(false)
       }
     }
 
-    window.addEventListener(
-      'resize',
-      handleResize
-    )
-
+    desktop.addEventListener('change', handleBreakpointChange)
     return () => {
-      window.removeEventListener(
-        'resize',
-        handleResize
-      )
+      desktop.removeEventListener('change', handleBreakpointChange)
     }
-  }, [])
+  }, [leftPanelOpen, rightPanelOpen])
 
   function openInformationPanel() {
     setRightPanelOpen(true)
 
-    if (window.innerWidth < 900) {
+    if (!window.matchMedia('(min-width: 1200px)').matches) {
       setLeftPanelOpen(false)
     }
   }
@@ -2490,17 +2875,19 @@ function Osteology() {
   /* Panel controls */
 
   function toggleLeftPanel() {
-    setLeftPanelOpen((previous) => !previous)
+    const opening = !leftPanelOpen
+    setLeftPanelOpen(opening)
 
-    if (window.innerWidth < 900) {
+    if (opening && !window.matchMedia('(min-width: 1200px)').matches) {
       setRightPanelOpen(false)
     }
   }
 
   function toggleRightPanel() {
-    setRightPanelOpen((previous) => !previous)
+    const opening = !rightPanelOpen
+    setRightPanelOpen(opening)
 
-    if (window.innerWidth < 900) {
+    if (opening && !window.matchMedia('(min-width: 1200px)').matches) {
       setLeftPanelOpen(false)
     }
   }
@@ -2668,6 +3055,13 @@ function Osteology() {
 
         {rightPanelOpen && (
           <InformationPanel
+              persistentLandmarkWorkspace={persistentLandmarkWorkspace}
+            metadataBuffers={metadataBuffers}
+            setMetadataBuffers={setMetadataBuffers}
+            metadataSaving={metadataSaving}
+            setMetadataSaving={setMetadataSaving}
+            metadataError={metadataError}
+            setMetadataError={setMetadataError}
             selectedBone={selectedBone}
             selectedMesh={selectedMesh}
             activeMode={activeMode}
@@ -2698,6 +3092,26 @@ function Osteology() {
 
             onDraftLandmarkChange={
               handleDraftLandmarkChange
+            }
+
+            activeLandmarkDraft={
+              activeLandmarkDraft
+            }
+
+            landmarkDraftProgress={
+              landmarkDraftProgress
+            }
+
+            currentLandmarkDrafts={
+              currentLandmarkDrafts
+            }
+
+            onRegisterLandmarkBatch={
+              handleRegisterLandmarkBatch
+            }
+
+            onDraftMetadataChange={
+              handleDraftMetadataChange
             }
 
             landmarkRegistrations={

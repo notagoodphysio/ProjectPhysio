@@ -488,6 +488,436 @@ export function registerLandmark(
   }
 }
 
+/* =========================================================
+   ATOMIC BATCH LANDMARK REGISTRATION
+   Validate and stage every record before registry mutation.
+========================================================= */
+
+export function registerLandmarkBatch(records) {
+  const failure = (errors, rejected = []) => ({
+    success: false,
+    total: Array.isArray(records)
+      ? records.length
+      : 0,
+    registeredCount: 0,
+    registrations: [],
+    rejected,
+    errors,
+  })
+
+  if (
+    !Array.isArray(records) ||
+    records.length === 0
+  ) {
+    return failure([
+      'A non-empty landmark registration batch is required.',
+    ])
+  }
+
+  const staged = []
+  const rejected = []
+  const batchKeys = new Set()
+  const batchIdentities = new Set()
+
+  const existingIdentities = new Set(
+    Array.from(landmarkRegistry.values()).map(
+      record => JSON.stringify([
+        record.system,
+        record.structureId,
+        record.landmarkId,
+        record.geometry.assetId,
+        record.geometry.assetVersion,
+      ])
+    )
+  )
+
+  const registeredAt =
+    new Date().toISOString()
+
+  records.forEach((record, index) => {
+    const errors = []
+
+    try {
+      const validation =
+        validateLandmarkRegistration(record)
+
+      if (!validation.valid) {
+        rejected.push({
+          index,
+          landmarkId:
+            record?.landmarkId || null,
+          errors: validation.errors,
+        })
+
+        return
+      }
+
+      const key = getRecordKey(record)
+
+      const identity = JSON.stringify([
+        record.system,
+        record.structureId,
+        record.landmarkId,
+        record.geometry.assetId,
+        record.geometry.assetVersion,
+      ])
+
+      if (!key) {
+        errors.push(
+          'Incomplete asset or mesh identity.'
+        )
+      }
+
+      if (
+        record.registration.status !==
+        LANDMARK_REGISTRATION_STATUS.PENDING_REVIEW
+      ) {
+        errors.push(
+          'Batch registrations must be pending anatomical review.'
+        )
+      }
+
+      if (
+        typeof record.registration.registeredBy !==
+          'string' ||
+        !record.registration.registeredBy.trim()
+      ) {
+        errors.push(
+          'Registration author is required.'
+        )
+      }
+
+      if (
+        landmarkRegistry.has(key) ||
+        existingIdentities.has(identity)
+      ) {
+        errors.push(
+          'Landmark registration already exists.'
+        )
+      }
+
+      if (
+        batchKeys.has(key) ||
+        batchIdentities.has(identity)
+      ) {
+        errors.push(
+          'Duplicate landmark within the batch.'
+        )
+      }
+
+      if (errors.length > 0) {
+        rejected.push({
+          index,
+          landmarkId: record.landmarkId,
+          errors,
+        })
+
+        return
+      }
+
+      const storedRecord =
+        structuredClone(record)
+
+      storedRecord.registration.registeredAt =
+        registeredAt
+
+      storedRecord.registration.reviewedBy = ''
+      storedRecord.registration.reviewedAt = null
+
+      const finalValidation =
+        validateLandmarkRegistration(
+          storedRecord
+        )
+
+      if (!finalValidation.valid) {
+        rejected.push({
+          index,
+          landmarkId: record.landmarkId,
+          errors: finalValidation.errors,
+        })
+
+        return
+      }
+
+      const frozenRecord =
+        deepFreeze(storedRecord)
+
+      batchKeys.add(key)
+      batchIdentities.add(identity)
+
+      staged.push({
+        key,
+        record: frozenRecord,
+        warnings:
+          finalValidation.warnings || [],
+      })
+    } catch (error) {
+      rejected.push({
+        index,
+        landmarkId:
+          record?.landmarkId || null,
+        errors: [
+          error?.message ||
+            'Unable to prepare landmark registration.',
+        ],
+      })
+    }
+  })
+
+  if (
+    rejected.length > 0 ||
+    staged.length !== records.length
+  ) {
+    return failure(
+      rejected.flatMap(item =>
+        item.errors.map(
+          error =>
+            `${item.landmarkId || `Record ${item.index + 1}`}: ${error}`
+        )
+      ),
+      rejected
+    )
+  }
+
+  // All records are validated and staged.
+  // No existing registrations will be overwritten.
+
+  const committedKeys = []
+
+  try {
+    for (const item of staged) {
+      landmarkRegistry.set(
+        item.key,
+        item.record
+      )
+
+      committedKeys.push(item.key)
+    }
+  } catch (error) {
+    // Roll back only records inserted by this batch.
+
+    committedKeys.forEach(key => {
+      landmarkRegistry.delete(key)
+    })
+
+    return failure([
+      error?.message ||
+        'Batch registration failed and was rolled back.',
+    ])
+  }
+
+  return {
+    success: true,
+    total: records.length,
+    registeredCount: staged.length,
+    registrations: staged,
+    rejected: [],
+    errors: [],
+  }
+}
+
+/* =========================================================
+   RESTORE PERSISTED LANDMARK REGISTRATIONS
+
+   Restores validated records without changing their
+   original registration or anatomical review history.
+========================================================= */
+
+export function restoreLandmarkRegistrations(records) {
+  const failure = errors => ({
+    success: false,
+    restoredCount: 0,
+    skippedCount: 0,
+    registrations: [],
+    errors,
+  })
+
+  if (!Array.isArray(records)) {
+    return failure([
+      'Restoration requires an array of registrations.',
+    ])
+  }
+
+  const identityOf = record =>
+    JSON.stringify([
+      record.system,
+      record.structureId,
+      record.landmarkId,
+      record.geometry.assetId,
+      record.geometry.assetVersion,
+    ])
+
+  const existingIdentities = new Map()
+
+  for (const [key, record] of landmarkRegistry) {
+    existingIdentities.set(
+      identityOf(record),
+      key
+    )
+  }
+
+  const staged = new Map()
+  const stagedIdentities = new Set()
+  const errors = []
+
+  let skippedCount = 0
+
+  const allowedStatuses = new Set([
+    'registered',
+    'pending-review',
+    'in-review',
+    'verified',
+    'revision-required',
+  ])
+
+  for (const record of records) {
+    try {
+      const validation =
+        validateLandmarkRegistration(record)
+
+      if (!validation.valid) {
+        errors.push(
+          ...(validation.errors || [
+            'Invalid restored registration.',
+          ])
+        )
+
+        continue
+      }
+
+      const key = getRecordKey(record)
+
+      if (!key) {
+        errors.push(
+          'Restored registration has no valid key.'
+        )
+
+        continue
+      }
+
+      if (
+        !allowedStatuses.has(
+          record.registration.status
+        )
+      ) {
+        errors.push(
+          `${record.landmarkId}: invalid restoration status.`
+        )
+
+        continue
+      }
+
+      if (
+        typeof record.registration.registeredBy !== 'string' ||
+        !record.registration.registeredBy.trim() ||
+        typeof record.registration.registeredAt !== 'string' ||
+        !Number.isFinite(
+          Date.parse(record.registration.registeredAt)
+        )
+      ) {
+        errors.push(
+          `${record.landmarkId}: invalid registration history.`
+        )
+
+        continue
+      }
+
+      const identity = identityOf(record)
+
+      if (stagedIdentities.has(identity)) {
+        errors.push(
+          `${record.landmarkId}: duplicate restoration identity.`
+        )
+
+        continue
+      }
+
+      stagedIdentities.add(identity)
+
+      if (existingIdentities.has(identity)) {
+        const existingKey =
+          existingIdentities.get(identity)
+
+        const existingRecord =
+          landmarkRegistry.get(existingKey)
+
+        if (
+          existingKey === key &&
+          JSON.stringify(existingRecord) ===
+            JSON.stringify(record)
+        ) {
+          skippedCount++
+          continue
+        }
+
+        errors.push(
+          `${record.landmarkId}: conflicts with an existing registration.`
+        )
+
+        continue
+      }
+
+      if (
+        landmarkRegistry.has(key) ||
+        staged.has(key)
+      ) {
+        errors.push(
+          `${record.landmarkId}: duplicate registration key.`
+        )
+
+        continue
+      }
+
+      const restoredRecord =
+        deepFreeze(
+          structuredClone(record)
+        )
+
+      staged.set(
+        key,
+        restoredRecord
+      )
+    } catch (error) {
+      errors.push(
+        error?.message ||
+          'Unable to restore registration.'
+      )
+    }
+  }
+
+  if (errors.length > 0) {
+    return failure(errors)
+  }
+
+  const insertedKeys = []
+
+  try {
+    for (const [key, record] of staged) {
+      landmarkRegistry.set(key, record)
+      insertedKeys.push(key)
+    }
+  } catch (error) {
+    for (const key of insertedKeys) {
+      landmarkRegistry.delete(key)
+    }
+
+    return failure([
+      error?.message ||
+        'Registry restoration failed.',
+    ])
+  }
+
+  return {
+    success: true,
+    restoredCount: staged.size,
+    skippedCount,
+    registrations: Array.from(
+      staged.values()
+    ),
+    errors: [],
+  }
+}
+
 export function getLandmarkRegistration(identifier) {
   const key = typeof identifier === 'string'
     ? identifier

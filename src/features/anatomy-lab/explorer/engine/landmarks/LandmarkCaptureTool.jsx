@@ -1,3 +1,9 @@
+import LandmarkBatchRegistration from './LandmarkBatchRegistration.jsx'
+
+import LandmarkProgress, {
+  getLandmarkStatusLabel,
+} from './LandmarkProgress.jsx'
+
 
 import { useEffect, useMemo, useState } from 'react'
 
@@ -417,9 +423,9 @@ function CapturePreview({ geometry }) {
   return (
     <div style={styles.section}>
       <StatusMessage type="success">
-        Draft surface coordinates captured.
-        This position has not been saved
-        or anatomically verified.
+        Draft surface coordinates saved locally.
+        This position has not yet been
+        anatomically verified.
       </StatusMessage>
 
       <VectorDisplay
@@ -477,6 +483,12 @@ function CapturePreview({ geometry }) {
 ========================================================= */
 
 function LandmarkCaptureTool({
+  metadataBuffers,
+  setMetadataBuffers,
+  metadataSaving,
+  setMetadataSaving,
+  metadataError,
+  setMetadataError,
   open = false,
 
   system = 'osteology',
@@ -505,19 +517,180 @@ function LandmarkCaptureTool({
 
   selectedLandmarkId = '',
   onSelectedLandmarkChange,
+  activeDraft = null,
+  landmarkProgress = null,
+  batchDrafts = EMPTY_ITEMS,
+  onRegisterBatch,
+  onDraftMetadataChange,
 }) {
 
-  const [registeredBy, setRegisteredBy] =
-    useState('')
+  const landmarkStatusMap = useMemo(
+    () =>
+      new Map(
+        (landmarkProgress?.items || []).map(
+          item => [
+            item.landmarkId,
+            item.status,
+          ]
+        )
+      ),
+    [landmarkProgress]
+  )
 
-  const [notes, setNotes] =
-    useState('')
+  const savedRegisteredBy =
+    activeDraft?.registeredBy ?? ''
+
+  const savedNotes =
+    activeDraft?.notes ?? ''
+
+  const activeDraftKey =
+    activeDraft?.key ?? null
+
+
+
+  const currentBuffer =
+    activeDraftKey
+      ? metadataBuffers[activeDraftKey]
+      : null
+
+  const registeredBy =
+    currentBuffer?.registeredBy ??
+    savedRegisteredBy
+
+  const notes =
+    currentBuffer?.notes ??
+    savedNotes
+
+  const metadataDirty = Boolean(
+    activeDraftKey &&
+    (
+      registeredBy !== savedRegisteredBy ||
+      notes !== savedNotes
+    )
+  )
+
+  const hasBufferedMetadata = Boolean(
+    currentBuffer
+  )
+
+  const hasBufferedBatchMetadata =
+    batchDrafts.some(
+      draft =>
+        Object.hasOwn(metadataBuffers, draft.key)
+    )
+
+  const canEditMetadata = Boolean(
+    activeDraft &&
+    capturedGeometry &&
+    typeof onDraftMetadataChange === 'function'
+  )
 
   const [saveStatus, setSaveStatus] =
     useState(null)
 
   const [saving, setSaving] =
     useState(false)
+
+  function updateMetadataBuffer(changes) {
+    if (
+      !activeDraftKey ||
+      !canEditMetadata ||
+      metadataSaving ||
+      saving
+    ) {
+      return
+    }
+
+    setMetadataError(null)
+
+    setMetadataBuffers(previous => ({
+      ...previous,
+
+      [activeDraftKey]: {
+        registeredBy: savedRegisteredBy,
+        notes: savedNotes,
+        ...previous[activeDraftKey],
+        ...changes,
+      },
+    }))
+  }
+
+  function clearMetadataBuffer(key) {
+    if (!key) return
+
+    setMetadataBuffers(previous => {
+      const next = { ...previous }
+
+      delete next[key]
+
+      return next
+    })
+  }
+
+  async function handleSaveMetadata() {
+    if (
+      !canEditMetadata ||
+      !metadataDirty ||
+      metadataSaving ||
+      saving ||
+      captureEnabled
+    ) {
+      return
+    }
+
+    const key = activeDraftKey
+
+    setMetadataSaving(true)
+    setMetadataError(null)
+
+    try {
+      const result =
+        await onDraftMetadataChange({
+          registeredBy,
+          notes,
+        })
+
+      if (result?.success !== true) {
+        throw new Error(
+          result?.errors?.join(' ') ||
+          'Metadata could not be saved.'
+        )
+      }
+
+      clearMetadataBuffer(key)
+    } catch (error) {
+      setMetadataError(
+        error?.message ||
+        'Metadata could not be saved.'
+      )
+    } finally {
+      setMetadataSaving(false)
+    }
+  }
+
+  useEffect(() => {
+    if (
+      activeDraftKey &&
+      currentBuffer &&
+      !metadataDirty &&
+      !metadataSaving
+    ) {
+      setMetadataBuffers(previous => {
+        const next = { ...previous }
+
+        delete next[activeDraftKey]
+
+        return next
+      })
+    }
+  }, [
+    activeDraftKey,
+    currentBuffer,
+    metadataDirty,
+    metadataSaving,
+  ])
+
+
 
   const availableLandmarks = useMemo(
     () =>
@@ -549,7 +722,6 @@ function LandmarkCaptureTool({
      anatomical structure changes. */
 
   useEffect(() => {
-    setNotes('')
     setSaveStatus(null)
   }, [
     system,
@@ -647,6 +819,8 @@ function LandmarkCaptureTool({
     selectedLandmark &&
     !existingRegistration &&
     !saving &&
+    !metadataSaving &&
+    !hasBufferedMetadata &&
     typeof onCaptureModeChange ===
       'function' &&
     typeof onClearCapture === 'function'
@@ -667,13 +841,17 @@ function LandmarkCaptureTool({
     }
 
     return window.confirm(
-      'Discard the unsaved landmark coordinates? ' +
+      'Delete the saved landmark draft? ' +
       'The current surface capture will be lost.'
     )
   }
 
   function handleLandmarkChange(event) {
-    if (saving) return
+    if (saving || metadataSaving) {
+      return
+    }
+
+    setMetadataError(null)
 
     const nextLandmarkId =
       event.target.value
@@ -688,13 +866,11 @@ function LandmarkCaptureTool({
       nextLandmarkId
     )
 
-    setNotes('')
-
     setSaveStatus(null)
   }
 
   function handleCaptureToggle() {
-    if (saving) return
+    if (saving || metadataSaving) return
 
     if (captureEnabled) {
       onCaptureModeChange?.(false)
@@ -713,7 +889,13 @@ function LandmarkCaptureTool({
   }
 
   function handleClearCapture() {
-    if (saving) return
+    if (
+      saving ||
+      metadataSaving ||
+      hasBufferedMetadata
+    ) {
+      return
+    }
 
     if (!confirmDiscardCapture()) {
       return
@@ -725,7 +907,9 @@ function LandmarkCaptureTool({
   }
 
   function handleClose() {
-    if (saving) return
+    if (saving || metadataSaving) {
+      return
+    }
 
     onClose?.()
   }
@@ -869,7 +1053,10 @@ function LandmarkCaptureTool({
           <button
             type="button"
             aria-label="Close landmark capture tool"
-            disabled={saving}
+            disabled={
+              saving ||
+              metadataSaving
+            }
             onClick={handleClose}
             style={{
               ...styles.button,
@@ -955,6 +1142,23 @@ function LandmarkCaptureTool({
 
         {/* LANDMARK SELECTION */}
 
+        <LandmarkProgress
+          progress={landmarkProgress}
+          structureName={structureName}
+        />
+
+        <LandmarkBatchRegistration
+          drafts={batchDrafts}
+          structureName={structureName}
+          captureEnabled={captureEnabled}
+          disabled={
+            saving ||
+            metadataSaving ||
+            hasBufferedBatchMetadata
+          }
+          onRegisterBatch={onRegisterBatch}
+        />
+
         <div style={styles.section}>
           <label style={styles.label}>
             Anatomical landmark
@@ -964,6 +1168,7 @@ function LandmarkCaptureTool({
               onChange={handleLandmarkChange}
               disabled={
                 saving ||
+                metadataSaving ||
                 availableLandmarks.length === 0
               }
               style={styles.input}
@@ -979,6 +1184,12 @@ function LandmarkCaptureTool({
                     value={landmark.id}
                   >
                     {landmark.name}
+                    {' — '}
+                    {getLandmarkStatusLabel(
+                      landmarkStatusMap.get(
+                        landmark.id
+                      )
+                    )}
                   </option>
                 )
               )}
@@ -1104,6 +1315,8 @@ function LandmarkCaptureTool({
             fullWidth
             disabled={
               saving ||
+              metadataSaving ||
+              hasBufferedMetadata ||
               (
                 !capturedGeometry &&
                 !captureEnabled
@@ -1128,11 +1341,16 @@ function LandmarkCaptureTool({
             <input
               type="text"
               value={registeredBy}
-              disabled={saving}
+              disabled={
+                saving ||
+                metadataSaving ||
+                captureEnabled ||
+                !canEditMetadata
+              }
               onChange={event =>
-                setRegisteredBy(
-                  event.target.value
-                )
+                updateMetadataBuffer({
+                  registeredBy: event.target.value,
+                })
               }
               placeholder="Registrar name or identifier"
               maxLength={120}
@@ -1146,11 +1364,16 @@ function LandmarkCaptureTool({
 
             <textarea
               value={notes}
-              disabled={saving}
+              disabled={
+                saving ||
+                metadataSaving ||
+                captureEnabled ||
+                !canEditMetadata
+              }
               onChange={event =>
-                setNotes(
-                  event.target.value
-                )
+                updateMetadataBuffer({
+                  notes: event.target.value,
+                })
               }
               placeholder="Anatomical identification, orientation or review considerations..."
               rows={4}
@@ -1163,6 +1386,67 @@ function LandmarkCaptureTool({
               }}
             />
           </label>
+
+          {metadataError && (
+            <StatusMessage type="error">
+              {metadataError}
+              {' '}Your typed metadata has been retained.
+            </StatusMessage>
+          )}
+
+          {metadataDirty && (
+            <StatusMessage>
+              Unsaved metadata changes.
+              Your input is retained within this
+              workspace. Save or discard these
+              changes before registration.
+            </StatusMessage>
+          )}
+
+          {activeDraft && !metadataDirty &&
+            !metadataSaving && (
+              <StatusMessage type="success">
+                Draft metadata matches saved data.
+              </StatusMessage>
+            )}
+
+          <ActionButton
+            icon={Save}
+            primary
+            fullWidth
+            disabled={
+              !canEditMetadata ||
+              !metadataDirty ||
+              metadataSaving ||
+              saving ||
+              captureEnabled
+            }
+            onClick={handleSaveMetadata}
+          >
+            {metadataSaving
+              ? 'Saving draft metadata...'
+              : 'Save draft metadata'}
+          </ActionButton>
+
+          {metadataDirty && (
+            <ActionButton
+              icon={RotateCcw}
+              fullWidth
+              disabled={metadataSaving || saving}
+              onClick={() => {
+                if (
+                  window.confirm(
+                    'Discard unsaved metadata changes?'
+                  )
+                ) {
+                  clearMetadataBuffer(activeDraftKey)
+                  setMetadataError(null)
+                }
+              }}
+            >
+              Discard metadata changes
+            </ActionButton>
+          )}
 
           <div style={styles.card}>
             <DetailRow

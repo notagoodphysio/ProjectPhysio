@@ -1,4 +1,3 @@
-
 /* =========================================================
    NOTAGOODPHYSIO — OSTEOLOGY LAB
    Interactive skeletal anatomy workstation
@@ -3084,97 +3083,297 @@
   font-size: 12px;
 }
 
-/* LARGE DESKTOPS */
+
+/* =========================================================
+   CONSOLIDATED RESPONSIVE WORKSTATION
+========================================================= */
+
+.ost-workspace {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  --ost-left-width: clamp(230px, 17vw, 295px);
+  --ost-right-width: clamp(300px, 22vw, 380px);
+}
+
+.ost-workspace-header {
+  min-width: 0;
+  min-height: 76px;
+  padding: 10px 20px;
+  gap: 12px;
+}
+
+.ost-header-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.ost-header-title {
+  min-width: 0;
+}
+
+.ost-header-title h1 {
+  font-size: clamp(24px, 2.1vw, 30px);
+}
+
+.ost-header-actions {
+  flex-shrink: 0;
+}
+
+.ost-mode-bar {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 5px 12px;
+  overscroll-behavior-x: contain;
+}
+
+.ost-mode-button {
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+.ost-mode-button.is-active::after {
+  bottom: -6px;
+}
+
+.ost-workspace-body {
+  width: 100%;
+  max-width: 100%;
+}
+
+.ost-workspace .ost-viewport-top {
+  flex-wrap: nowrap;
+  padding: 10px 16px;
+  gap: 10px;
+}
+
+.ost-viewport-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.ost-viewport-identity h2 {
+  font-size: clamp(21px, 2vw, 29px);
+}
+
+.ost-viewport-identity p {
+  overflow-wrap: anywhere;
+}
+
+.ost-workspace .ost-viewport-bottom {
+  min-height: 48px;
+  padding: 6px 12px;
+  gap: 12px;
+}
+
+.ost-viewport-bottom > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ost-reset-button {
+  flex-shrink: 0;
+}
+
+.ost-workspace .ost-viewport-tools {
+  max-height: calc(100% - 160px);
+  overscroll-behavior: contain;
+}
+
+.ost-panel-heading {
+  padding: 12px 15px;
+}
+
+.ost-panel-heading > div {
+  min-width: 0;
+}
+
+.ost-panel-footer {
+  min-height: 36px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+
+.ost-information-scroll,
+.ost-tree-scroll {
+  min-width: 0;
+  overscroll-behavior: contain;
+}
+
+.ost-information-scroll {
+  overflow-wrap: anywhere;
+}
+
+.ost-information-scroll input,
+.ost-information-scroll select,
+.ost-information-scroll textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ost-workspace-footer {
+  min-height: 30px;
+  padding: 5px 12px;
+  gap: 8px;
+}
+
+.ost-workspace-notice {
+  min-width: 0;
+  padding: 8px 12px;
+}
+
+.ost-workspace-notice span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* LARGE DESKTOP */
 
 @media (min-width: 1600px) {
-  .ost-workspace {
-    --ost-left-width: 295px;
-    --ost-right-width: 380px;
-  }
-
   .ost-information-scroll {
     padding: 16px;
   }
 }
 
-/* STANDARD LAPTOPS */
+/* STANDARD LAPTOP */
 
 @media (min-width: 1200px) and (max-width: 1350px) {
   .ost-workspace {
-    --ost-left-width: 245px;
+    --ost-left-width: 235px;
     --ost-right-width: 310px;
   }
 
-  .ost-workspace .ost-viewport-top {
-    padding: 12px 15px;
+  .ost-mode-button {
+    padding-inline: 9px;
   }
 
   .ost-workspace .ost-viewport-bottom {
-    gap: 10px;
-    padding-inline: 12px;
+    gap: 8px;
   }
 }
 
-/* SMALL LAPTOPS AND TABLETS */
+/* SMALL LAPTOP AND LANDSCAPE TABLET */
 
 @media (min-width: 900px) and (max-width: 1199px) {
   .ost-workspace {
-    --ost-left-width: 245px;
+    --ost-left-width: 235px;
     --ost-right-width: 320px;
+  }
+
+  .ost-information-panel {
+    max-width: 90%;
+  }
+
+  .ost-mode-button {
+    flex: 0 0 auto;
+    min-width: 100px;
   }
 }
 
-/* MOBILE AND TABLET PANELS */
+/* TABLET AND MOBILE */
 
 @media (max-width: 899px) {
+  .ost-workspace-header {
+    min-height: 68px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .ost-skeletal-panel,
   .ost-information-panel {
-    width: min(90%, 380px);
+    width: min(92%, 380px);
+    max-width: 100%;
   }
 
   .ost-workspace .ost-viewport-top {
-    padding: 12px 15px;
+    padding: 10px 12px;
+  }
+
+  .ost-mode-button {
+    flex: 0 0 auto;
   }
 
   .ost-workspace .ost-viewport-bottom {
-    gap: 12px;
-    padding-inline: 12px;
+    padding-inline: 10px;
   }
 }
 
 /* MOBILE PHONES */
 
 @media (max-width: 560px) {
-  .ost-workspace .ost-viewport-top {
-    padding: 10px 12px;
+  .ost-workspace-header {
+    min-height: 62px;
+    padding: 7px 8px;
+    gap: 6px;
+  }
 
-    gap: 7px;
+  .ost-header-identity {
+    gap: 6px;
+  }
+
+  .ost-header-title h1 {
+    font-size: 23px;
+  }
+
+  .ost-header-title > span {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .ost-header-actions {
+    gap: 3px;
+  }
+
+  .ost-back-button,
+  .ost-workspace-header .ost-icon-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ost-mode-bar {
+    min-height: 50px;
+    padding: 4px 7px;
+  }
+
+  .ost-mode-button {
+    min-height: 42px;
+    min-width: 82px;
+    padding-inline: 10px;
+  }
+
+  .ost-workspace .ost-viewport-top {
+    flex-wrap: wrap;
+    padding: 9px 10px;
+    gap: 5px;
   }
 
   .ost-viewport-identity h2 {
     font-size: 23px;
   }
 
-  .ost-viewport-identity p {
-    font-size: 10px;
+  .ost-viewport-status {
+    margin-top: 0;
   }
 
   .ost-workspace .ost-viewport-tools {
-    left: 7px;
-
+    left: 6px;
+    padding: 3px;
     gap: 3px;
-    padding: 4px;
+    max-height: 55%;
   }
 
   .ost-workspace .ost-view-tool {
-    width: 34px;
-    height: 36px;
+    width: 36px;
+    height: 38px;
   }
 
   .ost-workspace .ost-viewport-bottom {
-    min-height: 49px;
-
+    min-height: 48px;
+    padding: 5px 8px;
     gap: 8px;
-    padding: 7px 10px;
   }
 
   .ost-viewport-bottom-label {
@@ -3186,10 +3385,8 @@
   }
 
   .ost-reset-button {
-    min-height: 36px;
-
-    padding: 7px;
-
+    min-height: 40px;
+    padding: 7px 9px;
     font-size: 10px;
   }
 
@@ -3202,21 +3399,53 @@
   }
 }
 
-/* SHORT SCREENS */
+/* COMPACT MOBILE */
 
-@media (max-height: 650px) {
-  .ost-workspace .ost-viewport-top {
-    padding-block: 8px;
+@media (max-width: 360px) {
+  .ost-header-title h1 {
+    font-size: 20px;
+  }
+
+  .ost-header-title > span {
+    font-size: 6px;
+  }
+
+  .ost-header-actions {
+    gap: 2px;
   }
 
   .ost-workspace .ost-viewport-bottom {
-    min-height: 44px;
+    gap: 5px;
+  }
 
-    padding-block: 5px;
+  .ost-viewport-bottom > div:nth-child(2) {
+    display: none;
+  }
+}
+
+/* SHORT VIEWPORTS */
+
+@media (max-height: 650px) {
+  .ost-workspace-header {
+    min-height: 58px;
+    padding-block: 6px;
+  }
+
+  .ost-workspace .ost-viewport-top {
+    padding-block: 7px;
+  }
+
+  .ost-workspace .ost-viewport-bottom {
+    min-height: 42px;
+    padding-block: 4px;
   }
 
   .ost-workspace .ost-viewport-tools {
-    max-height: 55%;
+    max-height: 50%;
+  }
+
+  .ost-panel-heading {
+    padding-block: 9px;
   }
 }
 
@@ -3225,7 +3454,7 @@
 @media (max-height: 440px) {
   .ost-workspace .ost-viewport-tools {
     top: auto;
-    bottom: 49px;
+    bottom: 52px;
     left: 8px;
 
     flex-direction: row;
@@ -3240,8 +3469,8 @@
   }
 
   .ost-workspace .ost-view-tool {
-    width: 32px;
-    height: 30px;
+    width: 34px;
+    height: 32px;
   }
 
   .ost-viewport-identity h2 {
@@ -3252,20 +3481,374 @@
 /* TOUCH ACCESSIBILITY */
 
 @media (pointer: coarse) {
-  .ost-workspace .ost-view-tool {
+  .ost-workspace .ost-view-tool,
+  .ost-workspace-header .ost-icon-button,
+  .ost-back-button {
     min-width: 44px;
     min-height: 44px;
   }
 
-  .ost-reset-button {
-    min-height: 44px;
-  }
-
+  .ost-mode-button,
+  .ost-reset-button,
   .ost-information-section > button {
-    min-height: 46px;
+    min-height: 44px;
   }
 }
 
 /* =========================================================
    END OF INTERACTIVE WORKSTATION REFINEMENT
 ========================================================= */
+
+/* RESPONSIVE WORKSPACE V2
+   A single grid layout; all controls occupy their own space.
+   The stage is never covered by the toolbar, credits or panels. */
+.ost-workspace {
+  display: grid;
+  grid-template: "header" auto "modes" auto "notice" auto "body" minmax(0, 1fr) "footer" auto / minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ost-workspace-header { grid-area: header; min-width: 0; }
+.ost-mode-bar { grid-area: modes; min-width: 0; }
+.ost-workspace-notice {
+  grid-area: notice;
+  max-height: 72px;
+  overflow: auto;
+  min-width: 0;
+}
+.ost-workspace-footer { grid-area: footer; min-width: 0; }
+
+/* Full mode buttons on wide screens; one accessible native picker elsewhere. */
+.ost-mode-picker { display: none; }
+.ost-mode-bar .ost-mode-button { flex: 1 0 auto; min-width: 0; }
+.ost-mode-picker select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--ost-border);
+  border-radius: 8px;
+  background: var(--ost-ivory);
+  color: var(--ost-plum);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ost-mode-picker select:focus-visible {
+  outline: 2px solid var(--ost-purple);
+  outline-offset: 2px;
+}
+
+.ost-workspace .ost-workspace-body {
+  grid-area: body;
+  position: relative;
+  display: grid;
+  grid-template: "viewport" minmax(0, 1fr) / minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ost-workspace .ost-viewport {
+  grid-area: viewport;
+  display: grid;
+  grid-template:
+    "top top" auto
+    "tools stage" minmax(0, 1fr)
+    "warning warning" auto
+    "credit credit" auto
+    "bottom bottom" auto
+    / auto minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ost-workspace .ost-viewport-top {
+  grid-area: top;
+  position: static !important;
+  inset: auto !important;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  gap: 6px 16px;
+}
+
+.ost-gesture-guide {
+  display: grid;
+  gap: 2px;
+  color: #dccbe9;
+  font-size: 10px;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ost-touch-guide { display: none; }
+@media (pointer: coarse) {
+  .ost-mouse-guide { display: none; }
+  .ost-touch-guide { display: inline; }
+}
+
+.ost-workspace .ost-viewport-stage {
+  grid-area: stage;
+  position: relative !important;
+  inset: auto !important;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: block;
+  pointer-events: auto;
+}
+
+.ost-workspace .ost-viewport-tools {
+  grid-area: tools;
+  position: static;
+  inset: auto;
+  transform: none;
+  align-self: stretch;
+  justify-self: stretch;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #241a30;
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid rgba(220,203,233,.13);
+  backdrop-filter: none;
+}
+.ost-workspace .ost-view-tool {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.ost-workspace .ost-view-tool svg { width: 19px; height: 19px; }
+
+.ost-geometry-warning {
+  grid-area: warning;
+  background: #49345f;
+  color: #faf8f4;
+  font-size: 11px;
+  text-align: center;
+  padding: 5px 10px;
+  overflow-wrap: anywhere;
+}
+.ost-model-credit {
+  grid-area: credit;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1px 12px;
+  padding: 4px 8px;
+  text-align: center;
+  background: #241a30;
+  color: #dccbe9;
+  font-size: 10px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.ost-workspace .ost-viewport-bottom {
+  grid-area: bottom;
+  position: static !important;
+  inset: auto !important;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 10px;
+  gap: 9px;
+}
+.ost-workspace .ost-reset-button { min-height: 44px; font-size: 12px; }
+.ost-workspace .ost-viewport-bottom > div { min-width: 0; }
+.ost-workspace .ost-skeletal-panel,
+.ost-workspace .ost-information-panel {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  animation: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ost-workspace .ost-skeletal-panel { grid-area: left; }
+.ost-workspace .ost-information-panel { grid-area: right; }
+.ost-tree-scroll, .ost-information-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.ost-panel-heading, .ost-panel-footer { flex-shrink: 0; }
+
+@media (min-width: 1200px) {
+  .ost-workspace .ost-workspace-body.has-left-panel {
+    grid-template: "left viewport" minmax(0, 1fr) / var(--ost-left-width) minmax(0, 1fr);
+  }
+  .ost-workspace .ost-workspace-body.has-right-panel {
+    grid-template: "viewport right" minmax(0, 1fr) / minmax(0, 1fr) var(--ost-right-width);
+  }
+  .ost-workspace .ost-workspace-body.has-left-panel.has-right-panel {
+    grid-template: "left viewport right" minmax(0, 1fr) / var(--ost-left-width) minmax(0, 1fr) var(--ost-right-width);
+  }
+}
+
+@media (max-width: 1199px) {
+  .ost-mode-bar { padding: 4px 10px; min-height: 52px; }
+  .ost-mode-bar .ost-mode-button { display: none; }
+  .ost-mode-picker {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--ost-plum);
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1199px) {
+  .ost-workspace .ost-workspace-body.has-left-panel {
+    grid-template: "left viewport" minmax(0, 1fr) / minmax(220px, 34%) minmax(0, 1fr);
+  }
+  .ost-workspace .ost-workspace-body.has-right-panel {
+    grid-template: "viewport right" minmax(0, 1fr) / minmax(0, 1fr) minmax(270px, 36%);
+  }
+  /* Defensive transient state during a breakpoint change. */
+  .ost-workspace .ost-workspace-body.has-left-panel.has-right-panel {
+    grid-template: "viewport right" minmax(0, 1fr) / minmax(0, 1fr) minmax(270px, 36%);
+  }
+  .ost-workspace-body.has-left-panel.has-right-panel > .ost-skeletal-panel { display: none; }
+}
+
+/* Phones: the model and active panel occupy separate vertical rows. */
+@media (max-width: 599px) {
+  .ost-workspace-header {
+    min-height: 56px;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .ost-header-identity { gap: 6px; min-width: 0; }
+  .ost-brand-icon,
+  .ost-development-status,
+  .ost-header-title p,
+  .ost-header-title > span { display: none; }
+  .ost-header-title h1 { font-size: clamp(19px, 5.5vw, 25px); }
+  .ost-header-actions { gap: 2px; }
+  .ost-workspace-header .ost-icon-button,
+  .ost-back-button { width: 44px; height: 44px; min-width: 44px; flex-shrink: 0; }
+  .ost-workspace .ost-viewport {
+    grid-template:
+      "top" auto
+      "stage" minmax(0, 1fr)
+      "tools" auto
+      "warning" auto
+      "credit" auto
+      "bottom" auto
+      / minmax(0, 1fr);
+  }
+  .ost-workspace .ost-viewport-top {
+    display: grid;
+    padding: 6px 10px;
+    gap: 3px;
+  }
+  .ost-viewport-identity > span,
+  .ost-viewport-identity p { display: none; }
+  .ost-viewport-identity h2 { font-size: 21px; line-height: 1.15; overflow-wrap: anywhere; }
+  .ost-gesture-guide { font-size: 10px; }
+  .ost-workspace .ost-viewport-tools {
+    flex-direction: row;
+    justify-content: center;
+    padding: 3px 6px;
+    gap: 4px;
+    border-right: 0;
+    border-top: 1px solid rgba(220,203,233,.13);
+  }
+  /* Disabled, future-only tools need not take scarce space on phones. */
+  .ost-viewport-tools .ost-view-tool:disabled:nth-last-child(-n+2) { display: none; }
+  .ost-workspace .ost-viewport-bottom {
+    min-height: 44px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .ost-viewport-bottom > div:first-child { display: none; }
+  .ost-viewport-bottom > div:nth-child(2) { display: flex; }
+  .ost-viewport-bottom strong { font-size: 11px; }
+  .ost-model-credit { font-size: 10px; padding: 3px 4px; }
+  .ost-workspace-footer { display: none; }
+  .ost-workspace .ost-workspace-body.has-left-panel {
+    grid-template: "viewport" minmax(340px, 1.1fr) "left" minmax(250px, .9fr) / minmax(0, 1fr);
+    overflow-y: auto;
+  }
+  .ost-workspace .ost-workspace-body.has-right-panel,
+  .ost-workspace .ost-workspace-body.has-left-panel.has-right-panel {
+    grid-template: "viewport" minmax(340px, 1.1fr) "right" minmax(200px, .9fr) / minmax(0, 1fr);
+    overflow-y: auto;
+  }
+  .ost-workspace-body.has-left-panel.has-right-panel > .ost-skeletal-panel { display: none; }
+  .ost-workspace .ost-skeletal-panel,
+  .ost-workspace .ost-information-panel {
+    border: 0;
+    border-top: 2px solid var(--ost-purple);
+  }
+  .ost-panel-heading { padding: 5px 12px; }
+  .ost-panel-heading .ost-icon-button { min-width: 44px; min-height: 44px; }
+  .ost-panel-heading h2 { font-size: 20px; }
+  .ost-panel-eyebrow { font-size: 8px; }
+  .ost-search-wrapper { margin: 6px 10px; }
+  .ost-skeleton-summary, .ost-skeletal-panel .ost-panel-footer { display: none; }
+  .ost-full-skeleton-button { margin: 0 10px 5px; min-height: 36px; }
+  .ost-tree-heading { padding: 0 12px 4px; }
+  .ost-tree-row, .ost-search-result { min-height: 44px; }
+  .ost-information-scroll { padding: 10px; }
+  .ost-information-scroll input,
+  .ost-information-scroll select,
+  .ost-information-scroll textarea,
+  .ost-search-wrapper input { font-size: 16px; }
+}
+
+/* In very short windows, prefer vertical scrolling to clipping the 3D canvas.
+   This is also a fallback for on-screen keyboard and phone landscape. */
+@media (max-height: 500px) {
+  .ost-workspace { grid-template-rows: auto auto auto minmax(290px, 1fr) auto; overflow-y: auto; }
+  .ost-workspace-header { min-height: 54px; padding-block: 4px; }
+  .ost-header-title p, .ost-header-title > span, .ost-brand-icon { display: none; }
+  .ost-workspace .ost-viewport-top { padding: 4px 10px; }
+  .ost-viewport-identity p { display: none; }
+  .ost-viewport-identity h2 { font-size: 20px; }
+  .ost-workspace-footer { display: none; }
+  .ost-workspace .ost-view-tool:disabled:nth-last-child(-n+2) { display: none; }
+}

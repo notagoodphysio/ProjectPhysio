@@ -1,4 +1,3 @@
-
 import {
   Component,
   Suspense,
@@ -19,7 +18,6 @@ import {
 import {
   OrbitControls,
   useGLTF,
-  Html,
 } from '@react-three/drei'
 
 import * as THREE from 'three'
@@ -88,12 +86,13 @@ class AnatomyErrorBoundary extends Component {
           style={{
             width: '100%',
             height: '100%',
-            minHeight: '300px',
+            minHeight: 0,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '24px',
+            padding: '12px',
+            overflow: 'auto',
             background: ENGINE_CONFIG.background,
             color: '#FAF8F4',
             textAlign: 'center',
@@ -140,7 +139,18 @@ class AnatomyErrorBoundary extends Component {
 
 function AnatomyLoader() {
   return (
-    <Html center>
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 10,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: ENGINE_CONFIG.background,
+        pointerEvents: 'none',
+      }}
+    >
       <div
         role="status"
         aria-live="polite"
@@ -180,7 +190,7 @@ function AnatomyLoader() {
           Loading anatomical geometry...
         </div>
       </div>
-    </Html>
+    </div>
   )
 }
 
@@ -302,17 +312,13 @@ function getStructureBounds(
    CAMERA FRAMING
 ========================================================= */
 
-function frameCamera({
+function calculateCameraFit({
   camera,
-  controls,
   bounds,
   direction,
   margin = 1.18,
+  aspect = camera.aspect,
 }) {
-  if (!bounds || bounds.isEmpty()) {
-    return false
-  }
-
   const center = bounds.getCenter(
     new THREE.Vector3()
   )
@@ -361,7 +367,7 @@ function frameCamera({
 
   const horizontalTangent =
     verticalTangent *
-    Math.max(camera.aspect, 0.01)
+    Math.max(aspect, 0.01)
 
   const corners = []
 
@@ -413,6 +419,23 @@ function frameCamera({
     radius * 0.1,
     0.001
   )
+
+  return { center, radius, viewDirection, distance }
+}
+
+function frameCamera({
+  camera,
+  controls,
+  bounds,
+  direction,
+  margin = 1.18,
+}) {
+  if (!bounds || bounds.isEmpty()) {
+    return false
+  }
+
+  const { center, radius, viewDirection, distance } =
+    calculateCameraFit({ camera, bounds, direction, margin })
 
   camera.position
     .copy(center)
@@ -719,6 +742,8 @@ function AnatomyCameraController({
   )
 
   const initialViewRef = useRef(null)
+  const framingRef = useRef(null)
+  const previousAspectRef = useRef(null)
 
   const previousResetRef = useRef(resetKey)
   const previousFocusRef = useRef(focusKey)
@@ -750,6 +775,9 @@ function AnatomyCameraController({
 
     if (!success) return
 
+    framingRef.current = { bounds: data.fullBounds, margin: 1.18 }
+    previousAspectRef.current = width / height
+
     initialViewRef.current = {
       model: data.model,
       position: camera.position.clone(),
@@ -776,6 +804,49 @@ function AnatomyCameraController({
     focusKey,
     invalidate,
   ])
+
+  /* Preserve rotation, pan and relative zoom when the real canvas
+     changes aspect (including when a panel opens). */
+  useEffect(() => {
+    if (width <= 0 || height <= 0) return
+
+    const aspect = width / height
+    const previousAspect = previousAspectRef.current
+    previousAspectRef.current = aspect
+
+    const controls = controlsRef.current
+    const frame = framingRef.current
+
+    if (
+      !controls || !frame || !previousAspect ||
+      Math.abs(aspect - previousAspect) < 0.0001 ||
+      previousResetRef.current !== resetKey ||
+      previousFocusRef.current !== focusKey
+    ) return
+
+    const offset = camera.position.clone().sub(controls.target)
+    if (offset.lengthSq() < 0.000001) return
+
+    const direction = offset.clone().normalize()
+    const previousFit = calculateCameraFit({
+      camera, ...frame, direction, aspect: previousAspect,
+    })
+    const nextFit = calculateCameraFit({
+      camera, ...frame, direction, aspect,
+    })
+    const newDistance = offset.length() * nextFit.distance / previousFit.distance
+    if (!Number.isFinite(newDistance) || newDistance <= 0) return
+
+    controls.maxDistance = Math.max(controls.maxDistance, newDistance * 2)
+    camera.far = Math.max(camera.far, newDistance + nextFit.radius * 100)
+    camera.position.copy(controls.target).addScaledVector(
+      direction,
+      Math.max(controls.minDistance, newDistance)
+    )
+    camera.updateProjectionMatrix()
+    controls.update()
+    invalidate()
+  }, [width, height, camera, controlsRef, resetKey, focusKey, invalidate])
 
   /* Restore complete model framing */
 
@@ -809,6 +880,7 @@ function AnatomyCameraController({
       margin: 1.18,
     })
 
+    framingRef.current = { bounds: data.fullBounds, margin: 1.18 }
     invalidate()
   }, [
     resetKey,
@@ -856,6 +928,7 @@ function AnatomyCameraController({
       margin: 1.22,
     })
 
+    framingRef.current = { bounds, margin: 1.22 }
     invalidate()
   }, [
     focusKey,
@@ -1410,7 +1483,7 @@ function AnatomyScene({
         controlsRef={controlsRef}
       />
 
-      <Suspense fallback={<AnatomyLoader />}>
+      <Suspense fallback={null}>
         <AnatomyModel
           modelUrl={modelUrl}
           selectedIds={selectedIds}
@@ -1583,6 +1656,7 @@ function AnatomyScene({
 
 function AnatomyCanvas({
   modelUrl = DEFAULT_MODEL_URL,
+  minHeight = 300,
 
   selectedStructure = null,
   selectedStructures = null,
@@ -1668,6 +1742,26 @@ function AnatomyCanvas({
     [focusStructures]
   )
 
+  const [loadedModelUrl, setLoadedModelUrl] =
+    useState(null)
+
+  const geometryReadyCallbackRef =
+    useRef(onGeometryReady)
+
+  useEffect(() => {
+    geometryReadyCallbackRef.current =
+      onGeometryReady
+  }, [onGeometryReady])
+
+  const handleCanvasGeometryReady = useCallback(
+    data => {
+      setLoadedModelUrl(data.modelUrl)
+
+      geometryReadyCallbackRef.current?.(data)
+    },
+    []
+  )
+
   const safeOpacity = Number.isFinite(opacity)
     ? Math.max(0, Math.min(1, opacity))
     : 1
@@ -1679,7 +1773,7 @@ function AnatomyCanvas({
         position: 'relative',
         width: '100%',
         height: '100%',
-        minHeight: '300px',
+        minHeight,
         overflow: 'hidden',
         background: ENGINE_CONFIG.background,
         touchAction: 'none',
@@ -1741,7 +1835,7 @@ function AnatomyCanvas({
               onStructureSelect
             }
             onGeometryReady={
-              onGeometryReady
+              handleCanvasGeometryReady
             }
 
             landmarkRegistrations={
@@ -1819,6 +1913,10 @@ function AnatomyCanvas({
             }
           />
         </Canvas>
+
+        {loadedModelUrl !== modelUrl && (
+          <AnatomyLoader />
+        )}
       </AnatomyErrorBoundary>
     </div>
   )
