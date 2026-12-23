@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
-import { BookOpen, Info, Layers3, Crosshair, Activity, Network, Stethoscope, Scan, GraduationCap, ExternalLink, Box } from 'lucide-react'
+import { BookOpen, Info, Layers3, Crosshair, Activity, Network, Stethoscope, Scan, GraduationCap, ExternalLink, Box, Scissors } from 'lucide-react'
 import { MYOLOGY_ATTACHMENT_SOURCE_NAMES } from './data/muscleRegistry.js'
 import {ACADEMIC_MUSCLES,ACADEMIC_COVERAGE,getAcademicMuscle,getMuscleStudy,searchAcademicMuscles,createMuscleQuiz} from './data/muscleAcademicRegistry.js'
 import {matchSummary} from './data/studyNavigation.js'
 import {IMAGING_MODALITIES,findMyologyImaging} from './data/myologyImagingCatalog.js'
 
 export const STUDY_MODES=[
-  ['explore','Explore',Box],['layers','Layers',Layers3],['attachments','Attachments',Crosshair],
+  ['explore','Explore',Box],['landmarks','Landmarks',Crosshair],['layers','Layers',Layers3],['attachments','Attachments',Network],['section','Section',Scissors],
   ['function','Function',Activity],['neurovascular','Neurovascular',Network],
   ['clinical','Clinical',Stethoscope],['imaging','Imaging',Scan],['quiz','Quiz',GraduationCap]
 ]

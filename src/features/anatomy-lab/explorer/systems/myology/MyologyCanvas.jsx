@@ -4,10 +4,12 @@ import { OrbitControls, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import hybrid from './data/hybridManifest.json'
+import asset from './data/myologyStudyAsset.json'
+import { normalizeWeights, planeParameters } from './data/myologyStudyGeometry.js'
 
 import { MYOLOGY_MESHES, getMuscleMeshById } from './data/muscleRegistry.js'
 
-const MODEL_URL = import.meta.env.BASE_URL + 'models/anatomy/myology/v3/hybrid.glb'
+const MODEL_URL = import.meta.env.BASE_URL + 'models/anatomy/myology/v3/hybrid.glb?v=' + asset.version.slice(7)
 const ASSET_BASE = import.meta.env.BASE_URL + 'models/anatomy/myology/v3/'
 const expectedIds = new Set(MYOLOGY_MESHES.map(r => r.id))
 
@@ -122,20 +124,78 @@ function disposeAsset(scene) {
   materials.forEach(m=>m?.dispose())
 }
 
-function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQuality,showSkeleton,onDetailStatus,zoomRequest,onSkeletonUnavailable}) {
+// Capture a point relative to the original triangle, not camera or display scale.
+function triangleAt(mesh,faceIndex){
+  const geometry=mesh?.geometry,position=geometry?.getAttribute('position'),index=geometry?.getIndex()
+  if(!position||!Number.isSafeInteger(faceIndex)||faceIndex<0||faceIndex*3+2>=(index?.count??position.count))return null
+  const vertices=[0,1,2].map(i=>index?index.getX(faceIndex*3+i):faceIndex*3+i)
+  if(vertices.some(i=>!Number.isInteger(i)||i<0||i>=position.count))return null
+  const points=vertices.map(i=>new THREE.Vector3().fromBufferAttribute(position,i))
+  if(points.some(p=>!p.toArray().every(Number.isFinite)))return null
+  const triangle=new THREE.Triangle(...points)
+  return triangle.getArea()>0?triangle:null
+}
+
+function resolveStudyPin(prepared,pin){
+  const mesh=prepared.parts.get(pin.structureId)?.[pin.meshIndex]
+  const triangle=triangleAt(mesh,pin.faceIndex),weights=normalizeWeights(pin.weights)
+  if(!mesh||!triangle||!weights)return null
+  const local=triangle.a.clone().multiplyScalar(weights[0]).addScaledVector(triangle.b,weights[1]).addScaledVector(triangle.c,weights[2])
+  const position=mesh.localToWorld(local)
+  if(!position.toArray().every(Number.isFinite))return null
+  const extent=prepared.extent.get(pin.structureId).getSize(new THREE.Vector3())
+  const radius=THREE.MathUtils.clamp(Math.max(extent.x,extent.y,extent.z)*.035,.0006,.009)
+  return {pin,position:position.toArray(),radius}
+}
+
+function StudyPinMarkers({prepared,pins,visibleIds,activePin,onInvalidPins,armed,onPinSelect}){
+  const resolved=useMemo(()=>pins.map(pin=>({pin,marker:resolveStudyPin(prepared,pin)})),[prepared,pins])
+  const {invalidate}=useThree()
+  useEffect(()=>{
+    onInvalidPins(resolved.filter(p=>!p.marker).map(p=>p.pin.id))
+    invalidate()
+  },[resolved,onInvalidPins,invalidate])
+  return <group>{resolved.filter(({marker,pin})=>marker&&visibleIds.has(pin.structureId)).map(({marker,pin})=>
+    <mesh key={pin.id} position={marker.position}
+      raycast={armed?()=>null:THREE.Mesh.prototype.raycast}
+      onClick={event=>{if(armed||event.delta>5)return;event.stopPropagation();onPinSelect(pin)}}>
+      <sphereGeometry args={[marker.radius*(activePin===pin.id?1.45:1),12,8]}/>
+      <meshBasicMaterial color={activePin===pin.id?'#FFF3A1':'#E4DCFF'}/>
+    </mesh>)}</group>
+}
+
+function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQuality,showSkeleton,onDetailStatus,zoomRequest,onSkeletonUnavailable,mode,section,armed,pins,activePin,onPinCapture,onInvalidPins,onPinError,onPinSelect}) {
   const { scene } = useGLTF(MODEL_URL, false, false)
   const prepared = useMemo(() => prepareScene(scene),[scene])
-  const { camera,size,invalidate } = useThree()
+  const { camera,size,invalidate,gl } = useThree()
   const controls = useRef()
   const materials = useRef(null)
   const [detail,setDetail] = useState(null)
   const [skeletonReady,setSkeletonReady]=useState(false)
   const visibilityRef=useRef(visibleIds)
   visibilityRef.current=visibleIds
-  const detailWanted = !lowQuality && selectedId && visibleIds.has(selectedId) && frameRequest.ids?.length===1 && frameRequest.ids[0]===selectedId ? hybrid.structures[selectedId]?.detail : null
+  const landmarkMode=mode==='landmarks'
+  const detailWanted = !landmarkMode && !lowQuality && selectedId && visibleIds.has(selectedId) && frameRequest.ids?.length===1 && frameRequest.ids[0]===selectedId ? hybrid.structures[selectedId]?.detail : null
   const previousFrame = useRef(null)
   const previousSize = useRef(null)
   const lastZoom=useRef(zoomRequest)
+  const clip=useMemo(()=>{
+    if(mode!=='section'||!section?.enabled)return null
+    const bounds=new THREE.Box3()
+    for(const id of visibleIds){const box=prepared.extent.get(id);if(box)bounds.union(box)}
+    if(bounds.isEmpty())return null
+    const p=planeParameters(section,bounds)
+    return p?new THREE.Plane(new THREE.Vector3(...p.normal),p.constant):null
+  },[mode,section,visibleIds,prepared])
+  // The global plane clips all viewer materials, including on-demand detail and
+  // skeletal context, without modifying or rebuilding the source geometry.
+  useLayoutEffect(()=>{
+    const previous=gl.clippingPlanes
+    gl.clippingPlanes=clip?[clip]:[]
+    invalidate()
+    return ()=>{gl.clippingPlanes=previous;invalidate()}
+  },[gl,clip,invalidate])
+
   useLayoutEffect(() => {
     const normal = new THREE.MeshStandardMaterial({color:'#B66B63',roughness:.63,metalness:0})
     const support = new THREE.MeshStandardMaterial({color:'#D9C5A8',roughness:.84,metalness:0})
@@ -174,7 +234,7 @@ function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQua
     let cancelled=false, loaded=null, originalMaterials=null, displayMaterial=null
     setDetail(null)
     if (!detailWanted) {
-      onDetailStatus(lowQuality?'Lightweight rendering':selectedId?'Base geometry · Focus for detail':'Full body · Base geometry')
+      onDetailStatus(landmarkMode?'Base geometry · study pins':lowQuality?'Lightweight rendering':selectedId?'Base geometry · Focus for detail':'Full body · Base geometry')
       return
     }
     const id=selectedId
@@ -215,7 +275,7 @@ function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQua
       for(const mesh of prepared.parts.get(id)||[])mesh.visible=visibilityRef.current.has(id)
       invalidate()
     }
-  },[prepared,selectedId,detailWanted,lowQuality,onDetailStatus,invalidate])
+  },[prepared,selectedId,detailWanted,lowQuality,landmarkMode,onDetailStatus,invalidate])
 
   useEffect(()=>{
     setSkeletonReady(false)
@@ -234,6 +294,23 @@ function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQua
       invalidate()
     }
   },[prepared,showSkeleton,invalidate,onDetailStatus,onSkeletonUnavailable])
+
+  // Reveal the reverse side of the cut surface, not a synthetic cross-section cap.
+  const sectionActive=mode==='section'&&!!section?.enabled
+  useLayoutEffect(()=>{
+    if(!sectionActive)return
+    const previous=new Map()
+    prepared.root.traverse(node=>{
+      if(!node.isMesh)return
+      for(const m of Array.isArray(node.material)?node.material:[node.material]){
+        if(!m||previous.has(m))continue
+        previous.set(m,m.side)
+        if(m.side!==THREE.DoubleSide){m.side=THREE.DoubleSide;m.needsUpdate=true}
+      }
+    })
+    invalidate()
+    return ()=>{for(const [m,side] of previous){if(m.side!==side){m.side=side;m.needsUpdate=true}};invalidate()}
+  },[sectionActive,prepared,detail,skeletonReady,selectedId,visibleIds,showSkeleton,invalidate])
 
   useLayoutEffect(() => {
     if (!controls.current || size.width<=0 || size.height<=0) return
@@ -270,13 +347,24 @@ function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQua
     if(event.delta>5)return
     const hit=event.intersections.find(item=>{
       const id=prepared.meshToId.get(item.object)
-      return id && visibleIds.has(id) && item.object.visible
+      return id && visibleIds.has(id) && item.object.visible && (!clip||clip.distanceToPoint(item.point)>=-1e-7) && (mode!=='landmarks'||prepared.parts.get(id)?.includes(item.object))
     })
     if(!hit)return
     const id=prepared.meshToId.get(hit.object)
     event.stopPropagation()
+    if(mode==='landmarks'&&armed){
+      if(id!==armed.structureId){onPinError('Tap the selected muscle; another surface was hit.');return}
+      const meshIndex=prepared.parts.get(id).indexOf(hit.object)
+      const triangle=triangleAt(hit.object,hit.faceIndex)
+      const point=hit.object.worldToLocal(hit.point.clone())
+      const bary=triangle?.getBarycoord(point,new THREE.Vector3())
+      const weights=bary&&normalizeWeights(bary.toArray())
+      if(!weights||meshIndex<0){onPinError('Could not capture this triangle. Try another visible point.');return}
+      onPinCapture({structureId:id,meshIndex,faceIndex:hit.faceIndex,weights})
+      return
+    }
     onSelect(id)
-  },[prepared,visibleIds,onSelect])
+  },[prepared,visibleIds,onSelect,mode,armed,clip,onPinCapture,onPinError])
   return <>
     <color attach="background" args={['#30273A']}/>
     <hemisphereLight args={['#FFF5EB','#C5AEBE',1.65]}/>
@@ -286,6 +374,7 @@ function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQua
     <OrbitControls ref={controls} makeDefault enableDamping dampingFactor={.12}
       minPolarAngle={.02} maxPolarAngle={Math.PI-.02}/>
     <primitive object={prepared.root} dispose={null} onClick={pick}/>
+    {mode==='landmarks'&&<StudyPinMarkers prepared={prepared} pins={pins} visibleIds={visibleIds} activePin={activePin} onInvalidPins={onInvalidPins} armed={armed} onPinSelect={onPinSelect}/>}
   </>
 }
 
