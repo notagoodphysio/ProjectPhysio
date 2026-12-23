@@ -133,9 +133,9 @@ const anatomySystems = [
 
     route: '/anatomy/explorer/neurology',
 
-    status: 'Planned',
+    status: 'In development',
 
-    workspaceAvailable: false,
+    workspaceAvailable: true,
   },
 
   {

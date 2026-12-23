@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "status": "local-educational-intensity-preview-not-diagnostic",
+  "assets": [
+    {
+      "sequence": "T1",
+      "sourceFile": "A1_grayT1-1mm_resample.nrrd",
+      "file": "t1.u8",
+      "sourceSha256": "1fdb69d9a544916bef324ebf600016f41d03d364999c26a863a53cab6c438b51",
+      "bytes": 2097152,
+      "dimensions": [
+        128,
+        128,
+        128
+      ],
+      "sourceDimensions": [
+        256,
+        256,
+        256
+      ],
+      "spacing": [
+        2,
+        2,
+        2
+      ],
+      "factor": 2,
+      "displayRange": [
+        0,
+        731
+      ],
+      "sha256": "010a40234eb44e2e705d87d4ddd192ef9b8ead83cfc61efde1f630f5920fd967"
+    },
+    {
+      "sequence": "T2",
+      "sourceFile": "A1_grayT2-1mm_resample.nrrd",
+      "file": "t2.u8",
+      "sourceSha256": "03c08f2fa60c9e538ab496b97e0caf7920c5045f2581209654fb8f2bd48e6f25",
+      "bytes": 2097152,
+      "dimensions": [
+        128,
+        128,
+        128
+      ],
+      "sourceDimensions": [
+        256,
+        256,
+        256
+      ],
+      "spacing": [
+        2,
+        2,
+        2
+      ],
+      "factor": 2,
+      "displayRange": [
+        0,
+        311
+      ],
+      "sha256": "cbb735c64e2533c3e0a42d245107298bda55f36f8aa3850c18961e651d697cbc"
+    }
+  ],
+  "unavailable": []
+}
