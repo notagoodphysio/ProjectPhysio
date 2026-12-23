@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Brain, Box, BookOpen, Crosshair, Layers3, Scissors, GraduationCap, Search, Focus, Eye, EyeOff, RotateCcw, ZoomIn, ZoomOut, Ellipsis, X, Maximize2, Minimize2, PanelLeft, PanelRight, Download, Activity, Network, Stethoscope, Scan, ListTree } from 'lucide-react'
+import { ArrowLeft, Brain, Box, BookOpen, Crosshair, Layers3, Scissors, GraduationCap, Search, Focus, Eye, EyeOff, RotateCcw, ZoomIn, ZoomOut, Ellipsis, X, Maximize2, Minimize2, PanelLeft, PanelRight, Download, Activity, Network, Stethoscope, Scan, ListTree, Compass, ChevronRight } from 'lucide-react'
 import AnatomySourceCredits from '../../engine/AnatomySourceCredits.jsx'
 import NeurologyCanvas from './NeurologyCanvas.jsx'
 import {AcademicRecord,AcademicTools,AcademicQuiz,getNote} from './NeurologyAcademic.jsx'
@@ -45,30 +45,34 @@ function downloadPins(pins){
 }
 function ModelToolbar({controls}) {
  const menu=useRef(null)
+ const quick=controls.filter(c=>['camera','isolate'].includes(c.id))
  return <>
-  <div className="neu-toolbar" role="group" aria-label="Model controls">{controls.map(({id,label,Icon,action,disabled})=><button type="button" key={id} className="neu-tool" disabled={disabled} title={label} aria-label={label} onClick={action}><Icon size={20}/></button>)}</div>
+  <div className="neu-compact-tools" role="group" aria-label="Quick model actions">{quick.map(({id,label,Icon,action,disabled,pressed})=><button type="button" key={id} disabled={disabled} aria-pressed={pressed} title={label} aria-label={label} onClick={action}><Icon size={20}/></button>)}</div>
+  <div className="neu-toolbar" role="group" aria-label="Model controls">{controls.map(({id,label,Icon,action,disabled,pressed})=><button type="button" key={id} className="neu-tool" disabled={disabled} aria-pressed={pressed} title={label} aria-label={label} onClick={action}><Icon size={20}/></button>)}</div>
   <button type="button" className="neu-tool-launcher" aria-haspopup="dialog" aria-label="Open model controls" title="Model controls" onClick={()=>menu.current?.showModal()}><Ellipsis size={20}/><span>Tools</span></button>
   <dialog ref={menu} className="neu-dialog neu-tool-dialog" aria-label="Model controls"><header><h2>Model controls</h2><button type="button" aria-label="Close model controls" onClick={()=>menu.current?.close()}><X/></button></header><div className="neu-menu neu-option-grid">
-   {controls.map(({id,label,Icon,action,disabled})=><button type="button" key={id} disabled={disabled} onClick={()=>{menu.current?.close();action()}}><Icon size={18}/>{label}</button>)}
+   {controls.map(({id,label,Icon,action,disabled,pressed})=><button type="button" key={id} disabled={disabled} aria-pressed={pressed} onClick={()=>{menu.current?.close();action()}}><Icon size={18}/>{label}</button>)}
   </div></dialog>
  </>
 }
-function MobileNav({mode,setMode,setLayout,controls,low,setLow}) {
+function MobileNav({mode,layout,setMode,setLayout,controls,low,setLow,scope,switchScope}) {
  const study=useRef(null),more=useRef(null)
  const open=ref=>{if(ref.current&&!ref.current.open)ref.current.showModal()}
  useEffect(()=>{const m=window.matchMedia(compactQuery),fn=e=>{if(!e.matches){study.current?.close();more.current?.close()}};m.addEventListener('change',fn);return()=>m.removeEventListener('change',fn)},[])
- return <nav className="neu-mobile-nav" aria-label="Mobile workspace">
-  <button aria-pressed={mode==='explore'} onClick={()=>setMode('explore',true)}><Box size={19}/>Explore</button>
-  <button aria-pressed={mode==='landmarks'} onClick={()=>setMode('landmarks',true)}><Crosshair size={19}/>Landmarks</button>
-  <button aria-pressed={!['explore','landmarks'].includes(mode)} aria-haspopup="dialog" onClick={()=>open(study)}><BookOpen size={19}/>Study</button>
-  <button aria-haspopup="dialog" onClick={()=>open(more)}><Ellipsis size={19}/>More</button>
-  <dialog ref={study} className="neu-dialog" aria-label="Study tools"><header><h2>Study</h2><button aria-label="Close study menu" onClick={()=>study.current.close()}><X/></button></header><div className="neu-menu">
-   {MODES.slice(2).map(([id,label,Icon])=><button key={id} onClick={()=>{study.current.close();setMode(id,true)}}><Icon size={20}/>{label}</button>)}
+ return <nav className="neu-mobile-nav" aria-label="Mobile anatomy workspace">
+  <button aria-pressed={mode==='explore'} onClick={()=>setMode('explore',true)}><Box size={20} aria-hidden="true"/><span>Explore</span></button>
+  <button aria-pressed={mode==='landmarks'} onClick={()=>setMode('landmarks',true)}><Crosshair size={20} aria-hidden="true"/><span>Landmarks</span></button>
+  <button aria-pressed={!['explore','landmarks'].includes(mode)} aria-haspopup="dialog" onClick={()=>open(study)}><BookOpen size={20} aria-hidden="true"/><span>Study</span></button>
+  <button aria-haspopup="dialog" onClick={()=>open(more)}><Ellipsis size={20} aria-hidden="true"/><span>More</span></button>
+  <dialog ref={study} className="neu-dialog" aria-label="Study modes"><header><h2>Study</h2><button aria-label="Close study menu" onClick={()=>study.current.close()}><X/></button></header><div className="neu-menu">
+   {MODES.slice(2).map(([id,label,Icon])=><button className="neu-mobile-menu-row" key={id} aria-pressed={mode===id} onClick={()=>{study.current.close();setMode(id,true)}}><span className="neu-mobile-menu-icon"><Icon size={21}/></span><strong>{label}</strong><ChevronRight size={17}/></button>)}
   </div></dialog>
-  <dialog ref={more} className="neu-dialog" aria-label="Workspace options"><header><h2>More options</h2><button aria-label="Close options" onClick={()=>more.current.close()}><X/></button></header><div className="neu-menu">
-   <h3>Workspace layout</h3><div className="neu-option-grid">{[['model','Model'],['split','Interactive study'],['read','Full reading'],['browser','Browse structures'],['full','Full model']].map(([id,label])=><button key={id} onClick={()=>{more.current.close();setLayout(id)}}>{label}</button>)}</div>
-   <h3>Model controls</h3><div className="neu-option-grid">{controls.map(({id,label,Icon,action,disabled})=><button key={id} disabled={disabled} onClick={()=>{more.current.close();action();setLayout('model')}}><Icon size={17}/>{label}</button>)}</div>
+  <dialog ref={more} className="neu-dialog" aria-label="Workspace options"><header><h2>Workspace options</h2><button aria-label="Close options" onClick={()=>more.current.close()}><X/></button></header><div className="neu-menu">
+   <h3>Workspace layout</h3><div className="neu-option-grid">{[['model','Exploration'],['split','Interactive study'],['read','Full reading'],['full','Full model'],['browser','Browse structures']].map(([id,label])=><button key={id} aria-pressed={layout===id} onClick={()=>{more.current.close();setLayout(id)}}>{label}</button>)}</div>
+   <h3>Neural atlas</h3><div className="neu-option-grid">{[['body','Body nerves'],['brain','Brain atlas']].map(([id,label])=><button key={id} aria-pressed={scope===id} onClick={()=>{more.current.close();switchScope(id);setLayout('model')}}>{label}</button>)}</div>
+   <h3>Model controls</h3><div className="neu-option-grid">{controls.map(({id,label,Icon,action,disabled,pressed})=><button key={id} disabled={disabled} aria-pressed={pressed} onClick={()=>{more.current.close();action();setLayout('model')}}><Icon size={17}/>{label}</button>)}</div>
    <label className="neu-field">Graphics quality<select value={low?'low':'balanced'} onChange={e=>setLow(e.target.value==='low')}><option value="low">Low — lightweight rendering</option><option value="balanced">Balanced</option></select></label>
+   <details className="neu-gesture-help"><summary>Gesture guide</summary><p>Drag to rotate, pinch to zoom, use two fingers to pan, and tap a structure to select it.</p></details>
    <div className="neu-credit-dark neu-source-trigger"><AnatomySourceCredits model={credits}/></div>
   </div></dialog>
  </nav>
@@ -186,35 +190,42 @@ export default function Neurology(){
  }
  const hide=()=>{if(!activeVisible)return;setHidden(h=>new Set([...h,selected]));setIsolated(null);setArmed(null);setQuiz(null);setAnswer(null);focus(null)}
  const show=()=>{clearVisibility();setArmed(null);focus(null)}
- const isolate=()=>{if(!activeVisible)return;setIsolated(selected);setArmed(null);focus([selected])}
+ const isolate=()=>{if(!activeVisible)return;setArmed(null);if(isolated===selected){setIsolated(null);focus(null,true)}else{setIsolated(selected);focus([selected])}}
  const startQuiz=()=>{const q=quizFor(rows.filter(r=>visibleIds.has(r.id)),quiz?.targetId);setQuiz(q);setAnswer(null);setArmed(null);setSection({...defaultSection});if(q)focus([q.targetId])}
  const capture=useCallback(p=>{setPins(prev=>prev.length>=100?prev:[...prev,{...p,id:crypto.randomUUID?.()||'pin-'+Date.now()+'-'+Math.random()}]);setArmed(null)},[])
  const controls=[
  {id:'zoom-in',label:'Zoom in',Icon:ZoomIn,action:()=>setZoom({factor:.8})},{id:'zoom-out',label:'Zoom out',Icon:ZoomOut,action:()=>setZoom({factor:1.25})},
- {id:'focus',label:'Focus selection',Icon:Focus,action:()=>focus([selected]),disabled:!activeVisible},{id:'isolate',label:'Isolate',Icon:Crosshair,action:isolate,disabled:!activeVisible},
+ {id:'focus',label:'Focus selection',Icon:Focus,action:()=>focus([selected]),disabled:!activeVisible},{id:'isolate',label:isolated===selected&&selected?'Exit isolation':'Isolate selection',Icon:Crosshair,action:isolate,disabled:!activeVisible,pressed:!!isolated&&isolated===selected},
  {id:'hide',label:'Hide selected',Icon:EyeOff,action:hide,disabled:!activeVisible},{id:'show',label:'Show loaded',Icon:Eye,action:show},
+ {id:'camera',label:'Reset camera',Icon:Compass,action:()=>focus(isolated?[isolated]:null,true)},
  {id:'reset',label:'Reset workspace',Icon:RotateCcw,action:reset}
  ].map(c=>({...c,disabled:!!c.disabled||(mode==='quiz'&&['isolate','hide','focus'].includes(c.id))}))
  const detailProps={mode,selected:row,scope,loaded:rows,visibleIds,group,setGroup:changeGroup,files,setFiles:changeBrainFiles,pins,armed,setArmed,removePin:id=>setPins(p=>p.filter(x=>x.id!==id)),section,setSection,quiz,answer,setAnswer,startQuiz,focus,compact,setLayout,onAcademicSelect:selectAcademic,clearQuiz:()=>{setQuiz(null);setAnswer(null)}}
  const brainFileOptions=scope==='brain'?groupFiles(atlas,scope,group):[]
+ const infoOpen=layout==='split'||layout==='read'
  const pickedTitle=mode==='quiz'&&quiz&&!answer?'Identify the highlighted structure':row?displayName(row):groupName(scope)
+ const scopeControls=<div className="neu-scope-bar" aria-label="Neural atlas scope"><div className="neu-scope-options"><button aria-pressed={scope==='body'} onClick={()=>switchScope('body')}>Body nerves</button><button aria-pressed={scope==='brain'} onClick={()=>switchScope('brain')}>Brain atlas</button></div>
+   <div className="neu-scope-tools">{scope==='brain'&&<><label className="neu-sr" htmlFor="neu-region">Brain group</label><select id="neu-region" value={group} onChange={e=>changeGroup(e.target.value)}>{brainGroups.map(g=><option key={g}>{g}</option>)}</select>{brainFileOptions.length>1&&<><label className="neu-sr" htmlFor="neu-chunk">Brain data files</label><select id="neu-chunk" value={files.length>1?'group':files[0]} onChange={e=>changeBrainFiles(e.target.value==='group'?brainFileOptions:[e.target.value])}>{brainFileOptions.map((f,i)=><option key={f} value={f}>Part {i+1} · {fmtBytes(fileMeta.get(f).bytes)}</option>)}<option value="group">All group parts · {fmtBytes(brainFileOptions.reduce((s,f)=>s+fileMeta.get(f).bytes,0))}</option></select></>}</>}
+   <span className="neu-scope-count">{rows.length} loaded records · {fmtBytes(totalBytes)}</span></div>
+  </div>
  return <main className={'neu-page neu-layout-'+layout+(browserOpen?'':' neu-browser-closed')+(detailsOpen?'':' neu-details-closed')}>
   <header className="neu-header">
    <Link className="neu-header-btn" to="/anatomy/explorer" aria-label="Back to anatomy explorer"><ArrowLeft/></Link><div className="neu-brand-icon"><Brain size={27}/></div>
    <div className="neu-brand"><span>NOTAGOODPHYSIO · ANATOMY LAB</span><h1>Neurology</h1><p>The nervous system workstation</p></div>
-   <span className="neu-preview">V2.4 · Imaging study</span>
+   <span className="neu-preview">V2.5 · Preview</span>
    <button className="neu-header-btn neu-desktop" title="Toggle structure browser" aria-label="Toggle structure browser" aria-pressed={browserOpen} onClick={()=>setBrowserOpen(v=>!v)}><PanelLeft size={20}/></button>
    <button className="neu-header-btn neu-desktop" title="Toggle structure details" aria-label="Toggle structure details" aria-pressed={detailsOpen} onClick={()=>setDetailsOpen(v=>!v)}><PanelRight size={20}/></button>
    <button className="neu-header-btn neu-desktop" aria-label={layout==='full'?'Exit full model':'Full model'} onClick={()=>setLayout(layout==='full'?'model':'full')}>{layout==='full'?<Minimize2/>:<Maximize2/>}</button>
+   <div className="neu-compact-actions">
+    <button type="button" aria-label="Browse structures" title="Browse structures" aria-pressed={layout==='browser'} onClick={()=>setLayout(layout==='browser'?'model':'browser')}><PanelLeft size={19}/></button>
+    <button type="button" aria-label="Toggle structure details" title="Structure details" aria-pressed={infoOpen} onClick={()=>setLayout(infoOpen?'model':'split')}><PanelRight size={19}/></button>
+    <button type="button" aria-label="Full model" title="Full model" onClick={()=>setLayout('full')}><Maximize2 size={19}/></button>
+   </div>
   </header>
   <nav className="neu-mode-nav" aria-label="Study modes">{MODES.map(([id,label,Icon])=><button key={id} aria-pressed={mode===id} onClick={()=>modeChange(id)}><Icon size={18}/><span>{label}</span></button>)}</nav>
-  <MobileNav mode={mode} setMode={modeChange} setLayout={setLayout} controls={controls} low={low} setLow={setLow}/>
-  <div className="neu-scope-bar"><div className="neu-scope-options"><button aria-pressed={scope==='body'} onClick={()=>switchScope('body')}>Body nerves</button><button aria-pressed={scope==='brain'} onClick={()=>switchScope('brain')}>Brain atlas</button></div>
-   <div className="neu-scope-tools">{scope==='brain'&&<><label className="neu-sr" htmlFor="neu-region">Brain group</label><select id="neu-region" value={group} onChange={e=>changeGroup(e.target.value)}>{brainGroups.map(g=><option key={g}>{g}</option>)}</select>{brainFileOptions.length>1&&<><label className="neu-sr" htmlFor="neu-chunk">Brain data files</label><select id="neu-chunk" value={files.length>1?'group':files[0]} onChange={e=>changeBrainFiles(e.target.value==='group'?brainFileOptions:[e.target.value])}>{brainFileOptions.map((f,i)=><option key={f} value={f}>Part {i+1} · {fmtBytes(fileMeta.get(f).bytes)}</option>)}<option value="group">All group parts · {fmtBytes(brainFileOptions.reduce((s,f)=>s+fileMeta.get(f).bytes,0))}</option></select></>}</>}
-   <span className="neu-scope-count">{rows.length} loaded records · {fmtBytes(totalBytes)}</span></div>
-  </div>
+  {!compact&&scopeControls}
   <div className="neu-workspace">
-   <aside className="neu-browser">
+   <aside className="neu-browser" aria-label="Structure browser">
     <header className="neu-panel-header"><div><span>STRUCTURE BROWSER</span><h2>Neural atlas</h2></div><button className="neu-mobile-only" aria-label="Return to model" onClick={()=>setLayout('model')}><X/></button></header>
     <div className="neu-filters">
      <label className="neu-search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search structures…" aria-label="Search structures"/></label>
@@ -224,15 +235,22 @@ export default function Neurology(){
     </div>
     <div className="neu-list" aria-label="Neural structures">{result.map(r=><button key={r.id} className="neu-list-item" aria-pressed={selected===r.id} onClick={()=>selectFromList(r.id)}><strong>{displayName(r)}</strong><small>{r.group}{files.includes(r.assetFile)?'':' · On demand'}</small></button>)}{!result.length&&<p className="neu-empty">No matching structures.</p>}</div>
    </aside>
-   <section className="neu-viewer">
-    <div className="neu-viewer-head"><div><span>NEUROLOGY / {mode.toUpperCase()}</span><h2>{pickedTitle}</h2><p>{scope==='body'?'Body source geometry':'Brain native source coordinates'} · {visibleIds.size} visible source records</p></div>{layout==='full'&&<button className="neu-tool" onClick={()=>setLayout('model')} aria-label="Exit full model"><Minimize2 size={20}/></button>}</div>
+   <section className="neu-viewer" aria-label="Model workspace" inert={compact&&layout==='browser'?true:undefined}>
+    <div className="neu-viewer-head"><div><span>NEUROLOGY / {mode.toUpperCase()}</span><h2>{pickedTitle}</h2><p>{scope==='body'?'Body source geometry':'Brain native source coordinates'} · {visibleIds.size} visible source records</p></div>{layout==='full'&&!compact&&<button className="neu-tool" onClick={()=>setLayout('model')} aria-label="Exit full model"><Minimize2 size={20}/></button>}</div>
     {armed&&<div className="neu-pin-banner">Tap the selected structure to add “{armed.label}”. <button onClick={()=>setArmed(null)}>Cancel</button></div>}
     <div className="neu-model-area"><div className="neu-model-stage"><ModelToolbar controls={controls}/>
+     {compact&&layout!=='full'&&scopeControls}
+     {compact&&layout==='full'&&<button type="button" className="neu-return-model" onClick={()=>setLayout('model')}><Minimize2 size={18}/>Return</button>}
      <NeurologyCanvas scope={scope} files={files} visibleIds={visibleIds} selectedId={selected} quizId={mode==='quiz'?quiz?.targetId:null} frameRequest={frameRequest} zoomRequest={zoomRequest} section={section} pins={pins} armed={armed} onPick={selectFromModel} onPin={capture} lowQuality={low}/>
     </div></div>
-    <footer className="neu-viewer-footer"><div className="neu-selection-label"><strong>{mode==='quiz'&&quiz&&!answer?'Quiz in progress':row?displayName(row):'Tap a structure'}</strong><span>{scope==='brain'?'Brain view · separate source frame':activeVisible?'Selection visible':'Rotate · pinch or scroll to zoom'}</span></div><div className="neu-mobile-only neu-mobile-actions"><button onClick={()=>setLayout('browser')}><Search size={16}/>Browse</button><button onClick={()=>setLayout(layout==='split'?'model':'split')}><BookOpen size={16}/>Study</button></div><div className="neu-desktop neu-source-trigger"><AnatomySourceCredits model={credits}/></div></footer>
+    <footer className="neu-viewer-footer"><div className="neu-selection-label"><strong>{mode==='quiz'&&quiz&&!answer?'Quiz in progress':row?displayName(row):'Tap a structure to study it'}</strong><span>{scope==='brain'?'Brain view · separate source frame':activeVisible?'Selection visible':visibleIds.size+' structures visible'}</span></div><button className="neu-mobile-study" type="button" onClick={()=>setLayout('split')} aria-expanded={infoOpen}><BookOpen size={16}/>Details</button><div className="neu-desktop neu-source-trigger"><AnatomySourceCredits model={credits}/></div></footer>
    </section>
-   <aside className="neu-details"><header className="neu-panel-header"><div><span>ANATOMICAL INTELLIGENCE</span><h2>Structure details</h2></div><button className="neu-mobile-only" aria-label="Return to model" onClick={()=>setLayout('model')}><X/></button></header><div className="neu-detail-scroll" ref={detailsScroll}><StructureDetails {...detailProps}/></div><div className="neu-mobile-only neu-reading-actions"><button onClick={()=>setLayout('model')}>Model</button><button onClick={()=>setLayout('read')}>Full reading</button></div></aside>
+   <aside className="neu-details" aria-label="Structure details"><header className="neu-panel-header neu-desktop-details-heading"><div><span>ANATOMICAL INTELLIGENCE</span><h2>Structure details</h2></div></header><div className="neu-mobile-study-heading">
+    <select aria-label="Study mode" value={mode} onChange={e=>{modeChange(e.target.value);}}>{MODES.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
+    <button type="button" aria-label={layout==='read'?'Return to interactive study':'Expand reading'} onClick={()=>setLayout(layout==='read'?'split':'read')}>{layout==='read'?<Minimize2 size={19}/>:<Maximize2 size={19}/>}</button>
+    <button type="button" aria-label="Close study panel" onClick={()=>setLayout('model')}><X size={20}/></button>
+   </div><div className="neu-detail-scroll" ref={detailsScroll}><StructureDetails {...detailProps}/></div></aside>
   </div>
+  <MobileNav mode={mode} layout={layout} setMode={modeChange} setLayout={setLayout} controls={controls} low={low} setLow={setLow} scope={scope} switchScope={switchScope}/>
  </main>
 }
