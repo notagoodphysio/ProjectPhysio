@@ -81,6 +81,7 @@ import {
   Bookmark,
   Settings,
   Focus,
+  Ellipsis,
 } from 'lucide-react'
 
 /* =========================================================
@@ -124,6 +125,14 @@ const OSTEOLOGY_MODEL_SOURCE = Object.freeze({
 })
 
 const EMPTY_LANDMARK_ITEMS = Object.freeze([])
+
+// Keep this breakpoint synchronized with Responsive Workspace V4 in Osteology.css.
+const COMPACT_WORKSPACE_QUERY =
+  '(max-width: 599px), (max-width: 1199px) and (max-height: 500px)'
+
+function isCompactWorkspace() {
+  return window.matchMedia(COMPACT_WORKSPACE_QUERY).matches
+}
 
 const explorationModes = [
   {
@@ -675,6 +684,156 @@ function ModeBar({ activeMode, onModeChange }) {
   )
 }
 
+/* Mobile workspace navigation. The same mode IDs and callbacks are used by
+   the desktop tabs, mobile study controls and the existing information panel. */
+const studyModes = explorationModes.filter(mode =>
+  mode.id !== 'explore' && mode.id !== 'landmarks'
+)
+
+function MobileWorkspaceNavigation({
+  activeMode,
+  onSelectMode,
+  onSetLayout,
+  rightPanelOpen,
+  sheetExpanded,
+  modelOnly,
+  renderQuality,
+  onRenderQualityChange,
+  isolatedMesh,
+  hasSelection,
+  opacity,
+  onToggleIsolation,
+  onHideSelected,
+  onRevealAll,
+  onToggleOpacity,
+  onResetCamera,
+  onResetWorkspace,
+  landmarkCaptureEnabled,
+}) {
+  const studyRef = useRef(null)
+  const moreRef = useRef(null)
+
+  useEffect(() => {
+    const media = window.matchMedia(COMPACT_WORKSPACE_QUERY)
+    const closeOnWide = event => {
+      if (!event.matches) {
+        if (studyRef.current?.open) studyRef.current.close()
+        if (moreRef.current?.open) moreRef.current.close()
+      }
+    }
+    media.addEventListener('change', closeOnWide)
+    return () => media.removeEventListener('change', closeOnWide)
+  }, [])
+
+  const inStudy = studyModes.some(mode => mode.id === activeMode)
+  const open = ref => {
+    if (ref.current && !ref.current.open) ref.current.showModal()
+  }
+  const chooseStudy = mode => {
+    studyRef.current?.close()
+    onSelectMode(mode)
+  }
+  const chooseLayout = layout => {
+    moreRef.current?.close()
+    onSetLayout(layout)
+  }
+  const act = callback => {
+    moreRef.current?.close()
+    callback()
+  }
+
+  return (
+    <nav className="ost-mobile-nav" aria-label="Mobile anatomy workspace">
+      <button type="button" aria-pressed={activeMode === 'explore'}
+        onClick={() => onSelectMode('explore')}>
+        <Box size={20} aria-hidden="true" /><span>Explore</span>
+      </button>
+      <button type="button" aria-pressed={activeMode === 'landmarks'}
+        onClick={() => onSelectMode('landmarks')}>
+        <Crosshair size={20} aria-hidden="true" /><span>Landmarks</span>
+      </button>
+      <button type="button" aria-pressed={inStudy} aria-haspopup="dialog"
+        onClick={() => open(studyRef)}>
+        <BookOpen size={20} aria-hidden="true" /><span>Study</span>
+      </button>
+      <button type="button" aria-haspopup="dialog"
+        onClick={() => open(moreRef)}>
+        <Ellipsis size={20} aria-hidden="true" /><span>More</span>
+      </button>
+
+      <dialog ref={studyRef} className="ost-mobile-dialog" aria-label="Study modes">
+        <div className="ost-mobile-dialog-heading">
+          <h2>Study</h2>
+          <button type="button" className="ost-mobile-close" aria-label="Close study menu"
+            onClick={() => studyRef.current?.close()}><X size={20} /></button>
+        </div>
+        <div className="ost-mobile-dialog-content">
+          {studyModes.map(mode => {
+            const Icon = mode.icon
+            return (
+              <button key={mode.id} type="button" className="ost-mobile-menu-row"
+                aria-pressed={activeMode === mode.id} onClick={() => chooseStudy(mode.id)}>
+                <span className="ost-mobile-menu-icon"><Icon size={21} aria-hidden="true" /></span>
+                <span><strong>{mode.label}</strong><small>{mode.description}</small></span>
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
+            )
+          })}
+        </div>
+      </dialog>
+
+      <dialog ref={moreRef} className="ost-mobile-dialog" aria-label="Workspace options">
+        <div className="ost-mobile-dialog-heading">
+          <h2>Workspace options</h2>
+          <button type="button" className="ost-mobile-close" aria-label="Close workspace options"
+            onClick={() => moreRef.current?.close()}><X size={20} /></button>
+        </div>
+        <div className="ost-mobile-dialog-content">
+          <h3>Workspace layout</h3>
+          <div className="ost-mobile-option-grid">
+            <button type="button" aria-pressed={!rightPanelOpen && !modelOnly}
+              disabled={landmarkCaptureEnabled} onClick={() => chooseLayout('explore')}>Exploration</button>
+            <button type="button" aria-pressed={rightPanelOpen && !sheetExpanded}
+              onClick={() => chooseLayout('split')}>Interactive study</button>
+            <button type="button" aria-pressed={rightPanelOpen && sheetExpanded}
+              disabled={landmarkCaptureEnabled} onClick={() => chooseLayout('read')}>Full reading</button>
+            <button type="button" aria-pressed={modelOnly}
+              disabled={landmarkCaptureEnabled} onClick={() => chooseLayout('model')}>Full model</button>
+          </div>
+          <h3>Model controls</h3>
+          <div className="ost-mobile-option-grid">
+            <button type="button" disabled={!hasSelection && !isolatedMesh}
+              onClick={() => act(onToggleIsolation)}><Focus size={17} />{isolatedMesh ? 'Exit isolation' : 'Isolate'}</button>
+            <button type="button" disabled={!hasSelection}
+              onClick={() => act(onHideSelected)}><EyeOff size={17} />Hide selected</button>
+            <button type="button" onClick={() => act(onRevealAll)}><Eye size={17} />Reveal all</button>
+            <button type="button" disabled={landmarkCaptureEnabled} aria-pressed={opacity < 1}
+              onClick={() => act(onToggleOpacity)}><Layers3 size={17} />Transparency</button>
+            <button type="button" onClick={() => act(onResetCamera)}><Compass size={17} />Reset camera</button>
+            <button type="button" onClick={() => act(onResetWorkspace)}><RotateCcw size={17} />Reset workspace</button>
+          </div>
+          <label className="ost-mobile-quality">
+            <span>Graphics quality</span>
+            <select value={renderQuality}
+              onChange={event => onRenderQualityChange(event.target.value)}>
+              <option value="low">Low — fewer rendered pixels</option>
+              <option value="balanced">Balanced (default)</option>
+              <option value="high">High — sharper on dense displays</option>
+            </select>
+          </label>
+          <details className="ost-mobile-gesture-help">
+            <summary>Gesture guide</summary>
+            <p>Drag to rotate, pinch to zoom, use two fingers to pan, and tap a bone to select it.</p>
+          </details>
+          <div className="ost-mobile-sources">
+            <AnatomySourceCredits model={OSTEOLOGY_MODEL_SOURCE} />
+          </div>
+        </div>
+      </dialog>
+    </nav>
+  )
+}
+
 /* =========================================================
    RECURSIVE ANATOMICAL TREE
 ========================================================= */
@@ -1020,6 +1179,10 @@ function AnatomyViewport({
   focusStructures,
   onGeometryReady,
   onReset,
+  onOpenDetails,
+  onExitModelOnly,
+  renderQuality,
+  rightPanelOpen,
 
   landmarkRegistrations,
   landmarkCaptureEnabled,
@@ -1050,6 +1213,7 @@ function AnatomyViewport({
           </span>
 
           <h2>{structureName}</h2>
+          <span className="ost-mobile-geometry-status">3D geometry · Review pending</span>
 
           <p>
             {selectedBone
@@ -1065,9 +1229,9 @@ function AnatomyViewport({
             Drag to rotate · Scroll to zoom · Right-drag to pan
           </span>
           <span className="ost-touch-guide">
-            Drag to rotate · Pinch to zoom · Two fingers to pan
+            Rotate · Pinch to zoom · Two-finger pan
           </span>
-          <span>
+          <span className={landmarkCaptureEnabled ? 'ost-capture-hint' : 'ost-select-hint'}>
             {landmarkCaptureEnabled
               ? 'Tap or click to position draft'
               : 'Tap or click to select'}
@@ -1078,6 +1242,7 @@ function AnatomyViewport({
       <div className="ost-viewport-stage">
         <AnatomyCanvas
           minHeight={0}
+          renderQuality={renderQuality}
           selectedStructures={selectedMesh?.meshIds || []}
           onStructureSelect={onStructureSelect}
           isolatedStructures={isolatedMesh}
@@ -1234,11 +1399,27 @@ function AnatomyViewport({
           type="button"
           className="ost-reset-button"
           onClick={onReset}
+          aria-label="Reset workspace"
+          title="Reset workspace"
         >
           <RotateCcw size={15} />
-          Reset workspace
+          <span className="ost-reset-label">Reset workspace</span>
         </button>
       </div>
+
+      <div className="ost-mobile-summary">
+        <div className="ost-mobile-summary-text">
+          <strong>{structureName}</strong>
+          <span>{selectedBone ? 'Individual bone' : selectedMesh ? 'Source geometry' : 'Tap a bone to study it'}{selectedBone?.side ? ' · ' + selectedBone.side : ''}</span>
+        </div>
+        <button type="button" onClick={onOpenDetails} aria-expanded={rightPanelOpen}>
+          <BookOpen size={16} aria-hidden="true" /> Details
+        </button>
+      </div>
+      <button type="button" className="ost-mobile-exit-model"
+        onClick={onExitModelOnly} aria-label="Exit full model view">
+        <Minimize size={18} aria-hidden="true" /> Return
+      </button>
 
       <div className="ost-model-credit">
         <span>3D geometry · Review pending</span>
@@ -1264,6 +1445,9 @@ function InformationPanel({
   selectedMesh,
   activeMode,
   onClose,
+  sheetExpanded = false,
+  onToggleSheetSize,
+  onStudyModeChange,
 
   landmarkContext,
   landmarkContextStatus,
@@ -1297,33 +1481,66 @@ function InformationPanel({
     ? getBoneLabel(selectedBone)
     : selectedMesh?.name || 'Skeletal system'
 
+  const informationScrollRef = useRef(null)
+  useEffect(() => {
+    if (isCompactWorkspace() && informationScrollRef.current) {
+      informationScrollRef.current.scrollTop = 0
+    }
+  }, [activeMode, selectedBone?.id, selectedMesh?.id])
+
   return (
     <aside
-      className="ost-information-panel"
+      className={[
+        'ost-information-panel',
+        sheetExpanded && !landmarkCaptureEnabled ? 'is-sheet-expanded' : '',
+        landmarkCaptureEnabled ? 'is-capturing' : '',
+      ].filter(Boolean).join(' ')}
       aria-label="Anatomical information"
     >
       <div className="ost-panel-heading">
-        <div>
+        <div className="ost-information-title">
           <span className="ost-panel-eyebrow">
             ANATOMICAL INTELLIGENCE
           </span>
           <h2>Structure details</h2>
         </div>
+        <div className="ost-mobile-study-switch">
+          <select aria-label="Switch anatomical study mode" value={activeMode}
+            onChange={event => onStudyModeChange(event.target.value)}>
+            {explorationModes.map(item => (
+              <option key={item.id} value={item.id}>{item.label}</option>
+            ))}
+          </select>
+        </div>
 
-        <button
-          type="button"
-          className="ost-icon-button"
-          onClick={onClose}
-          aria-label="Close information panel"
-        >
-          <X size={17} />
-        </button>
+        <div className="ost-information-heading-actions">
+          <button
+            type="button"
+            className="ost-icon-button ost-sheet-size-button"
+            aria-label={sheetExpanded && !landmarkCaptureEnabled
+              ? 'Reduce structure details' : 'Expand structure details'}
+            title={sheetExpanded && !landmarkCaptureEnabled ? 'Reduce details' : 'Expand details'}
+            aria-pressed={sheetExpanded && !landmarkCaptureEnabled}
+            disabled={landmarkCaptureEnabled}
+            onClick={onToggleSheetSize}
+          >
+            {sheetExpanded && !landmarkCaptureEnabled
+              ? <Minimize size={17} /> : <Maximize size={17} />}
+          </button>
+          <button
+            type="button"
+            className="ost-icon-button"
+            onClick={onClose}
+            aria-label="Close information panel"
+          >
+            <X size={17} />
+          </button>
+        </div>
       </div>
 
-      <div className="ost-information-scroll">
-
+      <div className="ost-information-scroll" ref={informationScrollRef}>
         {LANDMARK_DEVELOPMENT_ENABLED && (
-          <div style={{
+          <div className={`ost-detail-workspace-status${activeMode === 'landmarks' ? ' is-landmarks' : ''}`} style={{
             marginBottom: '14px',
             minWidth: 0,
           }}>
@@ -1337,7 +1554,7 @@ function InformationPanel({
           </div>
         )}
 
-        <div className="ost-structure-card">
+        <div className="ost-structure-card ost-detail-selection-card">
           <div className="ost-structure-icon">
             <Bone size={30} strokeWidth={1.3} />
           </div>
@@ -1387,7 +1604,7 @@ function InformationPanel({
           )}
         </div>
 
-        <div className="ost-active-mode-card">
+        <div className="ost-active-mode-card ost-detail-mode-card">
           <span>ACTIVE EXPLORATION MODE</span>
           <strong>{mode.label}</strong>
           <p>{mode.description}</p>
@@ -1638,10 +1855,13 @@ function InformationPanel({
           </div>
         )}
 
-
+        <p className="ost-mobile-academic-notice">
+          <Info size={14} aria-hidden="true" />
+          Referenced anatomical content in development
+        </p>
       </div>
 
-      <div className="ost-panel-footer">
+      <div className="ost-panel-footer ost-information-review-footer">
         <Info size={15} />
         <span>
           Referenced anatomical content in development
@@ -1838,6 +2058,10 @@ function Osteology() {
   const [rightPanelOpen, setRightPanelOpen] =
     useState(() => window.matchMedia('(min-width: 1200px)').matches)
 
+  const [sheetExpanded, setSheetExpanded] = useState(false)
+  const [modelOnly, setModelOnly] = useState(false)
+  const [renderQuality, setRenderQuality] = useState('balanced')
+
   const [fullscreen, setFullscreen] =
     useState(false)
 
@@ -1988,6 +2212,7 @@ function Osteology() {
     if (!rightPanelOpen) {
       setLandmarkCaptureOpen(false)
       setLandmarkCaptureEnabled(false)
+      setSheetExpanded(false)
     }
   }, [rightPanelOpen])
 
@@ -2180,6 +2405,7 @@ function Osteology() {
     focusMeshes(meshIds)
 
     setActiveDraftLandmarkId('')
+    setSheetExpanded(false)
     setLandmarkCaptureEnabled(false)
     setLandmarkCaptureOpen(true)
   }
@@ -2232,6 +2458,7 @@ function Osteology() {
     // Preserve the current draft until
     // another valid surface point is captured.
 
+    setSheetExpanded(false)
     setLandmarkCaptureEnabled(true)
 
     setWorkspaceNotice(
@@ -2750,11 +2977,61 @@ function Osteology() {
   }, [leftPanelOpen, rightPanelOpen])
 
   function openInformationPanel() {
+    setModelOnly(false)
+    if (!rightPanelOpen) setSheetExpanded(false)
     setRightPanelOpen(true)
 
     if (!window.matchMedia('(min-width: 1200px)').matches) {
       setLeftPanelOpen(false)
     }
+  }
+
+  // A selection does not resize or automatically cover the compact 3D stage.
+  // The explicit Details button and header panel toggle can open the sheet.
+  function revealSelectionInformation() {
+    if (isCompactWorkspace()) {
+      setLeftPanelOpen(false)
+      return
+    }
+    openInformationPanel()
+  }
+
+  function handleMobileModeChange(mode) {
+    if (!explorationModes.some(item => item.id === mode)) return
+    setModelOnly(false)
+    setLeftPanelOpen(false)
+    handleModeChange(mode)
+    setSheetExpanded(false)
+    if (mode === 'explore') {
+      closeLandmarkCapture()
+      setRightPanelOpen(false)
+    } else {
+      setRightPanelOpen(true)
+    }
+  }
+
+  function handleMobilePanelModeChange(mode) {
+    if (!explorationModes.some(item => item.id === mode)) return
+    handleModeChange(mode)
+    if (mode === 'landmarks') setSheetExpanded(false)
+  }
+
+  function handleMobileLayout(layout) {
+    if (landmarkCaptureEnabled && layout !== 'split') return
+    setLeftPanelOpen(false)
+    setModelOnly(layout === 'model')
+    setSheetExpanded(layout === 'read')
+    const showDetails = layout === 'split' || layout === 'read'
+    if (!showDetails) closeLandmarkCapture()
+    setRightPanelOpen(showDetails)
+  }
+
+  function changeOpacity(value) {
+    if (landmarkCaptureEnabled) {
+      setWorkspaceNotice('Finish surface capture before changing transparency.')
+      return
+    }
+    setOpacity(value)
   }
 
   /* Hierarchy-to-geometry selection */
@@ -2783,7 +3060,7 @@ function Osteology() {
     setSelectedMesh(meshIds.length ? { id: meshIds[0], meshIds, name: getBoneLabel(bone), category: 'standard-bone' } : null)
     setHiddenStructures(previous => previous.filter(item => !meshIds.includes(item)))
     if (meshIds.length) focusMeshes(meshIds)
-    openInformationPanel()
+    revealSelectionInformation()
   }
 
   function handleStructureSelect(structure) {
@@ -2820,7 +3097,7 @@ function Osteology() {
     setSelectedId(bone?.id || null)
     setSelectedMesh({ ...structure, meshIds, name: bone ? getBoneLabel(bone) : getMeshDisplayName(structure.id), category: metadata?.category || 'Unclassified' })
     setHiddenStructures(previous => previous.filter(item => !meshIds.includes(item)))
-    openInformationPanel()
+    revealSelectionInformation()
   }
 
   function toggleIsolation() {
@@ -2864,6 +3141,12 @@ function Osteology() {
     closeLandmarkCapture()
     setSelectedLandmarkKey(null)
     setActiveMode('explore')
+    setModelOnly(false)
+    setSheetExpanded(false)
+    if (isCompactWorkspace()) {
+      setLeftPanelOpen(false)
+      setRightPanelOpen(false)
+    }
     setSelectedId(null)
     setSelectedMesh(null)
     setIsolatedMesh(null)
@@ -2885,6 +3168,7 @@ function Osteology() {
 
   function toggleRightPanel() {
     const opening = !rightPanelOpen
+    if (opening) setSheetExpanded(false)
     setRightPanelOpen(opening)
 
     if (opening && !window.matchMedia('(min-width: 1200px)').matches) {
@@ -2920,7 +3204,7 @@ function Osteology() {
   return (
     <main
       ref={workspaceRef}
-      className="ost-workspace"
+      className={`ost-workspace${modelOnly ? ' is-model-only' : ''}`}
     >
       <WorkspaceHeader
         leftPanelOpen={leftPanelOpen}
@@ -2962,6 +3246,7 @@ function Osteology() {
           'ost-workspace-body',
           leftPanelOpen ? 'has-left-panel' : '',
           rightPanelOpen ? 'has-right-panel' : '',
+          rightPanelOpen && sheetExpanded && !landmarkCaptureEnabled ? 'is-reading' : '',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -2988,22 +3273,17 @@ function Osteology() {
           onHideSelected={hideSelectedStructure}
           onRevealAll={revealAllStructures}
           opacity={opacity}
-          onOpacityChange={value => {
-            if (landmarkCaptureEnabled) {
-              setWorkspaceNotice(
-                'Finish surface capture before changing transparency.'
-              )
-              return
-            }
-
-            setOpacity(value)
-          }}
+          onOpacityChange={changeOpacity}
           resetKey={resetKey}
           onResetCamera={resetCamera}
           focusKey={focusKey}
           focusStructures={focusStructures}
           onGeometryReady={handleGeometryReady}
           onReset={handleReset}
+          onOpenDetails={openInformationPanel}
+          onExitModelOnly={() => setModelOnly(false)}
+          renderQuality={renderQuality}
+          rightPanelOpen={rightPanelOpen}
 
           landmarkRegistrations={
             landmarkRegistrations
@@ -3065,6 +3345,9 @@ function Osteology() {
             selectedBone={selectedBone}
             selectedMesh={selectedMesh}
             activeMode={activeMode}
+            sheetExpanded={sheetExpanded}
+            onToggleSheetSize={() => setSheetExpanded(previous => !previous)}
+            onStudyModeChange={handleMobilePanelModeChange}
 
             landmarkContext={
               landmarkContext
@@ -3145,6 +3428,27 @@ function Osteology() {
           />
         )}
       </div>
+
+      <MobileWorkspaceNavigation
+        activeMode={activeMode}
+        onSelectMode={handleMobileModeChange}
+        onSetLayout={handleMobileLayout}
+        rightPanelOpen={rightPanelOpen}
+        sheetExpanded={sheetExpanded}
+        modelOnly={modelOnly}
+        renderQuality={renderQuality}
+        onRenderQualityChange={setRenderQuality}
+        isolatedMesh={isolatedMesh}
+        hasSelection={Boolean(selectedMesh)}
+        opacity={opacity}
+        onToggleIsolation={toggleIsolation}
+        onHideSelected={hideSelectedStructure}
+        onRevealAll={revealAllStructures}
+        onToggleOpacity={() => changeOpacity(opacity === 1 ? 0.35 : 1)}
+        onResetCamera={resetCamera}
+        onResetWorkspace={handleReset}
+        landmarkCaptureEnabled={landmarkCaptureEnabled}
+      />
 
       <WorkspaceStatusBar
         selectedBone={selectedBone}

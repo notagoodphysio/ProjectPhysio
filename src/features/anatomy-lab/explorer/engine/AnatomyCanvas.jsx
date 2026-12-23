@@ -1657,6 +1657,7 @@ function AnatomyScene({
 function AnatomyCanvas({
   modelUrl = DEFAULT_MODEL_URL,
   minHeight = 300,
+  renderQuality = 'balanced',
 
   selectedStructure = null,
   selectedStructures = null,
@@ -1785,7 +1786,7 @@ function AnatomyCanvas({
       >
         <Canvas
           frameloop="demand"
-          dpr={[1, 1.5]}
+          dpr={renderQuality === 'low' ? 1 : renderQuality === 'high' ? [1, 2] : [1, 1.5]}
           shadows={false}
           camera={{
             position: [0, 0, 4],
