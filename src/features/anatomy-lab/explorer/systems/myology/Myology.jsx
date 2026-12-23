@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import {
   Activity, ArrowLeft, BookOpen, Box, Crosshair, Eye, EyeOff, Focus,
-  Layers3, RotateCcw, Search, SlidersHorizontal, X, ZoomIn, ZoomOut, Maximize2, Minimize2
+  Layers3, RotateCcw, Search, SlidersHorizontal, X, ZoomIn, ZoomOut, Maximize2, Minimize2, Compass, Ellipsis, ChevronRight, PanelLeft, PanelRight
 } from 'lucide-react'
 import AnatomySourceCredits from '../../engine/AnatomySourceCredits.jsx'
 import MyologyCanvas from './MyologyCanvas.jsx'
@@ -16,6 +16,56 @@ import './Myology.css'
 import hybrid from './data/hybridManifest.json'
 
 const allIds = MYOLOGY_MESHES.map(r=>r.id)
+const COMPACT_QUERY = '(max-width: 1000px), (max-width: 1199px) and (max-height: 500px)'
+const studyModes = STUDY_MODES.filter(([id])=>id!=='explore' && id!=='layers')
+
+function MobileNavigation({mode,layout,onSelectMode,onSetLayout,controls,lowQuality,onQualityChange}){
+  const studyRef=useRef(null)
+  const moreRef=useRef(null)
+  useEffect(()=>{
+    const media=window.matchMedia(COMPACT_QUERY)
+    const closeOnWide=event=>{
+      if(!event.matches){
+        if(studyRef.current?.open)studyRef.current.close()
+        if(moreRef.current?.open)moreRef.current.close()
+      }
+    }
+    media.addEventListener('change',closeOnWide)
+    return ()=>media.removeEventListener('change',closeOnWide)
+  },[])
+  const open=ref=>{if(ref.current&&!ref.current.open)ref.current.showModal()}
+  const chooseStudy=id=>{studyRef.current?.close();onSelectMode(id)}
+  const chooseLayout=id=>{moreRef.current?.close();onSetLayout(id)}
+  return <nav className="myo-mobile-nav" aria-label="Mobile anatomy workspace">
+    <button type="button" aria-pressed={mode==='explore'} onClick={()=>onSelectMode('explore')}><Box size={20} aria-hidden="true"/><span>Explore</span></button>
+    <button type="button" aria-pressed={mode==='layers'} onClick={()=>onSelectMode('layers')}><Layers3 size={20} aria-hidden="true"/><span>Layers</span></button>
+    <button type="button" aria-pressed={studyModes.some(([id])=>id===mode)} aria-haspopup="dialog" onClick={()=>open(studyRef)}><BookOpen size={20} aria-hidden="true"/><span>Study</span></button>
+    <button type="button" aria-haspopup="dialog" onClick={()=>open(moreRef)}><Ellipsis size={20} aria-hidden="true"/><span>More</span></button>
+    <dialog ref={studyRef} className="myo-mobile-dialog" aria-label="Study modes">
+      <div className="myo-mobile-dialog-heading"><h2>Study</h2><button type="button" className="myo-mobile-close" aria-label="Close study menu" onClick={()=>studyRef.current?.close()}><X size={20}/></button></div>
+      <div className="myo-mobile-dialog-content">
+        {studyModes.map(([id,label,Icon])=><button key={id} type="button" className="myo-mobile-menu-row" aria-pressed={mode===id} onClick={()=>chooseStudy(id)}><span className="myo-mobile-menu-icon"><Icon size={21} aria-hidden="true"/></span><strong>{label}</strong><ChevronRight size={17} aria-hidden="true"/></button>)}
+      </div>
+    </dialog>
+    <dialog ref={moreRef} className="myo-mobile-dialog" aria-label="Workspace options">
+      <div className="myo-mobile-dialog-heading"><h2>Workspace options</h2><button type="button" className="myo-mobile-close" aria-label="Close workspace options" onClick={()=>moreRef.current?.close()}><X size={20}/></button></div>
+      <div className="myo-mobile-dialog-content">
+        <h3>Workspace layout</h3>
+        <div className="myo-mobile-option-grid">
+          {[['model','Exploration'],['split','Interactive study'],['read','Full reading'],['full','Full model']].map(([id,label])=><button key={id} type="button" aria-pressed={layout===id} onClick={()=>chooseLayout(id)}>{label}</button>)}
+          <button type="button" onClick={()=>chooseLayout('browser')}><Search size={17}/>Browse muscles</button>
+        </div>
+        <h3>Model controls</h3>
+        <div className="myo-mobile-option-grid">
+          {controls.map(({id,label,Icon,action,disabled,pressed})=><button key={id} type="button" disabled={disabled} aria-pressed={pressed} onClick={()=>{moreRef.current?.close();action();onSetLayout('model')}}><Icon size={17} aria-hidden="true"/>{label}</button>)}
+        </div>
+        <label className="myo-mobile-quality"><span>Graphics quality</span><select value={lowQuality?'low':'balanced'} onChange={e=>onQualityChange(e.target.value==='low')}><option value="low">Low — lightweight rendering</option><option value="balanced">Balanced (default)</option></select></label>
+        <details className="myo-mobile-gesture-help"><summary>Gesture guide</summary><p>Drag to rotate, pinch to zoom, use two fingers to pan, and tap a muscle to select it.</p></details>
+        <div className="myo-mobile-sources"><AnatomySourceCredits model={modelCredits}/></div>
+      </div>
+    </dialog>
+  </nav>
+}
 const modelCredits = {
   title: 'Myology V3 — local hybrid geometry candidate',
   attribution: 'MSK Map and Z-Anatomy contributors; original BodyParts3D by the Database Center for Life Science. Source-specific attribution applies.',
@@ -41,6 +91,7 @@ export default function Myology(){
   const [scope,setScope]=useState(null) // null means all source meshes
   const [hidden,setHidden]=useState(()=>new Set())
   const [mobileView,setMobileView]=useState('model')
+  const [compact,setCompact]=useState(()=>typeof window!=='undefined'&&window.matchMedia(COMPACT_QUERY).matches)
   const [lowQuality,setLowQuality]=useState(false)
   const [showSkeleton,setShowSkeleton]=useState(false)
   const onSkeletonUnavailable=useCallback(()=>setShowSkeleton(false),[])
@@ -48,6 +99,13 @@ export default function Myology(){
   const [scopeNotice,setScopeNotice]=useState('')
   const [zoomRequest,setZoomRequest]=useState({factor:1})
   const [frameRequest,setFrameRequest]=useState({ids:null,resetDirection:true})
+  useEffect(()=>{
+    const media=window.matchMedia(COMPACT_QUERY)
+    const change=event=>setCompact(event.matches)
+    setCompact(media.matches)
+    media.addEventListener('change',change)
+    return ()=>media.removeEventListener('change',change)
+  },[])
   useEffect(()=>{if(detailScroll.current)detailScroll.current.scrollTop=0},[mode,selectedId,mobileView])
   useEffect(()=>{if(!expanded)return;const onKey=e=>{if(e.key==='Escape')setExpanded(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[expanded])
   const selected=selectedId?getMuscleMeshById(selectedId):null
@@ -63,6 +121,16 @@ export default function Myology(){
   const selectedVisible=!!selectedId&&visibleIds.has(selectedId)
   const select=useCallback(id=>{setSelectedId(id)},[])
   const changeMode=next=>{setExpanded(false);setMode(next);if(detailScroll.current)detailScroll.current.scrollTop=0}
+  function changeMobileMode(next){
+    if(!STUDY_MODES.some(([id])=>id===next))return
+    changeMode(next)
+    setMobileView(next==='explore'?'model':'split')
+  }
+  function changeMobileLayout(next){
+    if(!['model','split','read','browser','full'].includes(next))return
+    setExpanded(next==='full')
+    setMobileView(next==='full'?'model':next)
+  }
   const getLinkedIds=(academicIds,filterRegion='',filterSide='')=>linkedMeshes(MYOLOGY_MESHES,MESH_ACADEMIC_LINKS,academicIds,{region:filterRegion,side:filterSide})
   const showLinked=(academicIds,{region:requestedRegion='',side:requestedSide='',label='Academic selection'}={})=>{
     const result=representGroup(getLinkedIds(academicIds,requestedRegion,requestedSide),selectedId)
@@ -104,21 +172,36 @@ export default function Myology(){
     setActiveLayer(id);setScope(ids);setHidden(new Set());setSelectedId(prev=>ids.includes(prev)?prev:null);setScopeNotice('Filtered view · '+ids.length+' source meshes');frame(ids);setMobileView('model')
   }
   const modeLabel=STUDY_MODES.find(m=>m[0]===mode)?.[1]||'Explore'
+  const isIsolated=!!selectedId&&scope?.length===1&&scope[0]===selectedId&&!hidden.has(selectedId)
+  const toggleIsolation=()=>isIsolated?showAll():isolate()
+  const modelControls=[
+    {id:'focus',label:'Focus selection',Icon:Focus,action:()=>frame([selectedId]),disabled:!selectedVisible},
+    {id:'isolate',label:isIsolated?'Exit isolation':'Isolate selection',Icon:Crosshair,action:toggleIsolation,disabled:!selectedVisible,pressed:!!isIsolated},
+    {id:'hide',label:'Hide selected',Icon:EyeOff,action:hide,disabled:!selectedVisible||visibleIds.size===1},
+    {id:'reveal',label:'Reveal all',Icon:Eye,action:showAll},
+    {id:'zoom-in',label:'Zoom in',Icon:ZoomIn,action:()=>setZoomRequest({factor:.8})},
+    {id:'zoom-out',label:'Zoom out',Icon:ZoomOut,action:()=>setZoomRequest({factor:1.25})},
+    {id:'skeleton',label:'Skeletal context',Icon:Layers3,action:()=>setShowSkeleton(v=>!v),disabled:!hybrid.skeleton,pressed:showSkeleton},
+    {id:'camera',label:'Reset camera',Icon:Compass,action:()=>frame(scope?Array.from(visibleIds):null,true)},
+    {id:'reset',label:'Reset workspace',Icon:RotateCcw,action:reset},
+  ]
+  const infoOpen=mobileView==='split'||mobileView==='read'
   return <main className="myo-page" data-expanded={expanded}>
     <header className="myo-header">
       <Link className="myo-back" to="/anatomy/explorer" aria-label="Back to Anatomy Explorer"><ArrowLeft size={21}/></Link>
       <div className="myo-brand-icon"><Activity strokeWidth={1.6}/></div>
       <div className="myo-brand"><span>NOTAGOODPHYSIO · ANATOMY LAB</span><h1>Myology</h1><p>The muscular anatomy workstation</p></div>
-      <div className="myo-header-right"><span className="myo-prototype"><span/>V3.1 · Local preview</span></div>
+      <div className="myo-header-right"><span className="myo-prototype"><span/>V3.2 · Preview</span></div>
+      <div className="myo-compact-actions">
+        <button type="button" aria-label="Browse muscles" title="Browse muscles" aria-pressed={mobileView==='browser'} onClick={()=>changeMobileLayout(mobileView==='browser'?'model':'browser')}><PanelLeft size={19}/></button>
+        <button type="button" aria-label="Toggle structure details" title="Structure details" aria-pressed={infoOpen} onClick={()=>changeMobileLayout(infoOpen?'model':'split')}><PanelRight size={19}/></button>
+        <button type="button" aria-label="Full model" title="Full model" onClick={()=>changeMobileLayout('full')}><Maximize2 size={19}/></button>
+      </div>
     </header>
     <ModeNav mode={mode} onChange={changeMode} className="myo-desktop-modes"/>
-    <nav className="myo-mobile-nav" aria-label="Myology workspace">
-      {[['model','Model',Box],['browser','Muscles',Layers3],['study','Study',BookOpen]].map(([id,name,Icon])=>
-        <button key={id} type="button" aria-pressed={mobileView===id} onClick={()=>{setMobileView(id);setExpanded(false)}}><Icon size={18}/>{name}</button>)}
-    </nav>
-    <div className="myo-workspace" data-view={mobileView}>
+    <div className="myo-workspace" data-layout={mobileView}>
       <aside className="myo-browser" aria-label="Muscle browser">
-        <div className="myo-sidebar-header"><span className="myo-kicker">Structure browser</span><h2>Muscular atlas</h2><p>{MYOLOGY_MESHES.length} source meshes · {ACADEMIC_COVERAGE.records} study records</p></div>
+        <div className="myo-sidebar-header myo-browser-heading"><div><span className="myo-kicker">Structure browser</span><h2>Muscular atlas</h2><p>{MYOLOGY_MESHES.length} source meshes · {ACADEMIC_COVERAGE.records} study records</p></div><button className="myo-compact-close" type="button" aria-label="Close muscle browser" onClick={()=>changeMobileLayout('model')}><X size={20}/></button></div>
         <div className="myo-filters">
           <label className="myo-search"><Search size={18}/><input type="search" aria-label="Search muscles" placeholder="Search muscles…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
           <label className="myo-field">Region<select value={region} onChange={e=>{setRegion(e.target.value);setActiveLayer(null)}}><option value="">All regions</option>{MYOLOGY_REGIONS.map(r=><option key={r} value={r}>{labels[r]} ({counts[r]})</option>)}</select></label>
@@ -134,35 +217,45 @@ export default function Myology(){
           {!matches.length&&<p className="myo-empty-results">No matching source structures.</p>}
         </div>
       </aside>
-      <section className="myo-viewer" aria-label="Model workspace">
+      <section className="myo-viewer" aria-label="Model workspace" inert={compact&&mobileView==='browser'?true:undefined}>
         <div className="myo-viewer-heading"><div><span className="myo-kicker">MYOLOGY / {modeLabel}</span><h2 title={selected?.label}>{selected?.label||'Muscular system'}</h2><p>{selected ? sides[selected.side]+' · '+labels[selected.region] : visibleIds.size+' visible source structures'}</p></div><span className="myo-instructions">Rotate · Pinch / scroll to zoom</span></div>
         <div className="myo-viewport">
           <MyologyCanvas selectedId={selectedId} visibleIds={visibleIds} frameRequest={frameRequest} onSelect={select} lowQuality={lowQuality} showSkeleton={showSkeleton} zoomRequest={zoomRequest} onSkeletonUnavailable={onSkeletonUnavailable}/>
+          <div className="myo-compact-tools" role="group" aria-label="Quick model actions">
+            <button type="button" aria-label="Reset camera" title="Reset camera" onClick={()=>frame(scope?Array.from(visibleIds):null,true)}><Compass size={20}/></button>
+            <button type="button" aria-label={isIsolated?'Exit isolation':'Isolate selection'} title={isIsolated?'Exit isolation':'Isolate selection'} aria-pressed={!!isIsolated} disabled={!selectedVisible} onClick={toggleIsolation}><Crosshair size={20}/></button>
+          </div>
+          {expanded&&<button className="myo-return-model" type="button" onClick={()=>changeMobileLayout('model')}><Minimize2 size={18}/>Return</button>}
           <div className="myo-tools" aria-label="Model actions">
             <button type="button" title="Zoom in" aria-label="Zoom in" onClick={()=>setZoomRequest({factor:.8})}><ZoomIn size={18}/></button>
             <button type="button" title="Zoom out" aria-label="Zoom out" onClick={()=>setZoomRequest({factor:1.25})}><ZoomOut size={18}/></button>
             <button type="button" title="Focus selection" aria-label="Focus selection" disabled={!selectedVisible} onClick={()=>frame([selectedId])}><Focus size={19}/></button>
-            <button type="button" title="Isolate selection" aria-label="Isolate selection" disabled={!selectedId} onClick={isolate}><Crosshair size={19}/></button>
+            <button type="button" title={isIsolated?'Exit isolation':'Isolate selection'} aria-label={isIsolated?'Exit isolation':'Isolate selection'} aria-pressed={!!isIsolated} disabled={!selectedVisible} onClick={toggleIsolation}><Crosshair size={19}/></button>
             <button type="button" title="Hide selection" aria-label="Hide selection" disabled={!selectedVisible||visibleIds.size===1} onClick={hide}><EyeOff size={19}/></button>
             <button type="button" title="Show all" aria-label="Show all structures" onClick={showAll}><Eye size={19}/></button>
             <button type="button" title="Reset workspace" aria-label="Reset workspace" onClick={reset}><RotateCcw size={19}/></button>
             <button type="button" aria-label="Toggle skeletal context" title={hybrid.skeleton?'Toggle skeletal context':'Skeletal context not aligned / unavailable'} disabled={!hybrid.skeleton} aria-pressed={showSkeleton} onClick={()=>setShowSkeleton(v=>!v)}><Layers3 size={19}/></button>
             <button type="button" aria-pressed={lowQuality} title="Reduce display resolution" aria-label="Low rendering quality" onClick={()=>setLowQuality(q=>!q)}><SlidersHorizontal size={19}/></button>
-            <button type="button" aria-pressed={expanded} title={expanded?'Exit expanded model':'Expand model'} aria-label={expanded?'Exit expanded model':'Expand model'} onClick={()=>setExpanded(v=>!v)}>{expanded?<Minimize2 size={19}/>:<Maximize2 size={19}/>}</button>
+            <button type="button" aria-pressed={expanded} title={expanded?'Exit expanded model':'Expand model'} aria-label={expanded?'Exit expanded model':'Expand model'} onClick={()=>changeMobileLayout(expanded?'model':'full')}>{expanded?<Minimize2 size={19}/>:<Maximize2 size={19}/>}</button>
           </div>
           {(scopeNotice||showSkeleton)&&<div className="myo-scope-notice">{showSkeleton?'Skeletal context · provisional alignment':scopeNotice}</div>}
         </div>
         <div className="myo-model-footer">
-          <div className="myo-model-selection"><strong>{selected?selected.label:'Tap a structure'}</strong><span>{selected ? sides[selected.side]+' · '+(selectedVisible?'Visible':'Hidden')+' · '+(hybrid.structures[selectedId]?.source||'Reference') : visibleIds.size+' visible'}</span></div>
-          {selected&&<button className="myo-mobile-study" type="button" onClick={()=>{setExpanded(false);setMobileView('study')}}><BookOpen size={17}/>Study</button>}
-          <AnatomySourceCredits model={modelCredits}/>
+          <div className="myo-model-selection"><strong title={selected?.label}>{selected?selected.label:'Tap a muscle to study it'}</strong><span>{selected ? sides[selected.side]+' · '+(selectedVisible?'Visible':'Hidden') : visibleIds.size+' structures visible'}</span></div>
+          <button className="myo-mobile-study" type="button" onClick={()=>changeMobileLayout('split')} aria-expanded={infoOpen}><BookOpen size={16}/>Details</button>
+          <div className="myo-desktop-sources"><AnatomySourceCredits model={modelCredits}/></div>
         </div>
       </section>
       <aside className="myo-details" aria-label="Structure details">
-        <div className="myo-sidebar-header"><span className="myo-kicker">Anatomical intelligence</span><h2>Structure details</h2></div>
-        <ModeNav mode={mode} onChange={changeMode} className="myo-study-modes"/>
+        <div className="myo-sidebar-header myo-desktop-details-heading"><span className="myo-kicker">Anatomical intelligence</span><h2>Structure details</h2></div>
+        <div className="myo-mobile-study-heading">
+          <select aria-label="Study mode" value={mode} onChange={e=>changeMode(e.target.value)}>{STUDY_MODES.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
+          <button type="button" aria-label={mobileView==='read'?'Return to interactive study':'Expand reading'} title={mobileView==='read'?'Interactive study':'Full reading'} onClick={()=>changeMobileLayout(mobileView==='read'?'split':'read')}>{mobileView==='read'?<Minimize2 size={19}/>:<Maximize2 size={19}/>}</button>
+          <button type="button" aria-label="Close study panel" onClick={()=>changeMobileLayout('model')}><X size={20}/></button>
+        </div>
         <div className="myo-detail-scroll" ref={detailScroll}><MuscleStudy key={selectedId||'none'} selected={selected} visible={selectedVisible} mode={mode} onModeChange={changeMode} layerCounts={layerCounts} activeLayer={activeLayer} onShowLayer={showLayer} onShowAll={showAll} region={region} side={side} getLinkedIds={getLinkedIds} onShowLinked={showLinked} onFocus={()=>{if(selectedVisible){frame([selectedId]);setMobileView('model')}}} onIsolate={isolate} skeletonAvailable={hybrid.skeleton} showSkeleton={showSkeleton} onToggleSkeleton={()=>{setShowSkeleton(v=>!v);setMobileView('model')}}/></div>
       </aside>
     </div>
+    <MobileNavigation mode={mode} layout={expanded?'full':mobileView} onSelectMode={changeMobileMode} onSetLayout={changeMobileLayout} controls={modelControls} lowQuality={lowQuality} onQualityChange={setLowQuality}/>
   </main>
 }

@@ -197,7 +197,7 @@ function MuscleScene({selectedId,visibleIds,frameRequest,onSelect,onReady,lowQua
       for(const mesh of meshes){mesh.material=displayMaterial;prepared.meshToId.set(mesh,id)}
       prepared.root.add(group)
       setDetail({id,path:detailWanted})
-      onDetailStatus('High detail · original Z-Anatomy')
+      onDetailStatus('High detail · review pending')
       invalidate()
     }).catch(error=>{
       if(!cancelled){console.warn('High-detail asset unavailable',error);onDetailStatus('High detail unavailable · base retained');invalidate()}
