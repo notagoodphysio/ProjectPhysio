@@ -5,6 +5,9 @@ import AnatomySourceCredits from '../../engine/AnatomySourceCredits.jsx'
 import NeurologyCanvas from './NeurologyCanvas.jsx'
 import {AcademicRecord,AcademicTools,AcademicQuiz,getNote} from './NeurologyAcademic.jsx'
 import atlas from './data/neurologyCatalog.json'
+import mriExamples from './data/neurologyMRIExamples.json'
+import ctExamples from './data/neurologyCTExamples.json'
+import us from './data/neurologyUltrasound.json'
 import { ALL,compactQuery,displayName,groupFiles,groups,recordsFor,searchRecords,quizFor,visibility } from './neurologyState.mjs'
 import './Neurology.css'
 
@@ -18,7 +21,13 @@ const credits={
  sources:[
   {label:'MSK Map source notice',url:ASSET+'notices/MSKMap-LICENSE.md'},
   {label:'SPL Brain Atlas source notice',url:ASSET+'notices/SPL-LICENSE.md'},
-  {label:'SPL Brain Atlas original README and credits',url:ASSET+'notices/SPL-README.md'}
+  {label:'SPL Brain Atlas original README and credits',url:ASSET+'notices/SPL-README.md'},
+  {label:'MRI reference image credits and licences',url:ASSET+'imaging/references/MRI-REFERENCE-SOURCES.md'},
+  ...mriExamples.map(x=>({label:x.title+' — '+x.author+' · '+x.licence,url:x.source})),
+  {label:'CT reference image credits and licences',url:ASSET+'imaging/references/CT-REFERENCE-SOURCES.md'},
+  ...ctExamples.map(x=>({label:x.title+' — '+x.author+' · '+x.licence,url:x.source})),
+  {label:'Ultrasound reference image credits and licences',url:ASSET+'imaging/references/ULTRASOUND-REFERENCE-SOURCES.md'},
+  ...[...new Map(us.examples.map(x=>[x.source,x])).values()].map(x=>({label:x.articleTitle+' — '+x.author+' · '+x.licence,url:x.source}))
  ],
  licence:{label:'Source-specific notices',url:ASSET+'LICENSE.md'},licenceFile:ASSET+'LICENSE.md',
  modificationNotice:'Source mesh IDs added to MSK geometry; SPL VTK surface geometry converted into local GLB chunks. Display materials and view-only normalisation applied. No source substitutions or brain-to-body registration.',
@@ -193,7 +202,7 @@ export default function Neurology(){
   <header className="neu-header">
    <Link className="neu-header-btn" to="/anatomy/explorer" aria-label="Back to anatomy explorer"><ArrowLeft/></Link><div className="neu-brand-icon"><Brain size={27}/></div>
    <div className="neu-brand"><span>NOTAGOODPHYSIO · ANATOMY LAB</span><h1>Neurology</h1><p>The nervous system workstation</p></div>
-   <span className="neu-preview">V2.1 · Local study</span>
+   <span className="neu-preview">V2.4 · Imaging study</span>
    <button className="neu-header-btn neu-desktop" title="Toggle structure browser" aria-label="Toggle structure browser" aria-pressed={browserOpen} onClick={()=>setBrowserOpen(v=>!v)}><PanelLeft size={20}/></button>
    <button className="neu-header-btn neu-desktop" title="Toggle structure details" aria-label="Toggle structure details" aria-pressed={detailsOpen} onClick={()=>setDetailsOpen(v=>!v)}><PanelRight size={20}/></button>
    <button className="neu-header-btn neu-desktop" aria-label={layout==='full'?'Exit full model':'Full model'} onClick={()=>setLayout(layout==='full'?'model':'full')}>{layout==='full'?<Minimize2/>:<Maximize2/>}</button>

@@ -2,6 +2,12 @@ import {useEffect,useMemo,useRef,useState} from 'react'
 import db from './data/neurologyAcademic.json'
 import atlas from './data/neurologyCatalog.json'
 import mri from './data/neurologyImaging.json'
+import examples from './data/neurologyMRIExamples.json'
+import ctExamples from './data/neurologyCTExamples.json'
+import us from './data/neurologyUltrasound.json'
+import {ultrasoundMapping,ultrasoundOptions,ultrasoundMatch} from './data/neurologyUltrasoundRouting.mjs'
+import {ctRegions,ctForRegion,initialCTRegion,ctPreference} from './data/neurologyCTRouting.mjs'
+import {regions,regionFor,examplesFor,preferredExample} from './data/neurologyImagingRouting.mjs'
 import {pathways,cranial,dermatomes,myotomes,reflexes,clinicalTopics,questions} from './data/neurologyLessons.mjs'
 import {displayName} from './neurologyState.mjs'
 import {sliceShape,sliceRGBA} from './data/sliceMath.mjs'
@@ -119,7 +125,7 @@ function MRISlices(){
  return <>
   <div className="neu-ac-tabs">{['T1','T2'].map(x=><button aria-pressed={seq===x} key={x} onClick={()=>setSeq(x)}>{x} MRI</button>)}</div>
   {!asset?<div className="neu-note">No local {seq} preview was prepared. {mri.unavailable.find(x=>x.sequence===seq)?.reason||'See source atlas references.'}</div>:<>
-   <p>Original SPL source: {asset.sourceFile}. Display-only 8-bit preview, {asset.dimensions.join(' × ')} voxels. Intensity normalised; not diagnostic.</p>
+   <p>Brain MRI from the local atlas. Display-only 8-bit preview, {asset.dimensions.join(' × ')} voxels. Intensity normalised; not diagnostic.</p>
    <label className="neu-field">Native volume axis<select value={axis} onChange={e=>{const a=Number(e.target.value);setAxis(a);setIndex(Math.floor(asset.dimensions[a]/2))}}>{[0,1,2].map(a=><option key={a} value={a}>Axis {a+1}</option>)}</select></label>
    <div className="neu-mri-preview" aria-label="Educational MRI slice">
     {error?<p role="alert">{error}</p>:volume?.sequence===seq?<canvas ref={canvas} aria-label={seq+' native axis '+(axis+1)+' slice '+(slice+1)} style={{aspectRatio:asset.spacing?(shape.w*asset.spacing[shape.horizontal])/(shape.h*asset.spacing[shape.vertical]):shape.w/shape.h}}/>:<p>Loading local MRI preview…</p>}
@@ -133,11 +139,125 @@ function MRISlices(){
   <References ids={['spl','nac','mri']}/>
  </>
 }
-function ImagingLab(){
+function ReferenceMRI({region,selected}){
+ const [sequence,setSequence]=useState('all'),[chosen,setChosen]=useState('')
+ const [error,setError]=useState('')
+ const all=examplesFor(examples,region)
+ const sequences=[...new Set(all.flatMap(x=>x.sequences))]
+ const options=examplesFor(examples,region,sequence)
+ const item=options.find(x=>x.id===chosen)||preferredExample(options,region,selected)
+ useEffect(()=>setError(''),[item?.id])
+ return <>
+  {all.length>0&&<><label className="neu-field">Sequence or technique<select value={sequence} onChange={e=>{setSequence(e.target.value);setChosen('')}}><option value="all">All available examples</option>{sequences.map(x=><option key={x}>{x}</option>)}</select></label>
+  <label className="neu-field">Reference scan ({options.length})<select value={item?.id||''} onChange={e=>setChosen(e.target.value)}>{options.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label></>}
+  {item?<div className="neu-ac-card neu-ac-content neu-mri-reference">
+   <h4>{item.title}</h4><p>{item.caption}</p>
+   <div className="neu-mri-preview">{error?<p role="alert">{error}</p>:<img key={item.id} loading="lazy" src={BASE+'references/'+item.file} alt={item.title} onError={()=>setError('The local preview could not load. Check that the imaging assets were installed.')}/>}</div>
+   <a className="neu-ac-link" href={BASE+'references/'+item.file} target="_blank" rel="noopener noreferrer">Open image larger ↗</a>
+   <p className="neu-mri-context">Static educational reference. Not a scrollable series, a 3D registration, or a diagnostic scan.</p>
+  </div>:<div className="neu-note">No dedicated MRI reference is currently available for this region. Choose a different region to browse the library.</div>}
+ </>
+}
+function MRIStudy({selected}){
+ const suggested=regionFor(selected)
+ const [region,setRegion]=useState(suggested),[kind,setKind]=useState('volume')
+ return <>
+  <label className="neu-field">MRI region<select value={region} onChange={e=>{setRegion(e.target.value);setKind('volume')}}>{regions.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+  {selected&&<p className="neu-mri-context">{region===suggested?'Regional study for '+displayName(selected)+'.':'Browsing a different region from the selected structure.'} Images are not registered to the selected structure and may not show the individual nerve, subdivision or side.</p>}
+  {region==='brain'&&<div className="neu-ac-tabs"><button aria-pressed={kind==='volume'} onClick={()=>setKind('volume')}>Scrollable brain MRI</button><button aria-pressed={kind==='reference'} onClick={()=>setKind('reference')}>Reference scans</button></div>}
+  {region==='brain'&&kind==='volume'?<MRISlices/>:<ReferenceMRI key={region} region={region} selected={region===suggested?selected:null}/>}
+ </>
+}
+function CTStudy({selected}){
+ const suggested=regionFor(selected)
+ const [region,setRegion]=useState(()=>initialCTRegion(selected,ctExamples))
+ const [technique,setTechnique]=useState('all'),[chosen,setChosen]=useState('')
+ const [error,setError]=useState('')
+ const all=ctForRegion(ctExamples,region)
+ const techniques=[...new Set(all.map(x=>x.technique))]
+ const options=ctForRegion(ctExamples,region,technique)
+ const item=options.find(x=>x.id===chosen)||ctPreference(options,region,region===suggested?selected:null)
+ useEffect(()=>setError(''),[item?.id])
+ return <>
+  <h4>Computed tomography</h4>
+  <label className="neu-field">CT region<select value={region} onChange={e=>{setRegion(e.target.value);setTechnique('all');setChosen('')}}>{ctRegions.map(([id,label])=><option key={id} value={id}>{label} ({ctForRegion(ctExamples,id).length})</option>)}</select></label>
+  {selected&&<p className="neu-mri-context">{region===suggested?'Regional study for '+displayName(selected)+'.':'Browsing CT references outside the automatic region for '+displayName(selected)+'.'} No image is registered to the selected 3D structure.</p>}
+  {all.length>0&&<>
+   <label className="neu-field">CT technique<select value={technique} onChange={e=>{setTechnique(e.target.value);setChosen('')}}><option value="all">All available examples</option>{techniques.map(x=><option key={x}>{x}</option>)}</select></label>
+   <label className="neu-field">Reference image ({options.length})<select value={item?.id||''} onChange={e=>setChosen(e.target.value)}>{options.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>
+  </>}
+  {item?<div className="neu-ac-card neu-ac-content neu-mri-reference">
+   <h4>{item.title}</h4>
+   <p className="neu-mri-context">{item.kind==='clinical'?'Clinical example':item.kind==='context'?'Regional context — not a direct nerve scan':item.kind==='normal'?'Normal study (source-described)':'Regional anatomy'}</p>
+   <p>{item.caption}</p>
+   <div className="neu-mri-preview">{error?<p role="alert">{error}</p>:<img key={item.id} loading="lazy" src={BASE+'references/'+item.file} alt={item.title} onError={()=>setError('The local CT image could not load. Check that the imaging assets were installed.')}/>}</div>
+   <a className="neu-ac-link" href={BASE+'references/'+item.file} target="_blank" rel="noopener noreferrer">Open image larger ↗</a>
+   <p className="neu-mri-context">Static educational reference. Individual nerve detail, laterality and 3D alignment are not verified. Not a diagnostic scan or a scrollable volume.</p>
+  </div>:<div className="neu-note">No CT reference is currently available for this filter. Choose All CT references to browse the library.</div>}
+  <References ids={['ct']}/>
+ </>
+}
+function UltrasoundReference({item,match}){
+ const [error,setError]=useState(false)
+ return <div className="neu-ac-card neu-ac-content neu-mri-reference">
+  <h4>{item.title}</h4>
+  <p className="neu-mri-context">{match==='direct'?'Named-structure reference':match==='related'?'Related anatomy only — selected subdivision is not identified':'Independent library reference'} · {item.kind} · {item.plane}</p>
+  <p>{item.caption}</p>
+  <div className="neu-mri-preview">
+   {error?<p role="alert">Unable to open the local scan. Check that the V2.4 assets were installed, or open the original publication below.</p>:<img loading="lazy" src={BASE+'references/'+item.file} alt={item.title+' — '+item.plane} onError={()=>setError(true)}/>}
+  </div>
+  <div className="neu-ac-pair">
+   <a className="neu-ac-link" href={BASE+'references/'+item.file} target="_blank" rel="noopener noreferrer">Open image larger ↗</a>
+   <a className="neu-ac-link" href={item.source} target="_blank" rel="noopener noreferrer">Original publication ↗</a>
+  </div>
+  <details className="neu-academic-refs">
+   <summary>Image source & licence</summary>
+   <p>{item.author} ({item.year}). {item.articleTitle}. {item.figureLabel}.</p>
+   <ul><li><a href={item.source} target="_blank" rel="noopener noreferrer">Publication / file page</a></li><li><a href={item.imageSource} target="_blank" rel="noopener noreferrer">Original image file</a></li><li><a href={item.licenceUrl} target="_blank" rel="noopener noreferrer">{item.licence}</a> — {item.changes}</li></ul>
+  </details>
+  <p className="neu-mri-context">Static source figure. Subject, laterality and registration to the 3D atlas are not verified. Educational reference, not a diagnostic study.</p>
+ </div>
+}
+function UltrasoundStudy({selected}){
+ const m=ultrasoundMapping(us,selected)
+ const initial=selected?(m?.direct.length?'selected':m?.related.length?'related':'selected'):'browse'
+ const [mode,setMode]=useState(initial),[region,setRegion]=useState('all'),[plane,setPlane]=useState('all'),[chosen,setChosen]=useState('')
+ const all=ultrasoundOptions(us,selected,mode,region)
+ const planes=[...new Set(all.map(x=>x.plane))]
+ const options=ultrasoundOptions(us,selected,mode,region,plane)
+ const item=options.find(x=>x.id===chosen)||options[0]
+ const setScope=next=>{setMode(next);setRegion('all');setPlane('all');setChosen('')}
+ const refs=m?.references.map(id=>us.references[id]).filter(Boolean)||[us.references.general]
+ return <>
+  <h4>Ultrasound study</h4>
+  {selected&&<div className="neu-ac-card neu-ac-content">
+   <h5>{displayName(selected)}</h5>
+   <p className="neu-mri-context">{m?.status==='direct'?'Named-structure scans available':m?.status==='related'?'Related scan only':'No dedicated local scan'}</p>
+   <p>{m?.reason||'No verified ultrasound mapping is available for this atlas identity. Browse the independent reference library or consult the original reading sources.'}</p>
+  </div>}
+  <div className="neu-ac-tabs" aria-label="Ultrasound reference scope">
+   {selected&&<><button type="button" aria-pressed={mode==='selected'} onClick={()=>setScope('selected')}>Selected ({m?.direct.length||0})</button><button type="button" disabled={!m?.related.length} aria-pressed={mode==='related'} onClick={()=>setScope('related')}>Related ({m?.related.length||0})</button></>}
+   <button type="button" aria-pressed={mode==='browse'} onClick={()=>setScope('browse')}>Browse all ({us.examples.length})</button>
+  </div>
+  {mode==='browse'&&<>
+   {selected&&<p className="neu-note">Independent browsing — these images are not automatically matched to {displayName(selected)}.</p>}
+   <label className="neu-field">Ultrasound region<select value={region} onChange={e=>{setRegion(e.target.value);setPlane('all');setChosen('')}}>{us.regions.map(([id,label])=><option key={id} value={id}>{label} ({ultrasoundOptions(us,null,'browse',id).length})</option>)}</select></label>
+  </>}
+  {all.length>0&&<>
+   <label className="neu-field">Scan view<select value={plane} onChange={e=>{setPlane(e.target.value);setChosen('')}}><option value="all">All views</option>{planes.map(p=><option key={p} value={p}>{p}</option>)}</select></label>
+   <label className="neu-field">Reference scan ({options.length})<select value={item?.id||''} onChange={e=>setChosen(e.target.value)}>{options.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>
+  </>}
+  {item?<UltrasoundReference key={item.id} item={item} match={mode==='browse'?'browse':ultrasoundMatch(us,selected,item)}/>:<div className="neu-note">{mode==='selected'?'No verified published ultrasound image directly identifying this atlas structure is currently bundled. Use the reading references or browse the independent image library.':mode==='related'?'No related anatomical reference is mapped to this structure.':'No local scans match this region or view.'}</div>}
+  <details className="neu-academic-refs"><summary>Reading references ({refs.length})</summary><ul>{refs.map(r=><li key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a></li>)}</ul></details>
+  <a className="neu-ac-link" href={BASE+'references/ULTRASOUND-REFERENCE-SOURCES.md'} target="_blank" rel="noopener noreferrer">Full image source and licence register ↗</a>
+ </>
+}
+
+function ImagingLab({selected}){
  const [tab,setTab]=useState('MRI')
  return <>
   <h4>Neuroimaging study</h4><div className="neu-ac-tabs">{['MRI','CT','Ultrasound'].map(x=><button aria-pressed={tab===x} key={x} onClick={()=>setTab(x)}>{x}</button>)}</div>
-  {tab==='MRI'?<MRISlices/>:<div className="neu-ac-card neu-ac-content"><h4>{tab==='CT'?'Computed tomography (CT)':'Peripheral nerve ultrasound'}</h4><p>{tab==='CT'?'CT provides cross-sectional x-ray attenuation images. Head CT is particularly useful for showing bone and selected acute intracranial findings.':'Ultrasound uses sound waves and can display accessible peripheral nerves and surrounding soft tissues in real time.'}</p><div className="neu-note">No cleared local {tab} scans are bundled. Use the original educational reference; no simulated or mislabeled scans are displayed.</div><References ids={[tab==='CT'?'ct':'us']}/><a className="neu-ac-link" target="_blank" rel="noreferrer" href={db.sources[tab==='CT'?'ct':'us'].url}>Open educational imaging reference ↗</a></div>}
+  {tab==='MRI'?<MRIStudy key={selected?.id||'no-selection'} selected={selected}/>:tab==='CT'?<CTStudy key={selected?.id||'no-selection'} selected={selected}/>:<UltrasoundStudy key={selected?.id||'no-selection'} selected={selected}/>}
  </>
 }
 function shuffle(arr,random=Math.random){return arr.map(value=>({value,r:random()})).sort((a,b)=>a.r-b.r).map(v=>v.value)}
@@ -161,6 +281,6 @@ export function AcademicTools({mode,selected,onSelect}){
  if(mode==='pathways')return <Pathways selected={selected} onSelect={onSelect}/>
  if(mode==='clinical')return <ClinicalLab selected={selected} onSelect={onSelect}/>
  if(mode==='segments')return <SegmentLab selected={selected} onSelect={onSelect}/>
- if(mode==='imaging')return <ImagingLab/>
+ if(mode==='imaging')return <ImagingLab selected={selected}/>
  return null
 }

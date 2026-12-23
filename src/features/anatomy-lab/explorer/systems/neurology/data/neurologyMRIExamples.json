@@ -1,0 +1,177 @@
+[
+  {
+    "id": "brain-comparison",
+    "region": "brain",
+    "title": "Brain abscesses: MRI sequence comparison",
+    "caption": "T2, T1, DWI, SWI (upper row); FLAIR, contrast-enhanced T1, ADC and SWI MinIP (lower row). Clinical example, not normal anatomy.",
+    "sequences": [
+      "T1",
+      "T2",
+      "FLAIR",
+      "DWI",
+      "ADC",
+      "SWI",
+      "T1 contrast"
+    ],
+    "file": "brain-comparison.jpg",
+    "author": "Hellerhoff",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ausgedehnte_Hirnabszesse_-_verschiedene_Wichtungen_in_der_MRT_3M_-_MR_-_001.jpg",
+    "sourceTitle": "Ausgedehnte Hirnabszesse - verschiedene Wichtungen in der MRT 3M - MR - 001.jpg"
+  },
+  {
+    "id": "brain-flair",
+    "region": "brain",
+    "title": "Coronal brain FLAIR",
+    "caption": "Coronal FLAIR reference image. No normality claim is made.",
+    "sequences": [
+      "FLAIR"
+    ],
+    "file": "brain-flair.jpg",
+    "author": "© Nevit Dilmen",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:RetroOrbita_124440_MRI_FLAIR.png",
+    "sourceTitle": "RetroOrbita 124440 MRI FLAIR.png"
+  },
+  {
+    "id": "brain-dwi-adc",
+    "region": "brain",
+    "title": "Cerebellar infarct: diffusion comparison",
+    "caption": "Clinical example of a left PICA territory infarct. DWI and ADC above; sagittal T2 and FLAIR below.",
+    "sequences": [
+      "DWI",
+      "ADC",
+      "T2",
+      "FLAIR"
+    ],
+    "file": "brain-dwi-adc.jpg",
+    "author": "Hellerhoff",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Akuter_PICA-Teilinfarkt_links_83W_-_MR_-_001.jpg",
+    "sourceTitle": "Akuter PICA-Teilinfarkt links 83W - MR - 001.jpg"
+  },
+  {
+    "id": "brain-swi",
+    "region": "brain",
+    "title": "Brain hemorrhage: SWI",
+    "caption": "Clinical susceptibility-weighted MRI example with left frontal hemorrhage.",
+    "sequences": [
+      "SWI"
+    ],
+    "file": "brain-swi.png",
+    "author": "Cerevisae",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:MRI_showing_left_frontal_haemorrhage_on_SWI_sequence.jpg",
+    "sourceTitle": "MRI showing left frontal haemorrhage on SWI sequence.jpg"
+  },
+  {
+    "id": "cervical-syrinx",
+    "region": "cervical",
+    "title": "Cervical cord MRI — syrinx",
+    "caption": "T2-weighted cervical MRI showing a syrinx at C6–C7. Clinical example; not a map of individual spinal cord horns.",
+    "sequences": [
+      "T2"
+    ],
+    "file": "cervical-syrinx.jpg",
+    "author": "Cyborg Ninja (Linsey E.)",
+    "licence": "Public domain (author dedication)",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/Template:PD-user",
+    "source": "https://commons.wikimedia.org/wiki/File:Syringomyelia.jpg",
+    "sourceTitle": "Syringomyelia.jpg"
+  },
+  {
+    "id": "thoracic-syrinx",
+    "region": "thoracic",
+    "title": "Thoracic cord MRI — syringomyelia",
+    "caption": "Sagittal thoracic spine MRI with syringomyelia; original and annotated views. Clinical example.",
+    "sequences": [
+      "MRI — weighting not specified"
+    ],
+    "file": "thoracic-syrinx.jpg",
+    "author": "Lucien Monfils",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Syringomyelia2.jpg",
+    "sourceTitle": "Syringomyelia2.jpg"
+  },
+  {
+    "id": "lumbar-t2",
+    "region": "lumbar",
+    "title": "Lumbar spine — sagittal T2",
+    "caption": "One sagittal image from a lumbar T2 series. Regional context for lumbar roots and cauda equina; not individually labelled.",
+    "sequences": [
+      "T2"
+    ],
+    "file": "lumbar-t2.jpg",
+    "author": "Stillwaterising",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_11.jpg",
+    "sourceTitle": "Lumbar MRI t2-tse-rst-sagittal 11.jpg"
+  },
+  {
+    "id": "optic-orbit",
+    "region": "cranial",
+    "title": "Optic nerve — orbital MRI",
+    "caption": "Spaceflight-related visual changes case: left optic nerve tortuosity and kink, with right control orbit. Not a normal bilateral scan.",
+    "sequences": [
+      "MRI — weighting not specified"
+    ],
+    "file": "optic-orbit.jpg",
+    "author": "NASA",
+    "licence": "Public domain (NASA, US)",
+    "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "source": "https://commons.wikimedia.org/wiki/File:VIIP_Figure_11.png",
+    "sourceTitle": "VIIP Figure 11.png"
+  },
+  {
+    "id": "brachial-plexus",
+    "region": "upper",
+    "title": "Brachial plexus and cervical roots",
+    "caption": "Panel A is an illustration; remaining panels are SSFP MR examples of pediatric brachial plexus injury. Not a normal adult plexus scan.",
+    "sequences": [
+      "SSFP"
+    ],
+    "file": "brachial-plexus.jpg",
+    "author": "Gwendolyn Mack; Chaturvedi et al., Insights Imaging (2018), doi:10.1007/s13244-017-0586-x",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Normal_brachial_plexus_and_a_right-sided_pseudomeningocele_at_C8-T1_level.webp",
+    "sourceTitle": "Normal brachial plexus and a right-sided pseudomeningocele at C8-T1 level.webp"
+  },
+  {
+    "id": "ulnar-neurography",
+    "region": "upper",
+    "title": "Ulnar nerve — wrist MR neurography",
+    "caption": "Axial T2-weighted wrist images comparing Guyon canal syndrome cases and an asymptomatic control.",
+    "sequences": [
+      "T2",
+      "MR neurography"
+    ],
+    "file": "ulnar-neurography.jpg",
+    "author": "Jennifer Kollmer, Philipp Bäumer, David Milford, Thomas Dombert, Frank Staub, Martin Bendszus, Mirko Pham",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:MRN_of_ulnar_nerve_branches_in_Guyons_canal_syndrome.png",
+    "sourceTitle": "MRN of ulnar nerve branches in Guyons canal syndrome.png"
+  },
+  {
+    "id": "sciatic-neurography",
+    "region": "lower",
+    "title": "Lumbosacral plexus and proximal sciatic nerve",
+    "caption": "Posterior pelvic MR neurography showing S1 roots, plexus and proximal sciatic nerve; an anatomical variant is present. Not a full lower-limb scan.",
+    "sequences": [
+      "MR neurography"
+    ],
+    "file": "sciatic-neurography.jpg",
+    "author": "Aaron Filler",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bilateral_Sciatic_Neurography.jpg",
+    "sourceTitle": "Bilateral Sciatic Neurography.jpg"
+  }
+]

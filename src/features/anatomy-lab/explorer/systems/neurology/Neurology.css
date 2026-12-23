@@ -233,3 +233,10 @@
 @media (min-width:1001px) and (max-width:1150px){
  .neu-page .neu-mode-nav button{flex-direction:column;gap:2px;font-size:11px;padding:4px 2px}
 }
+
+/* V2.2 Regional MRI library: preserve workstation/mobile layout. */
+.neu-mri-reference{min-width:0;overflow-wrap:anywhere}
+.neu-mri-reference .neu-mri-preview img{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain}
+.neu-mri-context{font-size:12px;line-height:1.5;color:#675971}
+.neu-mri-reference .neu-ac-link{display:inline-block;margin-top:8px}
+@media(max-width:1000px),(max-width:1199px) and (max-height:500px){.neu-mri-reference .neu-mri-preview img{max-height:44dvh}}
