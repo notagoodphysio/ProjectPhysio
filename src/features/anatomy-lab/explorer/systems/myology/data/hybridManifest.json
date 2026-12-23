@@ -1,0 +1,2738 @@
+{
+  "version": 3,
+  "detailCount": 144,
+  "mskMatches": 359,
+  "skeleton": true,
+  "structures": {
+    "myo-zan-5caf1723260d271d2aaf3b0f": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-5caf1723260d271d2aaf3b0f.glb",
+      "triangles": 772,
+      "highTriangles": 1508
+    },
+    "myo-zan-ad6bad223e071189b7f42175": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ad6bad223e071189b7f42175.glb",
+      "triangles": 772,
+      "highTriangles": 1508
+    },
+    "myo-zan-ecd9fd97ddefe07ffcf762a9": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 618,
+      "highTriangles": 2560
+    },
+    "myo-zan-a192f85fdc3e5aaa8e4f9992": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 618,
+      "highTriangles": 2560
+    },
+    "myo-zan-0787e7dfa1e8525b451ee01d": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1346,
+      "highTriangles": 1346
+    },
+    "myo-zan-928e0690b4979750529c126d": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1346,
+      "highTriangles": 1346
+    },
+    "myo-zan-0ac8007145efc1b36ff4d62f": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 674,
+      "highTriangles": 3378
+    },
+    "myo-zan-190fa69ffd942c79d04f4e6a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 678,
+      "highTriangles": 3378
+    },
+    "myo-zan-82c962cfd877e30bc62c41bb": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 594,
+      "highTriangles": 1250
+    },
+    "myo-zan-6787d74597d004ea747c6ffc": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 594,
+      "highTriangles": 1250
+    },
+    "myo-zan-b74d57488cede4ef5ea3fbb2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1876,
+      "highTriangles": 5930
+    },
+    "myo-zan-dfbfb91949824f1341f64366": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1868,
+      "highTriangles": 5930
+    },
+    "myo-zan-712c14ff27e71785693eb563": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1048,
+      "highTriangles": 4264
+    },
+    "myo-zan-aedcebca63c888c1a910fcd7": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1048,
+      "highTriangles": 4264
+    },
+    "myo-zan-0f672365ac7a75ad68f88ffb": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-0f672365ac7a75ad68f88ffb.glb",
+      "triangles": 854,
+      "highTriangles": 7428
+    },
+    "myo-zan-ec80bdf0e3a941cf5b814e5d": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ec80bdf0e3a941cf5b814e5d.glb",
+      "triangles": 856,
+      "highTriangles": 7428
+    },
+    "myo-zan-9b14ad7808bb5f58464fb555": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-9b14ad7808bb5f58464fb555.glb",
+      "triangles": 1802,
+      "highTriangles": 16384
+    },
+    "myo-zan-4f5ac4fa86d6853aabbfd027": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-4f5ac4fa86d6853aabbfd027.glb",
+      "triangles": 1800,
+      "highTriangles": 16384
+    },
+    "myo-zan-a86e8dd71dd674e0a3c86858": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 756,
+      "highTriangles": 1896
+    },
+    "myo-zan-d85fb47d275f7e483e82d3b0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 754,
+      "highTriangles": 1896
+    },
+    "myo-zan-d3a6a8db78ef923619edc0e2": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2954,
+      "highTriangles": 4924
+    },
+    "myo-zan-8b17f43456b64e462a3f56fa": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2954,
+      "highTriangles": 4924
+    },
+    "myo-zan-336c80450ab61c6ae2e7698d": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 952,
+      "highTriangles": 2884
+    },
+    "myo-zan-e5072c12e9855e4e6e80ff48": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 952,
+      "highTriangles": 2884
+    },
+    "myo-zan-90ebac6b530bd4ddd6b049c7": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 360,
+      "highTriangles": 784
+    },
+    "myo-zan-70dba3b47f03f2a6ebbd7329": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 360,
+      "highTriangles": 784
+    },
+    "myo-zan-03d11aa52a6f3696fb584262": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2706,
+      "highTriangles": 9194
+    },
+    "myo-zan-70cdd4466a0d05c88c7058dc": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2712,
+      "highTriangles": 9194
+    },
+    "myo-zan-51cf66ea75e48778c4659dd2": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-51cf66ea75e48778c4659dd2.glb",
+      "triangles": 1208,
+      "highTriangles": 6956
+    },
+    "myo-zan-96ab3ac3accfa505e986ca4c": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-96ab3ac3accfa505e986ca4c.glb",
+      "triangles": 1210,
+      "highTriangles": 6956
+    },
+    "myo-zan-5071375025581f208dab4b2e": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-5071375025581f208dab4b2e.glb",
+      "triangles": 1608,
+      "highTriangles": 14626
+    },
+    "myo-zan-2d3c7dfd5f1b9230b53bff9a": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-2d3c7dfd5f1b9230b53bff9a.glb",
+      "triangles": 1608,
+      "highTriangles": 14626
+    },
+    "myo-zan-13ac05d8d27f664c489b4193": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 852,
+      "highTriangles": 1770
+    },
+    "myo-zan-ac2287df247e989357dbd30a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 852,
+      "highTriangles": 1770
+    },
+    "myo-zan-77f8d358d003dd00a7b14e8f": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 5472,
+      "highTriangles": 9120
+    },
+    "myo-zan-aa63722034ac758533fa12de": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 5472,
+      "highTriangles": 9120
+    },
+    "myo-zan-3c0a9b09661fd76b460092d2": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-3c0a9b09661fd76b460092d2.glb",
+      "triangles": 670,
+      "highTriangles": 1700
+    },
+    "myo-zan-9ac365e0905b0b224a70a04b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 666,
+      "highTriangles": 1700
+    },
+    "myo-zan-50e681ac8f51247f9ef70416": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1722,
+      "highTriangles": 5806
+    },
+    "myo-zan-bc88f0f42d616eebd1ea90d4": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1720,
+      "highTriangles": 5806
+    },
+    "myo-zan-a34e7b708ce8e48cfbdec83a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 964,
+      "highTriangles": 2070
+    },
+    "myo-zan-d2c13101f093681fc11750a0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 964,
+      "highTriangles": 2070
+    },
+    "myo-zan-4946148150cca60077860529": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1452,
+      "highTriangles": 1452
+    },
+    "myo-zan-e1db2cde54d2773bc5ddfd19": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 506,
+      "highTriangles": 2322
+    },
+    "myo-zan-355be994aa4e57ea9abd5686": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 504,
+      "highTriangles": 2322
+    },
+    "myo-zan-cf1fb6a416e795bd8cc2dac2": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 5050,
+      "highTriangles": 8418
+    },
+    "myo-zan-0da69982c49115311cf5acef": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 268,
+      "highTriangles": 556
+    },
+    "myo-zan-a0e2f686f649e545e49d472e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 268,
+      "highTriangles": 556
+    },
+    "myo-zan-497404d921a2023c1f29a4cb": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 680,
+      "highTriangles": 1492
+    },
+    "myo-zan-391b9ebb61a67c76a494c873": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 678,
+      "highTriangles": 1492
+    },
+    "myo-zan-aa153e9f4dd5c3da7ae321e4": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1998,
+      "highTriangles": 2230
+    },
+    "myo-zan-c6743c4e56b2a0e3f6bd455f": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1998,
+      "highTriangles": 2230
+    },
+    "myo-zan-d8408d0c6e4008d79ecd61ff": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 800,
+      "highTriangles": 1988
+    },
+    "myo-zan-eb2d3220a099f56c113516f3": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 808,
+      "highTriangles": 1988
+    },
+    "myo-zan-1a3d4fe5b0423b37626ee26f": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 568,
+      "highTriangles": 1190
+    },
+    "myo-zan-f5764a0b5a6592c4fc677b37": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 568,
+      "highTriangles": 1190
+    },
+    "myo-zan-cd83cc6e03aebb7079cf1fe0": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1664,
+      "highTriangles": 1664
+    },
+    "myo-zan-4c40a8e29bd1273746207a75": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1664,
+      "highTriangles": 1664
+    },
+    "myo-zan-aceda29658af654441cc6293": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 276,
+      "highTriangles": 554
+    },
+    "myo-zan-e1bcca01c624c10b0806fe1e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 276,
+      "highTriangles": 554
+    },
+    "myo-zan-6b8257bf0a5d5417df671fa9": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-6b8257bf0a5d5417df671fa9.glb",
+      "triangles": 1916,
+      "highTriangles": 13522
+    },
+    "myo-zan-2ba0b1feac685b30e71d31c0": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-2ba0b1feac685b30e71d31c0.glb",
+      "triangles": 1886,
+      "highTriangles": 13522
+    },
+    "myo-zan-5ea68b460e92620919b2c62c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-5ea68b460e92620919b2c62c.glb",
+      "triangles": 9270,
+      "highTriangles": 42132
+    },
+    "myo-zan-a0c8f206d41e2069df43ce79": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1710,
+      "highTriangles": 3894
+    },
+    "myo-zan-0d74f095aecd6a5b0962404b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1710,
+      "highTriangles": 3894
+    },
+    "myo-zan-331d65c1c226323be6178936": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 516,
+      "highTriangles": 1442
+    },
+    "myo-zan-964b905279234ffb5d9ac0e5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 516,
+      "highTriangles": 1442
+    },
+    "myo-zan-d523745af2e25677e3c8c8f9": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 43857,
+      "highTriangles": 79739
+    },
+    "myo-zan-47a2490791fea5b9b8e7f336": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-47a2490791fea5b9b8e7f336.glb",
+      "triangles": 686,
+      "highTriangles": 6284
+    },
+    "myo-zan-470f08670831a33002bdd6fa": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-470f08670831a33002bdd6fa.glb",
+      "triangles": 686,
+      "highTriangles": 6284
+    },
+    "myo-zan-0de3145162a4e30cd4a49915": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-0de3145162a4e30cd4a49915.glb",
+      "triangles": 814,
+      "highTriangles": 7414
+    },
+    "myo-zan-a1b0d0e77e9b9e76465559a8": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-a1b0d0e77e9b9e76465559a8.glb",
+      "triangles": 814,
+      "highTriangles": 7414
+    },
+    "myo-zan-d9f1d582317fada327fb1fe8": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-d9f1d582317fada327fb1fe8.glb",
+      "triangles": 472,
+      "highTriangles": 4304
+    },
+    "myo-zan-2c3b9ed0fe270cade4d6e7f8": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-2c3b9ed0fe270cade4d6e7f8.glb",
+      "triangles": 472,
+      "highTriangles": 4304
+    },
+    "myo-zan-7e66f776ffc4f76aeda97127": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1334,
+      "highTriangles": 6370
+    },
+    "myo-zan-ef8fe376d96230299b6924b0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1296,
+      "highTriangles": 6370
+    },
+    "myo-zan-b35f882e1ad34b5c1a077380": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-b35f882e1ad34b5c1a077380.glb",
+      "triangles": 5998,
+      "highTriangles": 11920
+    },
+    "myo-zan-4f66a6e63c310f50b2428b3b": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-4f66a6e63c310f50b2428b3b.glb",
+      "triangles": 5998,
+      "highTriangles": 11920
+    },
+    "myo-zan-53d11d3111ff76da0b7c23a2": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-53d11d3111ff76da0b7c23a2.glb",
+      "triangles": 1410,
+      "highTriangles": 12820
+    },
+    "myo-zan-f4ebdfd665b789c322ff3fa0": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f4ebdfd665b789c322ff3fa0.glb",
+      "triangles": 1410,
+      "highTriangles": 12820
+    },
+    "myo-zan-aaa320141931689259f5c1a5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 666,
+      "highTriangles": 2238
+    },
+    "myo-zan-7b98e95b56f2cecee6c438a2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 664,
+      "highTriangles": 2238
+    },
+    "myo-zan-f41079ad058d79241073e9e4": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f41079ad058d79241073e9e4.glb",
+      "triangles": 518,
+      "highTriangles": 4726
+    },
+    "myo-zan-bcacc28f9a35a0eb03b61937": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-bcacc28f9a35a0eb03b61937.glb",
+      "triangles": 518,
+      "highTriangles": 4726
+    },
+    "myo-zan-08d2efe52d1965f2a5458e1d": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-08d2efe52d1965f2a5458e1d.glb",
+      "triangles": 296,
+      "highTriangles": 2284
+    },
+    "myo-zan-8ec4eed0ec3e776ba188b3c7": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-8ec4eed0ec3e776ba188b3c7.glb",
+      "triangles": 294,
+      "highTriangles": 2284
+    },
+    "myo-zan-e83791cbf571673b0744e789": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 506,
+      "highTriangles": 2346
+    },
+    "myo-zan-d88f2247ca5bc3cfb71a6136": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 508,
+      "highTriangles": 2346
+    },
+    "myo-zan-a966dea83e7128116c0d31e6": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-a966dea83e7128116c0d31e6.glb",
+      "triangles": 354,
+      "highTriangles": 3206
+    },
+    "myo-zan-cd37e9c12210b5e6acd5fd3c": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-cd37e9c12210b5e6acd5fd3c.glb",
+      "triangles": 358,
+      "highTriangles": 3206
+    },
+    "myo-zan-096b7ccbffe10646db34c93e": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 65490,
+      "highTriangles": 119072
+    },
+    "myo-zan-3052e91e35342133f7daed9d": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 65490,
+      "highTriangles": 119072
+    },
+    "myo-zan-b05665966d2712688ae70af3": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 65170,
+      "highTriangles": 118492
+    },
+    "myo-zan-30012a6e174035b8fa7f757c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 65170,
+      "highTriangles": 118492
+    },
+    "myo-zan-e944b797fb1ac19080b21617": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 404,
+      "highTriangles": 404
+    },
+    "myo-zan-79d72af619230fc327a7bcce": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 202,
+      "highTriangles": 404
+    },
+    "myo-zan-90d8387528a29d94ee2e43ef": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-90d8387528a29d94ee2e43ef.glb",
+      "triangles": 9073,
+      "highTriangles": 87127
+    },
+    "myo-zan-73b23d4bcf4fd3dd04353455": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-73b23d4bcf4fd3dd04353455.glb",
+      "triangles": 9075,
+      "highTriangles": 87127
+    },
+    "myo-zan-4ddf98f6babebab874abac2c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 26736,
+      "highTriangles": 48612
+    },
+    "myo-zan-2f35cff7dd3c09dc4348e46c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 26736,
+      "highTriangles": 48612
+    },
+    "myo-zan-528e52f4bf6200c32dc65966": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 456,
+      "highTriangles": 456
+    },
+    "myo-zan-40dd1a6e8e48ae58ae61a734": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 456,
+      "highTriangles": 456
+    },
+    "myo-zan-f7b847a34b0c75700bd065e5": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f7b847a34b0c75700bd065e5.glb",
+      "triangles": 758,
+      "highTriangles": 6894
+    },
+    "myo-zan-327a8335d960b048230d1de1": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-327a8335d960b048230d1de1.glb",
+      "triangles": 758,
+      "highTriangles": 6894
+    },
+    "myo-zan-dfdbe1621df7b96234e13941": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-dfdbe1621df7b96234e13941.glb",
+      "triangles": 1206,
+      "highTriangles": 11046
+    },
+    "myo-zan-bab250de177e1c1eb55d67d7": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-bab250de177e1c1eb55d67d7.glb",
+      "triangles": 1202,
+      "highTriangles": 11046
+    },
+    "myo-zan-6173abaad1601f516beae0fd": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1174,
+      "highTriangles": 1174
+    },
+    "myo-zan-9517d8d60c1c7c78976ac697": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1174,
+      "highTriangles": 1174
+    },
+    "myo-zan-8ef971f0d5b4ee0d46e79d2f": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-8ef971f0d5b4ee0d46e79d2f.glb",
+      "triangles": 368,
+      "highTriangles": 3334
+    },
+    "myo-zan-05f25ab2d75f7868a38bce40": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-05f25ab2d75f7868a38bce40.glb",
+      "triangles": 366,
+      "highTriangles": 3334
+    },
+    "myo-zan-0594168bc7e043e8d17a0ce7": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 400,
+      "highTriangles": 928
+    },
+    "myo-zan-a71914347fd5e76b73412de1": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 408,
+      "highTriangles": 928
+    },
+    "myo-zan-71903207e4317d7f5d0637ff": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 270,
+      "highTriangles": 618
+    },
+    "myo-zan-39aeb2912d750976a156e2df": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-39aeb2912d750976a156e2df.glb",
+      "triangles": 270,
+      "highTriangles": 618
+    },
+    "myo-zan-44f1a2fe8f63ff63c930a7fe": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 970,
+      "highTriangles": 6448
+    },
+    "myo-zan-a7a78589d6adb54121019812": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 966,
+      "highTriangles": 6448
+    },
+    "myo-zan-1ab22f1d0a4ad38a25a70e8b": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-1ab22f1d0a4ad38a25a70e8b.glb",
+      "triangles": 1502,
+      "highTriangles": 13672
+    },
+    "myo-zan-c3355a103bdcf072fd28c4a3": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-c3355a103bdcf072fd28c4a3.glb",
+      "triangles": 1502,
+      "highTriangles": 13672
+    },
+    "myo-zan-638e4f0945e54dd4b3fa95ce": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-638e4f0945e54dd4b3fa95ce.glb",
+      "triangles": 1560,
+      "highTriangles": 14220
+    },
+    "myo-zan-3fa34f98207ff26dadc886c7": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-3fa34f98207ff26dadc886c7.glb",
+      "triangles": 1562,
+      "highTriangles": 14220
+    },
+    "myo-zan-fc19afb11b15da918426a82b": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-fc19afb11b15da918426a82b.glb",
+      "triangles": 9215,
+      "highTriangles": 25596
+    },
+    "myo-zan-a27ef3ff4e8104879060ff5e": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-a27ef3ff4e8104879060ff5e.glb",
+      "triangles": 9215,
+      "highTriangles": 25596
+    },
+    "myo-zan-566b7fea224e58cc6e6c9cb6": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-566b7fea224e58cc6e6c9cb6.glb",
+      "triangles": 1292,
+      "highTriangles": 11758
+    },
+    "myo-zan-d848095caad94bff99d802e0": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-d848095caad94bff99d802e0.glb",
+      "triangles": 1292,
+      "highTriangles": 11758
+    },
+    "myo-zan-91699ebb0dcecaf6d61583c2": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-91699ebb0dcecaf6d61583c2.glb",
+      "triangles": 366,
+      "highTriangles": 3334
+    },
+    "myo-zan-89e2ca7b60e58d88298258ab": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-89e2ca7b60e58d88298258ab.glb",
+      "triangles": 366,
+      "highTriangles": 3334
+    },
+    "myo-zan-7c5e88a1ec9adffec9ae192c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2084
+    },
+    "myo-zan-b31c0ddb48b97f9b7d006ba7": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2084
+    },
+    "myo-zan-5c9b14bf08fbec1a7211901d": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3648,
+      "highTriangles": 11748
+    },
+    "myo-zan-f111fbf959f39ea760514f53": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3646,
+      "highTriangles": 11748
+    },
+    "myo-zan-eae9cef1d497c541dc1cc61b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 512,
+      "highTriangles": 1062
+    },
+    "myo-zan-32492ee0d1c32f95e06b4953": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 512,
+      "highTriangles": 1062
+    },
+    "myo-zan-db4c9d48439b4b69601591c0": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-db4c9d48439b4b69601591c0.glb",
+      "triangles": 1944,
+      "highTriangles": 6652
+    },
+    "myo-zan-98e8733790d12de761cd8fcf": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-98e8733790d12de761cd8fcf.glb",
+      "triangles": 1954,
+      "highTriangles": 6652
+    },
+    "myo-zan-98cfd2e473952973e6f7881c": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2594,
+      "highTriangles": 10354
+    },
+    "myo-zan-cc11824f98a0b004a0ccdcc7": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2604,
+      "highTriangles": 10354
+    },
+    "myo-zan-021b26190ea69b26281d7524": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2440,
+      "highTriangles": 12500
+    },
+    "myo-zan-5b406d40c187e82d30c58c20": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2442,
+      "highTriangles": 12500
+    },
+    "myo-zan-a88fde0fa128611acbe32ace": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-a88fde0fa128611acbe32ace.glb",
+      "triangles": 1058,
+      "highTriangles": 9624
+    },
+    "myo-zan-5c744deccf6d9d94123919ac": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-5c744deccf6d9d94123919ac.glb",
+      "triangles": 1056,
+      "highTriangles": 9624
+    },
+    "myo-zan-8816e8e0bbcf5bd440cb3632": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1660,
+      "highTriangles": 1660
+    },
+    "myo-zan-9d478abefe45318838078dfd": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1660,
+      "highTriangles": 1660
+    },
+    "myo-zan-10a13b233ee2af651c6f439a": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-10a13b233ee2af651c6f439a.glb",
+      "triangles": 860,
+      "highTriangles": 7824
+    },
+    "myo-zan-ea1579125cb62e06d5624cce": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ea1579125cb62e06d5624cce.glb",
+      "triangles": 860,
+      "highTriangles": 7824
+    },
+    "myo-zan-dcb37970a81f60dc19592538": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-dcb37970a81f60dc19592538.glb",
+      "triangles": 1500,
+      "highTriangles": 8708
+    },
+    "myo-zan-8ddf23fc92a154815416ce4b": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-8ddf23fc92a154815416ce4b.glb",
+      "triangles": 1490,
+      "highTriangles": 8708
+    },
+    "myo-zan-96385f94336b71ee2aabdb19": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2354,
+      "highTriangles": 3924
+    },
+    "myo-zan-9b4a0dc2debf4b13f768cc0d": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2354,
+      "highTriangles": 3924
+    },
+    "myo-zan-b63db96379ff9e882689b34e": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2460,
+      "highTriangles": 4100
+    },
+    "myo-zan-07e8fccea637a8f916cb9d63": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 712,
+      "highTriangles": 4100
+    },
+    "myo-zan-aaf2d09625d4ebd20cf360ec": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-aaf2d09625d4ebd20cf360ec.glb",
+      "triangles": 2206,
+      "highTriangles": 20076
+    },
+    "myo-zan-25db3825fa42a055c5bcaff5": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-25db3825fa42a055c5bcaff5.glb",
+      "triangles": 2208,
+      "highTriangles": 20076
+    },
+    "myo-zan-324ebc574d790d5f1dc4657b": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-324ebc574d790d5f1dc4657b.glb",
+      "triangles": 1268,
+      "highTriangles": 11546
+    },
+    "myo-zan-b4bec7145684fd88a6cc869b": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-b4bec7145684fd88a6cc869b.glb",
+      "triangles": 1268,
+      "highTriangles": 11546
+    },
+    "myo-zan-f4449addffbdf97d998e528b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 746,
+      "highTriangles": 1954
+    },
+    "myo-zan-a4c01feb0c1b33865b1fc238": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 748,
+      "highTriangles": 1954
+    },
+    "myo-zan-29d15e56516fcb8f3e7d46e9": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 320,
+      "highTriangles": 654
+    },
+    "myo-zan-092942e79339cad520caab05": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 320,
+      "highTriangles": 654
+    },
+    "myo-zan-795b2fc6873be2cba9f2afae": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2754,
+      "highTriangles": 4592
+    },
+    "myo-zan-d8e345dda7511af6eefc53af": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 4166,
+      "highTriangles": 6944
+    },
+    "myo-zan-de1eb7694f5e86fd40e4d56d": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 436,
+      "highTriangles": 436
+    },
+    "myo-zan-87ff24e3a85dbdcc7bb4ebe3": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1708,
+      "highTriangles": 6334
+    },
+    "myo-zan-3eade513dbf4cded8b4e1b41": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1720,
+      "highTriangles": 6334
+    },
+    "myo-zan-c9a9538880f58d9aaa77ec27": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2114
+    },
+    "myo-zan-5b24187025609de0f70319e4": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2114
+    },
+    "myo-zan-8e353dc3919ed6b2d8d65abc": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-8e353dc3919ed6b2d8d65abc.glb",
+      "triangles": 8404,
+      "highTriangles": 77541
+    },
+    "myo-zan-b927ab4a5cef435d820b5965": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-b927ab4a5cef435d820b5965.glb",
+      "triangles": 8404,
+      "highTriangles": 77541
+    },
+    "myo-zan-f42ecc827ea461c4084f2ad9": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f42ecc827ea461c4084f2ad9.glb",
+      "triangles": 6342,
+      "highTriangles": 57739
+    },
+    "myo-zan-d54efb64b01c77fe94534eb1": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-d54efb64b01c77fe94534eb1.glb",
+      "triangles": 6340,
+      "highTriangles": 57739
+    },
+    "myo-zan-3e73dc49bba5e13c47dcb753": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-3e73dc49bba5e13c47dcb753.glb",
+      "triangles": 17876,
+      "highTriangles": 81276
+    },
+    "myo-zan-db32b44dd9988da9199e59c3": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-db32b44dd9988da9199e59c3.glb",
+      "triangles": 17876,
+      "highTriangles": 81276
+    },
+    "myo-zan-892c92aea4ad89a8e4cf36af": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2766
+    },
+    "myo-zan-129582d85b9cd1ba92cddc01": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2766
+    },
+    "myo-zan-c19f946a611d4a7ba3f71396": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 386,
+      "highTriangles": 890
+    },
+    "myo-zan-d18a825cff78aaadd34f39de": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 386,
+      "highTriangles": 890
+    },
+    "myo-zan-2f36143448548a004825bd56": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 328,
+      "highTriangles": 1124
+    },
+    "myo-zan-c6d75915ec5e3655a0f6b3dc": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 328,
+      "highTriangles": 1124
+    },
+    "myo-zan-75949e78cfc44f1aaa3c2daa": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 192,
+      "highTriangles": 396
+    },
+    "myo-zan-ead88deb3a5bfdfd4b943805": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 192,
+      "highTriangles": 396
+    },
+    "myo-zan-e27a5032afa44dd2406f4ab9": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 812,
+      "highTriangles": 1932
+    },
+    "myo-zan-b2fc8d0e352fa6342a5033fd": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 812,
+      "highTriangles": 1932
+    },
+    "myo-zan-653a39515c39fe94e91d9a10": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-653a39515c39fe94e91d9a10.glb",
+      "triangles": 1222,
+      "highTriangles": 9816
+    },
+    "myo-zan-086ab68959e8d137cb294f7a": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-086ab68959e8d137cb294f7a.glb",
+      "triangles": 1234,
+      "highTriangles": 9816
+    },
+    "myo-zan-f357c05898404fe2ecd32555": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f357c05898404fe2ecd32555.glb",
+      "triangles": 1254,
+      "highTriangles": 7258
+    },
+    "myo-zan-b72ff4c8b622f0b38cc93ea2": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-b72ff4c8b622f0b38cc93ea2.glb",
+      "triangles": 1254,
+      "highTriangles": 7258
+    },
+    "myo-zan-cf9fb2aff4ebd6927dbfcb8b": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 3842,
+      "highTriangles": 6404
+    },
+    "myo-zan-5bf2eaa002507c8864f1cdbf": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-5bf2eaa002507c8864f1cdbf.glb",
+      "triangles": 6000,
+      "highTriangles": 15314
+    },
+    "myo-zan-f5c5fb60d372ff1a462806d7": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-f5c5fb60d372ff1a462806d7.glb",
+      "triangles": 6000,
+      "highTriangles": 15314
+    },
+    "myo-zan-9f9ffda6d5eaf615470b66f0": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-9f9ffda6d5eaf615470b66f0.glb",
+      "triangles": 11080,
+      "highTriangles": 20148
+    },
+    "myo-zan-a3dc981bd00dcfe536fbdabd": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-a3dc981bd00dcfe536fbdabd.glb",
+      "triangles": 11080,
+      "highTriangles": 20148
+    },
+    "myo-zan-bc7dbad5f9689a32f7773c22": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-bc7dbad5f9689a32f7773c22.glb",
+      "triangles": 4620,
+      "highTriangles": 7700
+    },
+    "myo-zan-6c94b4531f7296de642a2ac7": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-6c94b4531f7296de642a2ac7.glb",
+      "triangles": 4620,
+      "highTriangles": 7700
+    },
+    "myo-zan-7315144dcf7ff79ce3f2f836": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 326,
+      "highTriangles": 662
+    },
+    "myo-zan-ffa1378d13a3a0eee991b1e8": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 326,
+      "highTriangles": 662
+    },
+    "myo-zan-556e510c0a5d694b4f56ddff": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 526,
+      "highTriangles": 1080
+    },
+    "myo-zan-edf15c8fb3134b7fff2df970": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 526,
+      "highTriangles": 1080
+    },
+    "myo-zan-1c5d1e7d5c294aaf950ba1b6": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 344,
+      "highTriangles": 344
+    },
+    "myo-zan-bdf5cd4d46cf483b266a142d": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 344,
+      "highTriangles": 344
+    },
+    "myo-zan-cd8fea9c508cf3c443d0e91f": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 5168,
+      "highTriangles": 8612
+    },
+    "myo-zan-2f540439b2b38fe88ce963f0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1164,
+      "highTriangles": 6164
+    },
+    "myo-zan-6fedeb7103707389b0154911": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1164,
+      "highTriangles": 6164
+    },
+    "myo-zan-aa6df2fa0c846621de9a02f4": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-aa6df2fa0c846621de9a02f4.glb",
+      "triangles": 588,
+      "highTriangles": 5382
+    },
+    "myo-zan-c5394a10af28705cca5b9007": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-c5394a10af28705cca5b9007.glb",
+      "triangles": 590,
+      "highTriangles": 5382
+    },
+    "myo-zan-99047a4c53c97eeca61aa917": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-99047a4c53c97eeca61aa917.glb",
+      "triangles": 1304,
+      "highTriangles": 11860
+    },
+    "myo-zan-0b8001929ef9124ab61f3ae5": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-0b8001929ef9124ab61f3ae5.glb",
+      "triangles": 1304,
+      "highTriangles": 11860
+    },
+    "myo-zan-aee7d26d67eba3a55ac11cbc": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1352,
+      "highTriangles": 1352
+    },
+    "myo-zan-1cd33347dfca6c6836a7227f": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-1cd33347dfca6c6836a7227f.glb",
+      "triangles": 4742,
+      "highTriangles": 7902
+    },
+    "myo-zan-565cfcb71a104964ef40ef13": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-565cfcb71a104964ef40ef13.glb",
+      "triangles": 4742,
+      "highTriangles": 7902
+    },
+    "myo-zan-e51b14c43b3ffe09db95b83f": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-e51b14c43b3ffe09db95b83f.glb",
+      "triangles": 3862,
+      "highTriangles": 6436
+    },
+    "myo-zan-9c0235353a40cca286804a01": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-9c0235353a40cca286804a01.glb",
+      "triangles": 3862,
+      "highTriangles": 6436
+    },
+    "myo-zan-4c266c21c7f2c274110ce833": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-4c266c21c7f2c274110ce833.glb",
+      "triangles": 1596,
+      "highTriangles": 14516
+    },
+    "myo-zan-15d28b1c8152d833a81497e3": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-15d28b1c8152d833a81497e3.glb",
+      "triangles": 1596,
+      "highTriangles": 14516
+    },
+    "myo-zan-f8fcf757201791387c345853": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 4184,
+      "highTriangles": 6972
+    },
+    "myo-zan-9ba6f2d7153434a0e2884cfa": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 4184,
+      "highTriangles": 6972
+    },
+    "myo-zan-78afa4f0dfdf653a65f8396e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 736,
+      "highTriangles": 3148
+    },
+    "myo-zan-069f15e36e5b9e0cdbb79e4b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 728,
+      "highTriangles": 3148
+    },
+    "myo-zan-75e184db2f932df9e576bcdc": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 686,
+      "highTriangles": 3652
+    },
+    "myo-zan-aa2dad20c9fea84ae007e1ae": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 680,
+      "highTriangles": 3652
+    },
+    "myo-zan-b57bdaf590761d5674318309": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-b57bdaf590761d5674318309.glb",
+      "triangles": 6000,
+      "highTriangles": 13038
+    },
+    "myo-zan-f08db2401b5ac3a43ae89a8c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-f08db2401b5ac3a43ae89a8c.glb",
+      "triangles": 6000,
+      "highTriangles": 13038
+    },
+    "myo-zan-b9c7969d79546c8893ae81d6": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-b9c7969d79546c8893ae81d6.glb",
+      "triangles": 10618,
+      "highTriangles": 19306
+    },
+    "myo-zan-9a6a94b1c67c4efa07cb7c48": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-9a6a94b1c67c4efa07cb7c48.glb",
+      "triangles": 10618,
+      "highTriangles": 19306
+    },
+    "myo-zan-fdb102b94d64d117358cce4e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 784,
+      "highTriangles": 3960
+    },
+    "myo-zan-29a0d6bc1f74e0b5a5c0760e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 784,
+      "highTriangles": 3960
+    },
+    "myo-zan-edc7e6c5c874fa88e3bcd9ba": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1534,
+      "highTriangles": 12590
+    },
+    "myo-zan-4639b12ce8f6639ae9cffe6e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1552,
+      "highTriangles": 12590
+    },
+    "myo-zan-30002c9af1ad72dab6298eee": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 272,
+      "highTriangles": 836
+    },
+    "myo-zan-879fb706db73549e1b90931e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 272,
+      "highTriangles": 836
+    },
+    "myo-zan-04483756aa234ccda4643993": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1050,
+      "highTriangles": 2736
+    },
+    "myo-zan-549d65350b9abf1260a27486": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1050,
+      "highTriangles": 2736
+    },
+    "myo-zan-88c62011fd2c95d3c7e49c57": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-88c62011fd2c95d3c7e49c57.glb",
+      "triangles": 3224,
+      "highTriangles": 5372
+    },
+    "myo-zan-9831e09b1c017313a80372b6": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-9831e09b1c017313a80372b6.glb",
+      "triangles": 3224,
+      "highTriangles": 5372
+    },
+    "myo-zan-4cad67cac3c20d025d367b14": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 470,
+      "highTriangles": 1028
+    },
+    "myo-zan-b922dbd691287cf0a2dd7f99": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 470,
+      "highTriangles": 1028
+    },
+    "myo-zan-a5d8eb10a862e1fc89fb7450": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-a5d8eb10a862e1fc89fb7450.glb",
+      "triangles": 1418,
+      "highTriangles": 12926
+    },
+    "myo-zan-870e0dfdb503e26d4f317bd4": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-870e0dfdb503e26d4f317bd4.glb",
+      "triangles": 1418,
+      "highTriangles": 12926
+    },
+    "myo-zan-e8c01f01b7977ef7e960e71c": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 472,
+      "highTriangles": 992
+    },
+    "myo-zan-68c1bc357201e564eca8a795": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 472,
+      "highTriangles": 992
+    },
+    "myo-zan-a5e294f1dd9097d25a709264": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 3008,
+      "highTriangles": 5012
+    },
+    "myo-zan-a6e479ce1c12859915f57bfe": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 166,
+      "highTriangles": 332
+    },
+    "myo-zan-f706396f469f04fb209087cf": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 166,
+      "highTriangles": 332
+    },
+    "myo-zan-4181c89ecc3abf6d7269f5f9": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1072,
+      "highTriangles": 2782
+    },
+    "myo-zan-1ce5f83b20f135cb3481c01e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1072,
+      "highTriangles": 2782
+    },
+    "myo-zan-0e9ac71e0554ce9e0bb4b836": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1360,
+      "highTriangles": 5642
+    },
+    "myo-zan-33c00a3f4fd54948ce6dda77": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1356,
+      "highTriangles": 5642
+    },
+    "myo-zan-179e7550c17cd9039d6e8ce2": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-179e7550c17cd9039d6e8ce2.glb",
+      "triangles": 934,
+      "highTriangles": 7806
+    },
+    "myo-zan-1f292759590fad9ce46d1117": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-1f292759590fad9ce46d1117.glb",
+      "triangles": 938,
+      "highTriangles": 7806
+    },
+    "myo-zan-70a0a8d506111c7ba60b7774": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2244
+    },
+    "myo-zan-588f01873ed1ddacd5f45eb7": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2244
+    },
+    "myo-zan-5c6186fd412fd8a39d95049b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 634,
+      "highTriangles": 1408
+    },
+    "myo-zan-5627d84f5fe5aec335e64a22": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 634,
+      "highTriangles": 1408
+    },
+    "myo-zan-19c431b38d98481decd355c0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 838,
+      "highTriangles": 1810
+    },
+    "myo-zan-e9e4b6882609c3fd2f516f72": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 844,
+      "highTriangles": 1810
+    },
+    "myo-zan-014724192dd602de54e28c0c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 902,
+      "highTriangles": 902
+    },
+    "myo-zan-f76ba17970d488203c403a4f": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 902,
+      "highTriangles": 902
+    },
+    "myo-zan-4691e6c4bc69ae9cc375a05d": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 522,
+      "highTriangles": 1082
+    },
+    "myo-zan-4c5e8e8d5a591daea18b1100": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 522,
+      "highTriangles": 1082
+    },
+    "myo-zan-1a3de8e6fc2c343d295d4a8a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 476,
+      "highTriangles": 1310
+    },
+    "myo-zan-1cf4c0c5d1328d37ebafc407": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 472,
+      "highTriangles": 1310
+    },
+    "myo-zan-df13ca13b737252d42686ed5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 966,
+      "highTriangles": 2312
+    },
+    "myo-zan-b7371c94e2864d78fb01013e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 966,
+      "highTriangles": 2312
+    },
+    "myo-zan-211a9d8cc4c13c5e428664b2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2302,
+      "highTriangles": 7522
+    },
+    "myo-zan-b324cf5a401ccb98a82ee1bf": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2300,
+      "highTriangles": 7522
+    },
+    "myo-zan-9f4708b1318f517ed4ec2302": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2250,
+      "highTriangles": 5204
+    },
+    "myo-zan-4bd24cb836e6a9564c74e786": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2222,
+      "highTriangles": 5204
+    },
+    "myo-zan-fd2e5fad77ab91d08e0d0a9f": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1044,
+      "highTriangles": 5414
+    },
+    "myo-zan-2eebd552f5b58aed00f6f599": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1048,
+      "highTriangles": 5414
+    },
+    "myo-zan-100d72f298e7bdf8e9e68207": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 472,
+      "highTriangles": 472
+    },
+    "myo-zan-a973740fad1edb60bb21ecca": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 472,
+      "highTriangles": 472
+    },
+    "myo-zan-7533531d12308ce7e9533853": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 374,
+      "highTriangles": 842
+    },
+    "myo-zan-3dde6a7f3341f6fbde62452d": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 374,
+      "highTriangles": 842
+    },
+    "myo-zan-0591b4ee2c76c9b00da6b5fb": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 360,
+      "highTriangles": 768
+    },
+    "myo-zan-fa8cbe62aff33f1e90a81944": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 360,
+      "highTriangles": 768
+    },
+    "myo-zan-93cb33ecf2a0817f9f3417fb": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 4354,
+      "highTriangles": 7258
+    },
+    "myo-zan-bf646586600ac05bf17aeb48": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2058,
+      "highTriangles": 4780
+    },
+    "myo-zan-29b7f43f8aa7be7da78a3060": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2056,
+      "highTriangles": 4780
+    },
+    "myo-zan-adf64e8a8d1df0460529fc03": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 160,
+      "highTriangles": 348
+    },
+    "myo-zan-1503da06625908baddb9f7c5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 160,
+      "highTriangles": 348
+    },
+    "myo-zan-d9c040c6490078597caada0a": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-d9c040c6490078597caada0a.glb",
+      "triangles": 958,
+      "highTriangles": 8748
+    },
+    "myo-zan-10ee0da80d3f847f3a0016f3": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-10ee0da80d3f847f3a0016f3.glb",
+      "triangles": 958,
+      "highTriangles": 8748
+    },
+    "myo-zan-16d7e34e4153cdc6b8444bcf": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 810,
+      "highTriangles": 1662
+    },
+    "myo-zan-a5fa3f5d011bab36dde37777": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1662,
+      "highTriangles": 1662
+    },
+    "myo-zan-ca854ecababae8ca00b0758a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1246,
+      "highTriangles": 3904
+    },
+    "myo-zan-67587a3f80f0a97a6af1b6a3": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1236,
+      "highTriangles": 3904
+    },
+    "myo-zan-935561d80ec47dbf350b89b2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1944,
+      "highTriangles": 8284
+    },
+    "myo-zan-f8d79b4464c32d0af5f54011": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1934,
+      "highTriangles": 8284
+    },
+    "myo-zan-e01a17dc1047a0ba9b4225d5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1186,
+      "highTriangles": 3000
+    },
+    "myo-zan-32a071677e353630276a180c": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1186,
+      "highTriangles": 3000
+    },
+    "myo-zan-9428c9257edb40cb0a2d8981": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 996,
+      "highTriangles": 2484
+    },
+    "myo-zan-a62fc8e97c7e93a6c6b4ab9a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 998,
+      "highTriangles": 2484
+    },
+    "myo-zan-ba512d65f8305682813db38b": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ba512d65f8305682813db38b.glb",
+      "triangles": 1032,
+      "highTriangles": 9398
+    },
+    "myo-zan-f70dc9dbfdabe8965ddf960f": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f70dc9dbfdabe8965ddf960f.glb",
+      "triangles": 1032,
+      "highTriangles": 9398
+    },
+    "myo-zan-8329b91f3f66835b15d9f9c3": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3756,
+      "highTriangles": 13096
+    },
+    "myo-zan-981cc629c9126f4d86091573": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3756,
+      "highTriangles": 13096
+    },
+    "myo-zan-c5563073511fb2ed82041740": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 892,
+      "highTriangles": 2266
+    },
+    "myo-zan-c801457e1b47af30ec515a32": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 892,
+      "highTriangles": 2266
+    },
+    "myo-zan-2580449cdd70cd247f880ca9": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 850,
+      "highTriangles": 2554
+    },
+    "myo-zan-07a7d535beb3881857e6fa2e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 844,
+      "highTriangles": 2554
+    },
+    "myo-zan-6b165d1babbc4fc0debe0abc": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 522,
+      "highTriangles": 1092
+    },
+    "myo-zan-8bfcd105c13a4daf491191ab": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 522,
+      "highTriangles": 1092
+    },
+    "myo-zan-c1d8ff0cc3b10dc242cd2118": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 970,
+      "highTriangles": 2036
+    },
+    "myo-zan-e3bd723aa71aa0630066891c": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 970,
+      "highTriangles": 2036
+    },
+    "myo-zan-f64c9c5ef5db6bd998453322": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-f64c9c5ef5db6bd998453322.glb",
+      "triangles": 5999,
+      "highTriangles": 10948
+    },
+    "myo-zan-bc3080ffdfbdd4ce58d8c467": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": "detail/myo-zan-bc3080ffdfbdd4ce58d8c467.glb",
+      "triangles": 5999,
+      "highTriangles": 10948
+    },
+    "myo-zan-bdd7cd4e0e78b00b1ed18989": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1566,
+      "highTriangles": 5024
+    },
+    "myo-zan-8cbf694759885d3b97a82ad9": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1554,
+      "highTriangles": 5024
+    },
+    "myo-zan-f63f8faf4468462cd113bb19": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1998,
+      "highTriangles": 2880
+    },
+    "myo-zan-043d96222d4b6056c1ab9d00": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1998,
+      "highTriangles": 2880
+    },
+    "myo-zan-203083d0ac9caaee551b1432": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 806,
+      "highTriangles": 2226
+    },
+    "myo-zan-0621a260a880079718d585a4": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 806,
+      "highTriangles": 2226
+    },
+    "myo-zan-1f8bcf2fcd15572fbd536a94": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1328,
+      "highTriangles": 3294
+    },
+    "myo-zan-246a530dacf9b6d5ffebd8ea": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1328,
+      "highTriangles": 3294
+    },
+    "myo-zan-10d019f9d6d60f0e2f43cc5e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1122,
+      "highTriangles": 5666
+    },
+    "myo-zan-0dd9276e9e8748ecf83f445e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1130,
+      "highTriangles": 5666
+    },
+    "myo-zan-1233f9afe8dba9e7adc4af8e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 920,
+      "highTriangles": 2354
+    },
+    "myo-zan-646e3a060dead0dabaf1693b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 924,
+      "highTriangles": 2354
+    },
+    "myo-zan-0e74de56f3d8786d8c652dd5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 614,
+      "highTriangles": 2552
+    },
+    "myo-zan-3a4df4fff34796f51dc324cd": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 618,
+      "highTriangles": 2552
+    },
+    "myo-zan-a45e813cd3661ae2a1362120": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-a45e813cd3661ae2a1362120.glb",
+      "triangles": 4532,
+      "highTriangles": 41210
+    },
+    "myo-zan-f8e80e0f249b354b62d3e231": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f8e80e0f249b354b62d3e231.glb",
+      "triangles": 4532,
+      "highTriangles": 41210
+    },
+    "myo-zan-8a75f8a243b42d0bfbdff394": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 390,
+      "highTriangles": 794
+    },
+    "myo-zan-9af49805a8e313fc933dea2b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 390,
+      "highTriangles": 794
+    },
+    "myo-zan-1ad68c891597b4cc14207361": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-1ad68c891597b4cc14207361.glb",
+      "triangles": 1820,
+      "highTriangles": 16552
+    },
+    "myo-zan-fc1ad71e9ef52757b7163de8": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-fc1ad71e9ef52757b7163de8.glb",
+      "triangles": 1820,
+      "highTriangles": 16552
+    },
+    "myo-zan-772a142f41a76d3e41a90bf5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 356,
+      "highTriangles": 722
+    },
+    "myo-zan-0f8b2bf9a6108bc1d7e8d876": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 356,
+      "highTriangles": 722
+    },
+    "myo-zan-0d40ec91fd7301d36a337a2e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 726,
+      "highTriangles": 1578
+    },
+    "myo-zan-65cef8409c12874244703ef0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 722,
+      "highTriangles": 1578
+    },
+    "myo-zan-64b72f4ef2b3fac87e31c9ca": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 420,
+      "highTriangles": 866
+    },
+    "myo-zan-d67398f574ba9c85203c4ba6": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 420,
+      "highTriangles": 866
+    },
+    "myo-zan-9279372acee2df92afeeedfc": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1504,
+      "highTriangles": 9600
+    },
+    "myo-zan-8d4c18e9bb505a19e8d294cf": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1504,
+      "highTriangles": 9600
+    },
+    "myo-zan-52dfd085df8489d57c355937": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 890,
+      "highTriangles": 2988
+    },
+    "myo-zan-2dc23802e8ed070ab675a978": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 890,
+      "highTriangles": 2988
+    },
+    "myo-zan-b808bb4a70935f15d9e58e42": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 578,
+      "highTriangles": 1186
+    },
+    "myo-zan-250e507026d8fd674c3d7020": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 578,
+      "highTriangles": 1186
+    },
+    "myo-zan-1015b69ae07697d0e2c3266d": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-1015b69ae07697d0e2c3266d.glb",
+      "triangles": 1088,
+      "highTriangles": 9932
+    },
+    "myo-zan-44581a576decae5797dffcce": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-44581a576decae5797dffcce.glb",
+      "triangles": 1088,
+      "highTriangles": 9932
+    },
+    "myo-zan-01daa6ec5238686cb4dce548": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 764,
+      "highTriangles": 2775
+    },
+    "myo-zan-2efb7ca80026d04db8f54092": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 760,
+      "highTriangles": 2775
+    },
+    "myo-zan-5980d2ec6b2a046750a40462": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2494,
+      "highTriangles": 4156
+    },
+    "myo-zan-a17591f87ed3eebba79c00d3": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2494,
+      "highTriangles": 4156
+    },
+    "myo-zan-34130f90ff70c62fe0b5f6ee": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1072,
+      "highTriangles": 2654
+    },
+    "myo-zan-5b1837469fc72d0d306f2246": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1074,
+      "highTriangles": 2654
+    },
+    "myo-zan-97b9bc51f13c1cadf920c958": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2270,
+      "highTriangles": 8756
+    },
+    "myo-zan-9e7c560174cb1321f7ce1ba5": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2280,
+      "highTriangles": 8756
+    },
+    "myo-zan-34725f1ce5175d0885a14fd2": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 42560,
+      "highTriangles": 77382
+    },
+    "myo-zan-f3b2f018a1742028bd2574ef": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f3b2f018a1742028bd2574ef.glb",
+      "triangles": 1634,
+      "highTriangles": 14886
+    },
+    "myo-zan-5e4bf6073f8713d1062f5ffc": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-5e4bf6073f8713d1062f5ffc.glb",
+      "triangles": 1634,
+      "highTriangles": 14886
+    },
+    "myo-zan-00a91a0bbec8ea9d52d8b90f": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1206,
+      "highTriangles": 5170
+    },
+    "myo-zan-51f4044077f9ad1709f7b58a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1214,
+      "highTriangles": 5170
+    },
+    "myo-zan-ac1744e685791d372a491ee7": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ac1744e685791d372a491ee7.glb",
+      "triangles": 1092,
+      "highTriangles": 9946
+    },
+    "myo-zan-ceafc6be450c1f2ceb03f98f": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ceafc6be450c1f2ceb03f98f.glb",
+      "triangles": 1092,
+      "highTriangles": 9946
+    },
+    "myo-zan-bf84fa47e06478a1349be2a9": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-bf84fa47e06478a1349be2a9.glb",
+      "triangles": 946,
+      "highTriangles": 8634
+    },
+    "myo-zan-f75c91427175bd6b445fd2f3": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f75c91427175bd6b445fd2f3.glb",
+      "triangles": 946,
+      "highTriangles": 8634
+    },
+    "myo-zan-a7d56735891ac88f9b8317ab": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-a7d56735891ac88f9b8317ab.glb",
+      "triangles": 5550,
+      "highTriangles": 50482
+    },
+    "myo-zan-08403f159fbf29bd9787801b": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-08403f159fbf29bd9787801b.glb",
+      "triangles": 5548,
+      "highTriangles": 50482
+    },
+    "myo-zan-e0f384f5534af341204b09b6": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3518,
+      "highTriangles": 17916
+    },
+    "myo-zan-5642029f2e91b038c0b3996e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3518,
+      "highTriangles": 17916
+    },
+    "myo-zan-84c5ea2ff5263a305b76cd3c": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2818,
+      "highTriangles": 11038
+    },
+    "myo-zan-c6b422b89d3063f83cea6b65": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 2794,
+      "highTriangles": 11038
+    },
+    "myo-zan-9324b86ccce8a729be74cc6a": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-9324b86ccce8a729be74cc6a.glb",
+      "triangles": 750,
+      "highTriangles": 5394
+    },
+    "myo-zan-b13d4b0e56fad4b1c804dc4e": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-b13d4b0e56fad4b1c804dc4e.glb",
+      "triangles": 758,
+      "highTriangles": 5394
+    },
+    "myo-zan-b9a51635d78ebd70cead5188": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-b9a51635d78ebd70cead5188.glb",
+      "triangles": 544,
+      "highTriangles": 4952
+    },
+    "myo-zan-b5c588a0b8a062e8d2c57fd1": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-b5c588a0b8a062e8d2c57fd1.glb",
+      "triangles": 544,
+      "highTriangles": 4952
+    },
+    "myo-zan-d82b0f2604b24938bc47fa89": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-d82b0f2604b24938bc47fa89.glb",
+      "triangles": 1662,
+      "highTriangles": 13548
+    },
+    "myo-zan-b922e9cb9d40db833021caca": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-b922e9cb9d40db833021caca.glb",
+      "triangles": 1660,
+      "highTriangles": 13548
+    },
+    "myo-zan-ad194d5f032cf5a8a6f9962c": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1026,
+      "highTriangles": 5122
+    },
+    "myo-zan-1bb56769e28e7a87f9e39f39": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1018,
+      "highTriangles": 5122
+    },
+    "myo-zan-82c25d53b10b537b8bc470f6": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 486,
+      "highTriangles": 1192
+    },
+    "myo-zan-a113e29caa5af3c9ea3389c0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 486,
+      "highTriangles": 1192
+    },
+    "myo-zan-99f2d3d83068c679f4dd0597": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-99f2d3d83068c679f4dd0597.glb",
+      "triangles": 1214,
+      "highTriangles": 11064
+    },
+    "myo-zan-f209b2bc0b38a79430c2b149": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f209b2bc0b38a79430c2b149.glb",
+      "triangles": 1216,
+      "highTriangles": 11064
+    },
+    "myo-zan-bc99b34153b28ab861a9b987": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-bc99b34153b28ab861a9b987.glb",
+      "triangles": 1156,
+      "highTriangles": 10524
+    },
+    "myo-zan-6d57fcfb776c8b93831c5410": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-6d57fcfb776c8b93831c5410.glb",
+      "triangles": 1156,
+      "highTriangles": 10524
+    },
+    "myo-zan-4761270a220b4028742134f3": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-4761270a220b4028742134f3.glb",
+      "triangles": 948,
+      "highTriangles": 8628
+    },
+    "myo-zan-5879425ffa9dc318a5aaa587": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-5879425ffa9dc318a5aaa587.glb",
+      "triangles": 948,
+      "highTriangles": 8628
+    },
+    "myo-zan-5dd3774f022d3797552bf28a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1250,
+      "highTriangles": 9906
+    },
+    "myo-zan-93a28e6cad4a93592bbac6da": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1252,
+      "highTriangles": 9906
+    },
+    "myo-zan-ef066e3635be03f506e34065": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ef066e3635be03f506e34065.glb",
+      "triangles": 2518,
+      "highTriangles": 6444
+    },
+    "myo-zan-33f3d0951bf3f448706fe61f": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-33f3d0951bf3f448706fe61f.glb",
+      "triangles": 2516,
+      "highTriangles": 6444
+    },
+    "myo-zan-57208c02adad3eff1deff0e4": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 752,
+      "highTriangles": 2788
+    },
+    "myo-zan-ca2dd6808be68e5e08c8af9c": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 750,
+      "highTriangles": 2788
+    },
+    "myo-zan-4c707356e5129af9df834337": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 586,
+      "highTriangles": 2176
+    },
+    "myo-zan-8deebdd0844edb386d79e100": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 578,
+      "highTriangles": 2176
+    },
+    "myo-zan-41aa819d0b514924d1086cfb": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 496,
+      "highTriangles": 1388
+    },
+    "myo-zan-37c5573b2c3bd004c274513b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 498,
+      "highTriangles": 1388
+    },
+    "myo-zan-0f2b65d113cfac853a76ba13": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 646,
+      "highTriangles": 1618
+    },
+    "myo-zan-178d8d0d193aafe6845b5cc6": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 654,
+      "highTriangles": 1618
+    },
+    "myo-zan-38e69dd7a180ca5994351515": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1598,
+      "highTriangles": 5910
+    },
+    "myo-zan-c8c7cdba262cf99cc6e4a5d7": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1600,
+      "highTriangles": 5910
+    },
+    "myo-zan-ae39a8c0154c9a2bee896240": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 256,
+      "highTriangles": 554
+    },
+    "myo-zan-1f1fbd1ed3dfde2c2e0bd1a7": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 256,
+      "highTriangles": 554
+    },
+    "myo-zan-419e18b05457d3296b1c5999": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 964,
+      "highTriangles": 5092
+    },
+    "myo-zan-75106bc9d44aa07903d97bc1": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 954,
+      "highTriangles": 5092
+    },
+    "myo-zan-2ddfde5198e81a6c3e4a5c47": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1178,
+      "highTriangles": 2808
+    },
+    "myo-zan-4deae5946794634b9d918409": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1178,
+      "highTriangles": 2808
+    },
+    "myo-zan-37fef1f99a52a32301f8fbe2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 376,
+      "highTriangles": 810
+    },
+    "myo-zan-5ae8af216d96ffb1389152b2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 376,
+      "highTriangles": 810
+    },
+    "myo-zan-1841069185d1e6332491db25": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 224,
+      "highTriangles": 452
+    },
+    "myo-zan-1f31a1321b85473ab0a86201": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 224,
+      "highTriangles": 452
+    },
+    "myo-zan-a89e2836ed7179a56c4f16ce": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 4200,
+      "highTriangles": 7000
+    },
+    "myo-zan-1c08e887889641660de6117d": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 3082,
+      "highTriangles": 5136
+    },
+    "myo-zan-dac6056626cc89ffe284f1be": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 712,
+      "highTriangles": 712
+    },
+    "myo-zan-bd9e49892e0377717de6ae32": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1542,
+      "highTriangles": 5508
+    },
+    "myo-zan-9a89804bc595455f3396e312": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1542,
+      "highTriangles": 5508
+    },
+    "myo-zan-0425424460a59648c141950f": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1018,
+      "highTriangles": 2860
+    },
+    "myo-zan-01cb75938da65be051bd0115": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1018,
+      "highTriangles": 2860
+    },
+    "myo-zan-baa50a3291f49b0c0ef09b87": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3200,
+      "highTriangles": 20518
+    },
+    "myo-zan-12261711ce5b5368a180957b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 3206,
+      "highTriangles": 20518
+    },
+    "myo-zan-49aa2bae71603323403b098f": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 4648,
+      "highTriangles": 23946
+    },
+    "myo-zan-33f95c74522852aaa08180ae": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 4664,
+      "highTriangles": 23946
+    },
+    "myo-zan-5de17f418d0a646682747ffd": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2234,
+      "highTriangles": 3724
+    },
+    "myo-zan-a135c9b4e2fabb86fdc37dd6": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2234,
+      "highTriangles": 3724
+    },
+    "myo-zan-15bfc90dc2bd398cd90b2c37": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 974,
+      "highTriangles": 2308
+    },
+    "myo-zan-74df36823559349ea45148c1": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 976,
+      "highTriangles": 2308
+    },
+    "myo-zan-a9f9cad10f26f863cc55b179": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1156,
+      "highTriangles": 3044
+    },
+    "myo-zan-fd5c02294b475427a72603c4": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1142,
+      "highTriangles": 3044
+    },
+    "myo-zan-a1c60a10e94cadc15db62079": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 634,
+      "highTriangles": 1402
+    },
+    "myo-zan-22f0a40ed088e09c3ec0db9a": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 634,
+      "highTriangles": 1402
+    },
+    "myo-zan-46efa603e87c8f463207fd1b": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-46efa603e87c8f463207fd1b.glb",
+      "triangles": 770,
+      "highTriangles": 7054
+    },
+    "myo-zan-60d4548da007dbb5151ff021": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-60d4548da007dbb5151ff021.glb",
+      "triangles": 772,
+      "highTriangles": 7054
+    },
+    "myo-zan-4fd1616f1cb9c1852984a118": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-4fd1616f1cb9c1852984a118.glb",
+      "triangles": 1206,
+      "highTriangles": 11052
+    },
+    "myo-zan-ad8522696b35ce836203704a": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-ad8522696b35ce836203704a.glb",
+      "triangles": 1206,
+      "highTriangles": 11052
+    },
+    "myo-zan-8af89a2e84fcd19746972be2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 340,
+      "highTriangles": 734
+    },
+    "myo-zan-a421aaaf4d5209009d0817f8": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 340,
+      "highTriangles": 734
+    },
+    "myo-zan-5c644c0a39759ad96c49f73c": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2028
+    },
+    "myo-zan-6f02f4f5f08cb867ff55f179": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 2000,
+      "highTriangles": 2028
+    },
+    "myo-zan-053d1ef6d803efae11360c94": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1732,
+      "highTriangles": 5984
+    },
+    "myo-zan-a8729a66ef53559371a138a1": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1738,
+      "highTriangles": 5984
+    },
+    "myo-zan-0f462c8829a0fefd7c0d978d": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-0f462c8829a0fefd7c0d978d.glb",
+      "triangles": 7552,
+      "highTriangles": 68656
+    },
+    "myo-zan-67d5878d84fa06012251d1b8": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-67d5878d84fa06012251d1b8.glb",
+      "triangles": 7552,
+      "highTriangles": 68656
+    },
+    "myo-zan-1b3debc6f057550e2643ca81": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1178,
+      "highTriangles": 3342
+    },
+    "myo-zan-2a64fa6a9cfd416f6cd0860e": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1184,
+      "highTriangles": 3342
+    },
+    "myo-zan-87ea7339242f65a20003d4ab": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 772,
+      "highTriangles": 772
+    },
+    "myo-zan-ae069275b5e3055a56963827": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1164,
+      "highTriangles": 1164
+    },
+    "myo-zan-40b30c5dac9bbed2c40aa5c5": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 1164,
+      "highTriangles": 1164
+    },
+    "myo-zan-03222d0709174d324f011656": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 524,
+      "highTriangles": 2932
+    },
+    "myo-zan-f33c67ca772fb9ff892e21d1": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-f33c67ca772fb9ff892e21d1.glb",
+      "triangles": 524,
+      "highTriangles": 2932
+    },
+    "myo-zan-29c1c959ded665cb81c31edb": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-29c1c959ded665cb81c31edb.glb",
+      "triangles": 1356,
+      "highTriangles": 12330
+    },
+    "myo-zan-8459e75e32bc2b07c6d8568a": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-8459e75e32bc2b07c6d8568a.glb",
+      "triangles": 1356,
+      "highTriangles": 12330
+    },
+    "myo-zan-02106c69e9423f81a5cc08fb": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-02106c69e9423f81a5cc08fb.glb",
+      "triangles": 2058,
+      "highTriangles": 18712
+    },
+    "myo-zan-5657d251c01868c831fc82e3": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-5657d251c01868c831fc82e3.glb",
+      "triangles": 2056,
+      "highTriangles": 18712
+    },
+    "myo-zan-5af4352e248a08f1c8da26d2": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-5af4352e248a08f1c8da26d2.glb",
+      "triangles": 1420,
+      "highTriangles": 12922
+    },
+    "myo-zan-c1d5b9fd34eeb9fa8652aafb": {
+      "source": "MSKMap",
+      "detail": "detail/myo-zan-c1d5b9fd34eeb9fa8652aafb.glb",
+      "triangles": 1420,
+      "highTriangles": 12922
+    },
+    "myo-zan-76108407663ec8a9a8ab86c2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 628,
+      "highTriangles": 1994
+    },
+    "myo-zan-4997e67cf3d441ebd5595bc8": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 628,
+      "highTriangles": 1994
+    },
+    "myo-zan-b4b7394d987c0a57f852c89b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 710,
+      "highTriangles": 1596
+    },
+    "myo-zan-5a121b84ee031bd821e202d0": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 710,
+      "highTriangles": 1596
+    },
+    "myo-zan-f8eaf556698785da84262c72": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 412,
+      "highTriangles": 866
+    },
+    "myo-zan-bb6361e80ae8522aa8a2af7b": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 412,
+      "highTriangles": 866
+    },
+    "myo-zan-40dd3fb4e99bdb1c092caff8": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1192,
+      "highTriangles": 2730
+    },
+    "myo-zan-a74c2e2ea6508417e400fea2": {
+      "source": "MSKMap",
+      "detail": null,
+      "triangles": 1204,
+      "highTriangles": 2730
+    },
+    "myo-zan-77f0683a4b721f13482fa88a": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 750,
+      "highTriangles": 750
+    },
+    "myo-zan-f90f98b044793acfd5772b99": {
+      "source": "Z-Anatomy / V2 optimized",
+      "detail": null,
+      "triangles": 750,
+      "highTriangles": 750
+    }
+  }
+}

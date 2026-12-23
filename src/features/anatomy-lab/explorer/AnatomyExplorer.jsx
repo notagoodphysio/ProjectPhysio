@@ -104,9 +104,9 @@ const anatomySystems = [
 
     route: '/anatomy/explorer/myology',
 
-    status: 'Planned',
+    status: 'In development',
 
-    workspaceAvailable: false,
+    workspaceAvailable: true,
   },
 
   {

@@ -21,6 +21,10 @@ const Osteology = lazy(() =>
   import('./features/anatomy-lab/explorer/systems/osteology/Osteology')
 )
 
+const Myology = lazy(() =>
+  import('./features/anatomy-lab/explorer/systems/myology/Myology')
+)
+
 /* =========================================================
    SHARED PAGE LOADING STATE
 ========================================================= */
@@ -127,6 +131,11 @@ function App() {
             <Route
               path="/anatomy/explorer/osteology"
               element={<Osteology />}
+            />
+
+            <Route
+              path="/anatomy/explorer/myology"
+              element={<Myology />}
             />
 
           </Routes>
