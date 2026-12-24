@@ -374,3 +374,38 @@
 @media(max-width:1000px),(max-width:1199px) and (max-height:500px){
  .neu-page.neu-layout-split .neu-scope-bar{display:none}
 }
+
+/* V2.6 — educational nerve colours. Overlay only; V2.5 layout is unchanged. */
+.neu-page .neu-color-trigger{position:absolute;right:8px;bottom:8px;z-index:8;display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid #dccbe94d;border-radius:10px;background:#241a30ef;color:#faf8f4;font-size:12px;font-weight:650;box-shadow:0 3px 10px #130b1a4f}
+.neu-page .neu-color-trigger:hover{background:#3d2d4d}
+.neu-color-symbol{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.neu-color-symbol i{display:block;width:7px;height:14px;border-radius:7px;background:#55b9ff}
+.neu-color-symbol i:nth-child(2){background:#45e5af}
+.neu-color-symbol i:nth-child(3){background:#f78ecf}
+.neu-color-swatch{display:inline-block;width:13px;height:13px;min-width:13px;border-radius:4px;background:var(--nerve-color);border:1px solid #342a4866;vertical-align:middle;flex:0 0 auto}
+.neu-page .neu-color-list-label{display:flex;align-items:flex-start;gap:7px}
+.neu-page .neu-color-list-label .neu-color-swatch{margin-top:2px}
+.neu-page .neu-color-list-label>span:last-child{min-width:0;overflow-wrap:anywhere}
+.neu-page .neu-color-selection-label .neu-color-swatch{margin-right:6px}
+.neu-page .neu-color-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 24px));max-height:min(84dvh,720px);max-width:100%;padding:0;overflow:hidden;border:1px solid var(--edge);border-radius:16px;color:var(--plum);background:var(--ivory)}
+.neu-page .neu-color-dialog[open]{display:flex;flex-direction:column}
+.neu-page .neu-color-dialog header{flex:0 0 auto}
+.neu-page .neu-color-content{display:grid;gap:10px;padding:12px;overflow-y:auto;min-height:0;overscroll-behavior:contain}
+.neu-page .neu-color-mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.neu-page .neu-color-mode button{min-height:44px;padding:6px 3px;background:white;color:var(--plum);border:1px solid var(--edge);border-radius:8px;font-size:12px;font-weight:650;line-height:1.2}
+.neu-page .neu-color-mode button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:white}
+.neu-page .neu-color-explain{font-size:11px;line-height:1.45;color:#6d6075;margin:0}
+.neu-page .neu-color-current{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--edge);border-radius:9px;padding:9px;font-size:12px;overflow-wrap:anywhere}
+.neu-page .neu-color-content h3{margin:2px 0 0;font-size:15px;font-weight:650}
+.neu-page .neu-color-legend{display:grid;gap:8px}
+.neu-page .neu-color-section{display:grid;gap:3px;border:1px solid var(--edge);background:white;border-radius:9px;padding:8px;min-width:0}
+.neu-page .neu-color-section h4{margin:0 0 4px;color:#70518d;font-size:11px;line-height:1.35;font-weight:650}
+.neu-page .neu-color-entry{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:28px;font-size:12px;line-height:1.35}
+.neu-page .neu-color-entry .neu-color-swatch{width:16px;height:16px}
+.neu-page .neu-color-entry small{font-size:11px;color:#75677d}
+@media(max-width:1000px),(max-width:1199px) and (max-height:500px){
+ .neu-page .neu-color-dialog{inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-height:min(85dvh,740px);border-radius:18px 18px 0 0}
+ .neu-page .neu-color-content{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+ .neu-page .neu-color-trigger{right:5px;bottom:5px}
+}
+.neu-page .neu-color-selection-label .neu-color-swatch{display:inline-block;vertical-align:middle;margin-top:0;margin-right:6px}

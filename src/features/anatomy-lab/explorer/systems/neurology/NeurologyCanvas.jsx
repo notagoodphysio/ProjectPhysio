@@ -5,10 +5,10 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import atlas from './data/neurologyCatalog.json'
+import {colorInfo,materialStyle} from './data/neurologyColors.mjs'
 const BASE=import.meta.env.BASE_URL+'models/anatomy/neurology/'
 const byId=new Map(atlas.records.map(r=>[r.id,r]))
 const filesByName=new Map([atlas.body,...atlas.brain.chunks].map(f=>[f.file,f]))
-const COLORS={'Cortical regions':'#cf9886','White matter and tracts':'#ede1b5','Deep nuclei and diencephalon':'#d5a4c1','Ventricles and associated structures':'#9bcddd','Brainstem regions':'#c99b76','Cerebellar source subdivisions':'#be9b83','Other brain and associated structures':'#caa6bc','Surface sulci':'#b8a5ce','Brachial plexus and upper limb':'#e7c88a','Lumbosacral and lower limb nerves':'#e8ca8c','Cranial nerves and branches':'#e5b66f','Autonomic nerves':'#f0b993','Spinal roots and ganglia':'#e2c9a7'}
 function dispose(root){
  const g=new Set(),m=new Set()
  root.traverse(n=>{if(n.isMesh){g.add(n.geometry);for(const mat of Array.isArray(n.material)?n.material:[n.material])m.add(mat)}})
@@ -68,7 +68,7 @@ class Boundary extends Component{
  static getDerivedStateFromError(e){return{error:e}}
  render(){return this.state.error?<div className="neu-load neu-boundary" role="alert"><strong>Unable to initialise the 3D viewer</strong><span>{this.state.error.message}</span><button onClick={this.props.retry}>Retry viewer</button></div>:this.props.children}
 }
-function Scene({scope,files,visibleIds,selectedId,quizId,frameRequest,zoomRequest,section,pins,armed,onPick,onPin,onLoad,onError,onPinMessage}){
+function Scene({scope,files,visibleIds,selectedId,quizId,colorScheme='family',quizMode=false,frameRequest,zoomRequest,section,pins,armed,onPick,onPin,onLoad,onError,onPinMessage}){
  const [loaded,setLoaded]=useState(null),controls=useRef(),{camera,size,invalidate,gl}=useThree()
  const fileKey=files.join('|'),materials=useRef(null)
  const plane=useMemo(()=>new THREE.Plane(new THREE.Vector3(1,0,0),0),[])
@@ -90,7 +90,7 @@ function Scene({scope,files,visibleIds,selectedId,quizId,frameRequest,zoomReques
     if(cancelled)return
     const prepared=prepare(scenes,scope,files),mats=new Map(),originals=new Set()
     for(const [id,parts] of prepared.parts){
-     const row=byId.get(id),mat=new THREE.MeshStandardMaterial({color:COLORS[row.group]||'#d8b7a1',roughness:.78,metalness:0,side:THREE.DoubleSide})
+     const row=byId.get(id),mat=new THREE.MeshStandardMaterial({color:colorInfo(row).hex,roughness:.78,metalness:0,side:THREE.DoubleSide})
      mats.set(id,mat)
      for(const mesh of parts){
       for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])originals.add(m)
@@ -110,13 +110,13 @@ function Scene({scope,files,visibleIds,selectedId,quizId,frameRequest,zoomReques
   for(const [id,meshes] of loaded.parts){
    const v=visibleIds.has(id),mat=materials.current.get(id),row=byId.get(id);if(!mat)continue
    for(const mesh of meshes){mesh.visible=v;mesh.raycast=v?THREE.Mesh.prototype.raycast:()=>null}
-   const active=id===(quizId||selectedId)
-   mat.color.set(active?'#f8de83':COLORS[row.group]||'#d8b7a1');mat.emissive.set(active?'#8b6522':'#000000');mat.emissiveIntensity=active ? .22 : 0
+   const style=materialStyle(row,{scheme:quizMode?'neutral':colorScheme,selected:!quizMode&&id===selectedId,quizTarget:quizMode&&id===quizId})
+   mat.color.set(style.color);mat.emissive.set(style.emissive);mat.emissiveIntensity=style.emissiveIntensity
    const clip=section.enabled?[plane]:[]
    if(mat.clippingPlanes?.length!==clip.length){mat.clippingPlanes=clip;mat.needsUpdate=true}
   }
   invalidate()
- },[loaded,visibleIds,selectedId,quizId,section,plane,invalidate])
+ },[loaded,visibleIds,selectedId,quizId,colorScheme,quizMode,section,plane,invalidate])
  const lastFrame=useRef(null),lastSize=useRef(null),lastZoom=useRef(null)
  useEffect(()=>{
   if(!loaded||!controls.current)return

@@ -9,6 +9,7 @@ import mriExamples from './data/neurologyMRIExamples.json'
 import ctExamples from './data/neurologyCTExamples.json'
 import us from './data/neurologyUltrasound.json'
 import { ALL,compactQuery,displayName,groupFiles,groups,recordsFor,searchRecords,quizFor,visibility } from './neurologyState.mjs'
+import {COLOR_MODES,colorInfo,colorLegend,SELECTED_COLOR} from './data/neurologyColors.mjs'
 import './Neurology.css'
 
 const byId=new Map(atlas.records.map(r=>[r.id,r]))
@@ -42,6 +43,34 @@ const fmtBytes=n=>(n/1048576).toFixed(1)+' MiB'
 function downloadPins(pins){
  const blob=new Blob([JSON.stringify({schemaVersion:1,kind:'neurology-study-pins',status:'unverified-study-pins',pins},null,2)],{type:'application/json'})
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='neurology-study-pins.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+function ColorSwatch({hex}){
+ return <span className="neu-color-swatch" style={{'--nerve-color':hex}} aria-hidden="true"/>
+}
+function ColorLegend({scheme,setScheme,rows,selected}){
+ const menu=useRef(null)
+ const legend=useMemo(()=>colorLegend(rows,scheme),[rows,scheme])
+ return <>
+  <button type="button" className="neu-color-trigger" title="Colour legend and display options" aria-label="Colour legend and display options" aria-haspopup="dialog" onClick={()=>{if(menu.current&&!menu.current.open)menu.current.showModal()}}>
+   <span className="neu-color-symbol" aria-hidden="true"><i/><i/><i/></span>Colours
+  </button>
+  <dialog ref={menu} className="neu-dialog neu-color-dialog" aria-label="Anatomy colour legend">
+   <header><h2>Anatomy colours</h2><button type="button" aria-label="Close colour legend" onClick={()=>menu.current?.close()}><X size={20}/></button></header>
+   <div className="neu-color-content">
+    <div className="neu-color-mode" role="group" aria-label="Colour display">
+     {COLOR_MODES.map(option=><button type="button" key={option.id} aria-pressed={scheme===option.id} onClick={()=>setScheme(option.id)}>{option.label}</button>)}
+    </div>
+    <p className="neu-color-explain">{COLOR_MODES.find(o=>o.id===scheme)?.description} Colours are teaching aids, not natural tissue colours. Matching colours do not imply a continuous nerve or functional pathway.</p>
+    <div className="neu-color-current"><ColorSwatch hex={SELECTED_COLOR}/><span><strong>Selected structure</strong>{selected?' · '+displayName(selected):' (ivory highlight)'}</span></div>
+    <h3>Visible structure colour key</h3>
+    {legend.length===0&&<p>No visible structures.</p>}
+    <div className="neu-color-legend">{legend.map(section=><section key={section.label} className="neu-color-section">
+     {scheme!=='neutral'&&<h4>{section.label}</h4>}
+     {section.items.map(item=><div className="neu-color-entry" key={item.key}><ColorSwatch hex={item.hex}/><span>{item.label}</span><small>{item.count}</small></div>)}
+    </section>)}</div>
+   </div>
+  </dialog>
+ </>
 }
 function ModelToolbar({controls}) {
  const menu=useRef(null)
@@ -125,6 +154,7 @@ function StructureDetails({mode,selected,scope,loaded,visibleIds,group,setGroup,
  </div>
 }
 export default function Neurology(){
+ const [colorScheme,setColorScheme]=useState('family')
  const [scope,setScope]=useState('body'),[group,setGroupState]=useState(ALL),[files,setFiles]=useState(()=>[atlas.body.file])
  const [mode,setMode]=useState('explore'),[layout,setLayout]=useState('model'),[compact,setCompact]=useState(()=>typeof window!=='undefined'&&window.matchMedia(compactQuery).matches)
  const [browserOpen,setBrowserOpen]=useState(true),[detailsOpen,setDetailsOpen]=useState(true)
@@ -137,6 +167,8 @@ export default function Neurology(){
  const visibleIds=useMemo(()=>visibility(rows,hidden,isolated,scope==='body'?group:ALL),[rows,hidden,isolated,scope,group])
  const result=useMemo(()=>searchRecords(atlas,scope,query,searchGroup,side),[scope,query,searchGroup,side])
  const row=selected?byId.get(selected):null
+ const displayScheme=mode==='quiz'?'neutral':colorScheme
+ const colorRows=useMemo(()=>rows.filter(r=>visibleIds.has(r.id)),[rows,visibleIds])
  const activeVisible=!!row&&visibleIds.has(row.id)
  const totalBytes=files.reduce((sum,f)=>sum+fileMeta.get(f).bytes,0)
  const focus=useCallback((ids,reset=false)=>setFrame({ids,reset}),[])
@@ -212,7 +244,7 @@ export default function Neurology(){
   <header className="neu-header">
    <Link className="neu-header-btn" to="/anatomy/explorer" aria-label="Back to anatomy explorer"><ArrowLeft/></Link><div className="neu-brand-icon"><Brain size={27}/></div>
    <div className="neu-brand"><span>NOTAGOODPHYSIO · ANATOMY LAB</span><h1>Neurology</h1><p>The nervous system workstation</p></div>
-   <span className="neu-preview">V2.5 · Preview</span>
+   <span className="neu-preview">V2.6 · Preview</span>
    <button className="neu-header-btn neu-desktop" title="Toggle structure browser" aria-label="Toggle structure browser" aria-pressed={browserOpen} onClick={()=>setBrowserOpen(v=>!v)}><PanelLeft size={20}/></button>
    <button className="neu-header-btn neu-desktop" title="Toggle structure details" aria-label="Toggle structure details" aria-pressed={detailsOpen} onClick={()=>setDetailsOpen(v=>!v)}><PanelRight size={20}/></button>
    <button className="neu-header-btn neu-desktop" aria-label={layout==='full'?'Exit full model':'Full model'} onClick={()=>setLayout(layout==='full'?'model':'full')}>{layout==='full'?<Minimize2/>:<Maximize2/>}</button>
@@ -233,7 +265,7 @@ export default function Neurology(){
      <label className="neu-field">Side<select value={side} onChange={e=>setSide(e.target.value)}><option value="">All sides</option><option value="left">Left</option><option value="right">Right</option><option value="unspecified">Unspecified</option></select></label>
      <div className="neu-filter-bottom"><span>{result.length} matches</span><button onClick={()=>{setQuery('');setSide('');setSearchGroup(ALL)}}>Clear filters</button></div>
     </div>
-    <div className="neu-list" aria-label="Neural structures">{result.map(r=><button key={r.id} className="neu-list-item" aria-pressed={selected===r.id} onClick={()=>selectFromList(r.id)}><strong>{displayName(r)}</strong><small>{r.group}{files.includes(r.assetFile)?'':' · On demand'}</small></button>)}{!result.length&&<p className="neu-empty">No matching structures.</p>}</div>
+    <div className="neu-list" aria-label="Neural structures">{result.map(r=><button key={r.id} className="neu-list-item" aria-pressed={selected===r.id} onClick={()=>selectFromList(r.id)}><strong className="neu-color-list-label">{mode!=='quiz'&&<ColorSwatch hex={colorInfo(r,displayScheme).hex}/>}<span>{displayName(r)}</span></strong><small>{r.group}{files.includes(r.assetFile)?'':' · On demand'}</small></button>)}{!result.length&&<p className="neu-empty">No matching structures.</p>}</div>
    </aside>
    <section className="neu-viewer" aria-label="Model workspace" inert={compact&&layout==='browser'?true:undefined}>
     <div className="neu-viewer-head"><div><span>NEUROLOGY / {mode.toUpperCase()}</span><h2>{pickedTitle}</h2><p>{scope==='body'?'Body source geometry':'Brain native source coordinates'} · {visibleIds.size} visible source records</p></div>{layout==='full'&&!compact&&<button className="neu-tool" onClick={()=>setLayout('model')} aria-label="Exit full model"><Minimize2 size={20}/></button>}</div>
@@ -241,9 +273,10 @@ export default function Neurology(){
     <div className="neu-model-area"><div className="neu-model-stage"><ModelToolbar controls={controls}/>
      {compact&&layout!=='full'&&scopeControls}
      {compact&&layout==='full'&&<button type="button" className="neu-return-model" onClick={()=>setLayout('model')}><Minimize2 size={18}/>Return</button>}
-     <NeurologyCanvas scope={scope} files={files} visibleIds={visibleIds} selectedId={selected} quizId={mode==='quiz'?quiz?.targetId:null} frameRequest={frameRequest} zoomRequest={zoomRequest} section={section} pins={pins} armed={armed} onPick={selectFromModel} onPin={capture} lowQuality={low}/>
+     <NeurologyCanvas scope={scope} files={files} visibleIds={visibleIds} selectedId={selected} colorScheme={displayScheme} quizMode={mode==='quiz'} quizId={mode==='quiz'?quiz?.targetId:null} frameRequest={frameRequest} zoomRequest={zoomRequest} section={section} pins={pins} armed={armed} onPick={selectFromModel} onPin={capture} lowQuality={low}/>
+     {mode!=='quiz'&&!armed&&<ColorLegend scheme={colorScheme} setScheme={setColorScheme} rows={colorRows} selected={activeVisible?row:null}/>}
     </div></div>
-    <footer className="neu-viewer-footer"><div className="neu-selection-label"><strong>{mode==='quiz'&&quiz&&!answer?'Quiz in progress':row?displayName(row):'Tap a structure to study it'}</strong><span>{scope==='brain'?'Brain view · separate source frame':activeVisible?'Selection visible':visibleIds.size+' structures visible'}</span></div><button className="neu-mobile-study" type="button" onClick={()=>setLayout('split')} aria-expanded={infoOpen}><BookOpen size={16}/>Details</button><div className="neu-desktop neu-source-trigger"><AnatomySourceCredits model={credits}/></div></footer>
+    <footer className="neu-viewer-footer"><div className="neu-selection-label"><strong className="neu-color-selection-label">{mode!=='quiz'&&row&&<ColorSwatch hex={colorInfo(row,displayScheme).hex}/>}{mode==='quiz'&&quiz&&!answer?'Quiz in progress':row?displayName(row):'Tap a structure to study it'}</strong><span>{scope==='brain'?'Brain view · separate source frame':activeVisible?'Selection visible':visibleIds.size+' structures visible'}</span></div><button className="neu-mobile-study" type="button" onClick={()=>setLayout('split')} aria-expanded={infoOpen}><BookOpen size={16}/>Details</button><div className="neu-desktop neu-source-trigger"><AnatomySourceCredits model={credits}/></div></footer>
    </section>
    <aside className="neu-details" aria-label="Structure details"><header className="neu-panel-header neu-desktop-details-heading"><div><span>ANATOMICAL INTELLIGENCE</span><h2>Structure details</h2></div></header><div className="neu-mobile-study-heading">
     <select aria-label="Study mode" value={mode} onChange={e=>{modeChange(e.target.value);}}>{MODES.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
