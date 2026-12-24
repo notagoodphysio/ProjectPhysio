@@ -1,0 +1,5132 @@
+{
+  "schema": "ng-arthrology-aligned-models-v1",
+  "coordinateSystem": {
+    "units": "metres",
+    "up": "Y",
+    "patientRight": "negative X",
+    "supplementTransform": "identity",
+    "applyRuntimeNormalization": "same transform on common root only; do not center or scale layers separately"
+  },
+  "anatomicalReview": "provisional educational geometry only; not clinical or research-grade validation",
+  "runtimeAssets": [
+    {
+      "path": "bones.glb",
+      "layer": "bones",
+      "sha256": "ace5c3f298b34abfdef820d3a80da4571c564f58cd8ec3ad5b7bb9a0dedf51ff",
+      "byteLength": 2523768,
+      "meshCount": 258,
+      "triangles": 323763,
+      "reviewStatus": "BASELINE_SOURCE_AS_SUPPLIED",
+      "requiresMeshoptDecoder": true,
+      "nodes": [
+        {
+          "id": "bones:tibia_r",
+          "nodeName": "tibia_r",
+          "sourceNodeIndex": 1,
+          "side": "R"
+        },
+        {
+          "id": "bones:patella_l",
+          "nodeName": "patella_l",
+          "sourceNodeIndex": 2,
+          "side": "L"
+        },
+        {
+          "id": "bones:tibia_l",
+          "nodeName": "tibia_l",
+          "sourceNodeIndex": 3,
+          "side": "L"
+        },
+        {
+          "id": "bones:sesamoid_bones_of_foot_l",
+          "nodeName": "sesamoid_bones_of_foot_l",
+          "sourceNodeIndex": 4,
+          "side": "L"
+        },
+        {
+          "id": "bones:sesamoid_bones_of_foot_r",
+          "nodeName": "sesamoid_bones_of_foot_r",
+          "sourceNodeIndex": 5,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_third_finger_of_foot_l",
+          "nodeName": "proximal_phalanx_of_third_finger_of_foot_l",
+          "sourceNodeIndex": 6,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fourth_finger_of_foot_l",
+          "nodeName": "proximal_phalanx_of_fourth_finger_of_foot_l",
+          "sourceNodeIndex": 7,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_third_finger_of_foot_r",
+          "nodeName": "distal_phalanx_of_third_finger_of_foot_r",
+          "sourceNodeIndex": 8,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_third_finger_of_foot_l",
+          "nodeName": "middle_phalanx_of_third_finger_of_foot_l",
+          "sourceNodeIndex": 9,
+          "side": "L"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fifth_finger_of_foot_r",
+          "nodeName": "middle_phalanx_of_fifth_finger_of_foot_r",
+          "sourceNodeIndex": 10,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_first_finger_of_foot_r",
+          "nodeName": "proximal_phalanx_of_first_finger_of_foot_r",
+          "sourceNodeIndex": 11,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_third_finger_of_foot_r",
+          "nodeName": "middle_phalanx_of_third_finger_of_foot_r",
+          "sourceNodeIndex": 12,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_second_finger_of_foot_l",
+          "nodeName": "proximal_phalanx_of_second_finger_of_foot_l",
+          "sourceNodeIndex": 13,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_second_finger_of_foot_r",
+          "nodeName": "distal_phalanx_of_second_finger_of_foot_r",
+          "sourceNodeIndex": 14,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fifth_finger_of_foot_l",
+          "nodeName": "middle_phalanx_of_fifth_finger_of_foot_l",
+          "sourceNodeIndex": 15,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_first_finger_of_foot_r",
+          "nodeName": "distal_phalanx_of_first_finger_of_foot_r",
+          "sourceNodeIndex": 16,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fifth_finger_of_foot_l",
+          "nodeName": "proximal_phalanx_of_fifth_finger_of_foot_l",
+          "sourceNodeIndex": 17,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fifth_finger_of_foot_l",
+          "nodeName": "distal_phalanx_of_fifth_finger_of_foot_l",
+          "sourceNodeIndex": 18,
+          "side": "L"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fourth_finger_of_foot_r",
+          "nodeName": "middle_phalanx_of_fourth_finger_of_foot_r",
+          "sourceNodeIndex": 19,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fourth_finger_of_foot_l",
+          "nodeName": "distal_phalanx_of_fourth_finger_of_foot_l",
+          "sourceNodeIndex": 20,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_second_finger_of_foot_l",
+          "nodeName": "distal_phalanx_of_second_finger_of_foot_l",
+          "sourceNodeIndex": 21,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_third_finger_of_foot_r",
+          "nodeName": "proximal_phalanx_of_third_finger_of_foot_r",
+          "sourceNodeIndex": 22,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fifth_finger_of_foot_r",
+          "nodeName": "distal_phalanx_of_fifth_finger_of_foot_r",
+          "sourceNodeIndex": 23,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fourth_finger_of_foot_r",
+          "nodeName": "distal_phalanx_of_fourth_finger_of_foot_r",
+          "sourceNodeIndex": 24,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_third_finger_of_foot_l",
+          "nodeName": "distal_phalanx_of_third_finger_of_foot_l",
+          "sourceNodeIndex": 25,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fifth_finger_of_foot_r",
+          "nodeName": "proximal_phalanx_of_fifth_finger_of_foot_r",
+          "sourceNodeIndex": 26,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_first_finger_of_foot_l",
+          "nodeName": "proximal_phalanx_of_first_finger_of_foot_l",
+          "sourceNodeIndex": 27,
+          "side": "L"
+        },
+        {
+          "id": "bones:middle_phalanx_of_second_finger_of_foot_r",
+          "nodeName": "middle_phalanx_of_second_finger_of_foot_r",
+          "sourceNodeIndex": 28,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_second_finger_of_foot_l",
+          "nodeName": "middle_phalanx_of_second_finger_of_foot_l",
+          "sourceNodeIndex": 29,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fourth_finger_of_foot_r",
+          "nodeName": "proximal_phalanx_of_fourth_finger_of_foot_r",
+          "sourceNodeIndex": 30,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_first_finger_of_foot_l",
+          "nodeName": "distal_phalanx_of_first_finger_of_foot_l",
+          "sourceNodeIndex": 31,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_second_finger_of_foot_r",
+          "nodeName": "proximal_phalanx_of_second_finger_of_foot_r",
+          "sourceNodeIndex": 32,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fourth_finger_of_foot_l",
+          "nodeName": "middle_phalanx_of_fourth_finger_of_foot_l",
+          "sourceNodeIndex": 33,
+          "side": "L"
+        },
+        {
+          "id": "bones:fourth_metatarsal_bone_l",
+          "nodeName": "fourth_metatarsal_bone_l",
+          "sourceNodeIndex": 34,
+          "side": "L"
+        },
+        {
+          "id": "bones:fifth_metatarsal_bone_r",
+          "nodeName": "fifth_metatarsal_bone_r",
+          "sourceNodeIndex": 35,
+          "side": "R"
+        },
+        {
+          "id": "bones:first_metatarsal_bone_r",
+          "nodeName": "first_metatarsal_bone_r",
+          "sourceNodeIndex": 36,
+          "side": "R"
+        },
+        {
+          "id": "bones:second_metatarsal_bone_l",
+          "nodeName": "second_metatarsal_bone_l",
+          "sourceNodeIndex": 37,
+          "side": "L"
+        },
+        {
+          "id": "bones:third_metatarsal_bone_r",
+          "nodeName": "third_metatarsal_bone_r",
+          "sourceNodeIndex": 38,
+          "side": "R"
+        },
+        {
+          "id": "bones:third_metatarsal_bone_l",
+          "nodeName": "third_metatarsal_bone_l",
+          "sourceNodeIndex": 39,
+          "side": "L"
+        },
+        {
+          "id": "bones:first_metatarsal_bone_l",
+          "nodeName": "first_metatarsal_bone_l",
+          "sourceNodeIndex": 40,
+          "side": "L"
+        },
+        {
+          "id": "bones:fourth_metatarsal_bone_r",
+          "nodeName": "fourth_metatarsal_bone_r",
+          "sourceNodeIndex": 41,
+          "side": "R"
+        },
+        {
+          "id": "bones:second_metatarsal_bone_r",
+          "nodeName": "second_metatarsal_bone_r",
+          "sourceNodeIndex": 42,
+          "side": "R"
+        },
+        {
+          "id": "bones:fifth_metatarsal_bone_l",
+          "nodeName": "fifth_metatarsal_bone_l",
+          "sourceNodeIndex": 43,
+          "side": "L"
+        },
+        {
+          "id": "bones:intermediate_cuneiform_bone_l",
+          "nodeName": "intermediate_cuneiform_bone_l",
+          "sourceNodeIndex": 44,
+          "side": "L"
+        },
+        {
+          "id": "bones:talus_r",
+          "nodeName": "talus_r",
+          "sourceNodeIndex": 45,
+          "side": "R"
+        },
+        {
+          "id": "bones:lateral_cuneiform_bone_l",
+          "nodeName": "lateral_cuneiform_bone_l",
+          "sourceNodeIndex": 46,
+          "side": "L"
+        },
+        {
+          "id": "bones:intermediate_cuneiform_bone_r",
+          "nodeName": "intermediate_cuneiform_bone_r",
+          "sourceNodeIndex": 47,
+          "side": "R"
+        },
+        {
+          "id": "bones:cuboid_bone_l",
+          "nodeName": "cuboid_bone_l",
+          "sourceNodeIndex": 48,
+          "side": "L"
+        },
+        {
+          "id": "bones:calcaneus_l",
+          "nodeName": "calcaneus_l",
+          "sourceNodeIndex": 49,
+          "side": "L"
+        },
+        {
+          "id": "bones:medial_cuneiform_bone_l",
+          "nodeName": "medial_cuneiform_bone_l",
+          "sourceNodeIndex": 50,
+          "side": "L"
+        },
+        {
+          "id": "bones:cuboid_bone_r",
+          "nodeName": "cuboid_bone_r",
+          "sourceNodeIndex": 51,
+          "side": "R"
+        },
+        {
+          "id": "bones:navicular_bone_r",
+          "nodeName": "navicular_bone_r",
+          "sourceNodeIndex": 52,
+          "side": "R"
+        },
+        {
+          "id": "bones:medial_cuneiform_bone_r",
+          "nodeName": "medial_cuneiform_bone_r",
+          "sourceNodeIndex": 53,
+          "side": "R"
+        },
+        {
+          "id": "bones:talus_l",
+          "nodeName": "talus_l",
+          "sourceNodeIndex": 54,
+          "side": "L"
+        },
+        {
+          "id": "bones:navicular_bone_l",
+          "nodeName": "navicular_bone_l",
+          "sourceNodeIndex": 55,
+          "side": "L"
+        },
+        {
+          "id": "bones:calcaneus_r",
+          "nodeName": "calcaneus_r",
+          "sourceNodeIndex": 56,
+          "side": "R"
+        },
+        {
+          "id": "bones:lateral_cuneiform_bone_r",
+          "nodeName": "lateral_cuneiform_bone_r",
+          "sourceNodeIndex": 57,
+          "side": "R"
+        },
+        {
+          "id": "bones:patella_r",
+          "nodeName": "patella_r",
+          "sourceNodeIndex": 58,
+          "side": "R"
+        },
+        {
+          "id": "bones:femur_l",
+          "nodeName": "femur_l",
+          "sourceNodeIndex": 59,
+          "side": "L"
+        },
+        {
+          "id": "bones:fibula_l",
+          "nodeName": "fibula_l",
+          "sourceNodeIndex": 60,
+          "side": "L"
+        },
+        {
+          "id": "bones:fibula_r",
+          "nodeName": "fibula_r",
+          "sourceNodeIndex": 61,
+          "side": "R"
+        },
+        {
+          "id": "bones:femur_r",
+          "nodeName": "femur_r",
+          "sourceNodeIndex": 62,
+          "side": "R"
+        },
+        {
+          "id": "bones:hip_bone_r",
+          "nodeName": "hip_bone_r",
+          "sourceNodeIndex": 63,
+          "side": "R"
+        },
+        {
+          "id": "bones:hip_bone_l",
+          "nodeName": "hip_bone_l",
+          "sourceNodeIndex": 64,
+          "side": "L"
+        },
+        {
+          "id": "bones:lower_medial_incisor_r",
+          "nodeName": "lower_medial_incisor_r",
+          "sourceNodeIndex": 65,
+          "side": "R"
+        },
+        {
+          "id": "bones:upper_lateral_incisor_r",
+          "nodeName": "upper_lateral_incisor_r",
+          "sourceNodeIndex": 66,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_lateral_incisor_l",
+          "nodeName": "lower_lateral_incisor_l",
+          "sourceNodeIndex": 67,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_medial_incisor_l",
+          "nodeName": "upper_medial_incisor_l",
+          "sourceNodeIndex": 68,
+          "side": "L"
+        },
+        {
+          "id": "bones:lower_canine_l",
+          "nodeName": "lower_canine_l",
+          "sourceNodeIndex": 69,
+          "side": "L"
+        },
+        {
+          "id": "bones:lower_lateral_incisor_r",
+          "nodeName": "lower_lateral_incisor_r",
+          "sourceNodeIndex": 70,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_medial_incisor_l",
+          "nodeName": "lower_medial_incisor_l",
+          "sourceNodeIndex": 71,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_canine_l",
+          "nodeName": "upper_canine_l",
+          "sourceNodeIndex": 72,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_medial_incisor_r",
+          "nodeName": "upper_medial_incisor_r",
+          "sourceNodeIndex": 73,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_canine_r",
+          "nodeName": "lower_canine_r",
+          "sourceNodeIndex": 74,
+          "side": "R"
+        },
+        {
+          "id": "bones:upper_lateral_incisor_l",
+          "nodeName": "upper_lateral_incisor_l",
+          "sourceNodeIndex": 75,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_canine_r",
+          "nodeName": "upper_canine_r",
+          "sourceNodeIndex": 76,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_second_molar_tooth_l",
+          "nodeName": "lower_second_molar_tooth_l",
+          "sourceNodeIndex": 77,
+          "side": "L"
+        },
+        {
+          "id": "bones:lower_second_premolar_r",
+          "nodeName": "lower_second_premolar_r",
+          "sourceNodeIndex": 78,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_second_premolar_l",
+          "nodeName": "lower_second_premolar_l",
+          "sourceNodeIndex": 79,
+          "side": "L"
+        },
+        {
+          "id": "bones:lower_first_molar_tooth_r",
+          "nodeName": "lower_first_molar_tooth_r",
+          "sourceNodeIndex": 80,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_first_premolar_r",
+          "nodeName": "lower_first_premolar_r",
+          "sourceNodeIndex": 81,
+          "side": "R"
+        },
+        {
+          "id": "bones:upper_second_molar_tooth_r",
+          "nodeName": "upper_second_molar_tooth_r",
+          "sourceNodeIndex": 82,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_first_molar_tooth_l",
+          "nodeName": "lower_first_molar_tooth_l",
+          "sourceNodeIndex": 83,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_first_premolar_l",
+          "nodeName": "upper_first_premolar_l",
+          "sourceNodeIndex": 84,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_first_premolar_r",
+          "nodeName": "upper_first_premolar_r",
+          "sourceNodeIndex": 85,
+          "side": "R"
+        },
+        {
+          "id": "bones:upper_second_premolar_r",
+          "nodeName": "upper_second_premolar_r",
+          "sourceNodeIndex": 86,
+          "side": "R"
+        },
+        {
+          "id": "bones:upper_first_molar_tooth_l",
+          "nodeName": "upper_first_molar_tooth_l",
+          "sourceNodeIndex": 87,
+          "side": "L"
+        },
+        {
+          "id": "bones:lower_first_premolar_l",
+          "nodeName": "lower_first_premolar_l",
+          "sourceNodeIndex": 88,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_first_molar_tooth_r",
+          "nodeName": "upper_first_molar_tooth_r",
+          "sourceNodeIndex": 89,
+          "side": "R"
+        },
+        {
+          "id": "bones:lower_second_molar_tooth_r",
+          "nodeName": "lower_second_molar_tooth_r",
+          "sourceNodeIndex": 90,
+          "side": "R"
+        },
+        {
+          "id": "bones:upper_second_premolar_l",
+          "nodeName": "upper_second_premolar_l",
+          "sourceNodeIndex": 91,
+          "side": "L"
+        },
+        {
+          "id": "bones:upper_second_molar_tooth_l",
+          "nodeName": "upper_second_molar_tooth_l",
+          "sourceNodeIndex": 92,
+          "side": "L"
+        },
+        {
+          "id": "bones:sacrum",
+          "nodeName": "sacrum",
+          "sourceNodeIndex": 93,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_c6",
+          "nodeName": "vertebra_c6",
+          "sourceNodeIndex": 94,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_c3",
+          "nodeName": "vertebra_c3",
+          "sourceNodeIndex": 95,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:axis_c2",
+          "nodeName": "axis_c2",
+          "sourceNodeIndex": 96,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_c7",
+          "nodeName": "vertebra_c7",
+          "sourceNodeIndex": 97,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_c4",
+          "nodeName": "vertebra_c4",
+          "sourceNodeIndex": 98,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:atlas_c1",
+          "nodeName": "atlas_c1",
+          "sourceNodeIndex": 99,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_c5",
+          "nodeName": "vertebra_c5",
+          "sourceNodeIndex": 100,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_l5",
+          "nodeName": "vertebra_l5",
+          "sourceNodeIndex": 101,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_l3",
+          "nodeName": "vertebra_l3",
+          "sourceNodeIndex": 102,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_l4",
+          "nodeName": "vertebra_l4",
+          "sourceNodeIndex": 103,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_l2",
+          "nodeName": "vertebra_l2",
+          "sourceNodeIndex": 104,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_l1",
+          "nodeName": "vertebra_l1",
+          "sourceNodeIndex": 105,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t5",
+          "nodeName": "vertebra_t5",
+          "sourceNodeIndex": 106,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t11",
+          "nodeName": "vertebra_t11",
+          "sourceNodeIndex": 107,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t1",
+          "nodeName": "vertebra_t1",
+          "sourceNodeIndex": 108,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t6",
+          "nodeName": "vertebra_t6",
+          "sourceNodeIndex": 109,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t3",
+          "nodeName": "vertebra_t3",
+          "sourceNodeIndex": 110,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t4",
+          "nodeName": "vertebra_t4",
+          "sourceNodeIndex": 111,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t12",
+          "nodeName": "vertebra_t12",
+          "sourceNodeIndex": 112,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t7",
+          "nodeName": "vertebra_t7",
+          "sourceNodeIndex": 113,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t8",
+          "nodeName": "vertebra_t8",
+          "sourceNodeIndex": 114,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t9",
+          "nodeName": "vertebra_t9",
+          "sourceNodeIndex": 115,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t10",
+          "nodeName": "vertebra_t10",
+          "sourceNodeIndex": 116,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:vertebra_t2",
+          "nodeName": "vertebra_t2",
+          "sourceNodeIndex": 117,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:coccyx",
+          "nodeName": "coccyx",
+          "sourceNodeIndex": 118,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:hyoid_bone",
+          "nodeName": "hyoid_bone",
+          "sourceNodeIndex": 119,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:mandible",
+          "nodeName": "mandible",
+          "sourceNodeIndex": 120,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:incus_r",
+          "nodeName": "incus_r",
+          "sourceNodeIndex": 121,
+          "side": "R"
+        },
+        {
+          "id": "bones:stapes_l",
+          "nodeName": "stapes_l",
+          "sourceNodeIndex": 122,
+          "side": "L"
+        },
+        {
+          "id": "bones:malleus_l",
+          "nodeName": "malleus_l",
+          "sourceNodeIndex": 123,
+          "side": "L"
+        },
+        {
+          "id": "bones:incus_l",
+          "nodeName": "incus_l",
+          "sourceNodeIndex": 124,
+          "side": "L"
+        },
+        {
+          "id": "bones:malleus_r",
+          "nodeName": "malleus_r",
+          "sourceNodeIndex": 125,
+          "side": "R"
+        },
+        {
+          "id": "bones:stapes_r",
+          "nodeName": "stapes_r",
+          "sourceNodeIndex": 126,
+          "side": "R"
+        },
+        {
+          "id": "bones:parietal_bone_l",
+          "nodeName": "parietal_bone_l",
+          "sourceNodeIndex": 127,
+          "side": "L"
+        },
+        {
+          "id": "bones:palatine_bone_l",
+          "nodeName": "palatine_bone_l",
+          "sourceNodeIndex": 128,
+          "side": "L"
+        },
+        {
+          "id": "bones:lacrimal_bone_l",
+          "nodeName": "lacrimal_bone_l",
+          "sourceNodeIndex": 129,
+          "side": "L"
+        },
+        {
+          "id": "bones:nasal_bone_r",
+          "nodeName": "nasal_bone_r",
+          "sourceNodeIndex": 130,
+          "side": "R"
+        },
+        {
+          "id": "bones:temporal_bone_l",
+          "nodeName": "temporal_bone_l",
+          "sourceNodeIndex": 131,
+          "side": "L"
+        },
+        {
+          "id": "bones:ethmoid_bone",
+          "nodeName": "ethmoid_bone",
+          "sourceNodeIndex": 132,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:maxilla_r",
+          "nodeName": "maxilla_r",
+          "sourceNodeIndex": 133,
+          "side": "R"
+        },
+        {
+          "id": "bones:zygomatic_bone_l",
+          "nodeName": "zygomatic_bone_l",
+          "sourceNodeIndex": 134,
+          "side": "L"
+        },
+        {
+          "id": "bones:occipital_bone",
+          "nodeName": "occipital_bone",
+          "sourceNodeIndex": 135,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:inferior_nasal_concha_bone_l",
+          "nodeName": "inferior_nasal_concha_bone_l",
+          "sourceNodeIndex": 136,
+          "side": "L"
+        },
+        {
+          "id": "bones:lacrimal_bone_r",
+          "nodeName": "lacrimal_bone_r",
+          "sourceNodeIndex": 137,
+          "side": "R"
+        },
+        {
+          "id": "bones:vomer",
+          "nodeName": "vomer",
+          "sourceNodeIndex": 138,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:maxilla_l",
+          "nodeName": "maxilla_l",
+          "sourceNodeIndex": 139,
+          "side": "L"
+        },
+        {
+          "id": "bones:parietal_bone_r",
+          "nodeName": "parietal_bone_r",
+          "sourceNodeIndex": 140,
+          "side": "R"
+        },
+        {
+          "id": "bones:nasal_bone_l",
+          "nodeName": "nasal_bone_l",
+          "sourceNodeIndex": 141,
+          "side": "L"
+        },
+        {
+          "id": "bones:frontal_bone",
+          "nodeName": "frontal_bone",
+          "sourceNodeIndex": 142,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:palatine_bone_r",
+          "nodeName": "palatine_bone_r",
+          "sourceNodeIndex": 143,
+          "side": "R"
+        },
+        {
+          "id": "bones:sphenoid_bone",
+          "nodeName": "sphenoid_bone",
+          "sourceNodeIndex": 144,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:zygomatic_bone_r",
+          "nodeName": "zygomatic_bone_r",
+          "sourceNodeIndex": 145,
+          "side": "R"
+        },
+        {
+          "id": "bones:temporal_bone_r",
+          "nodeName": "temporal_bone_r",
+          "sourceNodeIndex": 146,
+          "side": "R"
+        },
+        {
+          "id": "bones:inferior_nasal_concha_bone_r",
+          "nodeName": "inferior_nasal_concha_bone_r",
+          "sourceNodeIndex": 147,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_sixth_rib_l",
+          "nodeName": "costal_cartilage_of_sixth_rib_l",
+          "sourceNodeIndex": 148,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_fifth_rib_r",
+          "nodeName": "costal_cartilage_of_fifth_rib_r",
+          "sourceNodeIndex": 149,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_ninth_rib_r",
+          "nodeName": "costal_cartilage_of_ninth_rib_r",
+          "sourceNodeIndex": 150,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_sixth_rib_r",
+          "nodeName": "costal_cartilage_of_sixth_rib_r",
+          "sourceNodeIndex": 151,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_second_rib_l",
+          "nodeName": "costal_cartilage_of_second_rib_l",
+          "sourceNodeIndex": 152,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_fourth_rib_l",
+          "nodeName": "costal_cartilage_of_fourth_rib_l",
+          "sourceNodeIndex": 153,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_fifth_rib_l",
+          "nodeName": "costal_cartilage_of_fifth_rib_l",
+          "sourceNodeIndex": 154,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_seventh_rib_l",
+          "nodeName": "costal_cartilage_of_seventh_rib_l",
+          "sourceNodeIndex": 155,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_ninth_rib_l",
+          "nodeName": "costal_cartilage_of_ninth_rib_l",
+          "sourceNodeIndex": 156,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_fourth_rib_r",
+          "nodeName": "costal_cartilage_of_fourth_rib_r",
+          "sourceNodeIndex": 157,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_second_rib_r",
+          "nodeName": "costal_cartilage_of_second_rib_r",
+          "sourceNodeIndex": 158,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_tenth_rib_r",
+          "nodeName": "costal_cartilage_of_tenth_rib_r",
+          "sourceNodeIndex": 159,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_first_rib_r",
+          "nodeName": "costal_cartilage_of_first_rib_r",
+          "sourceNodeIndex": 160,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_eighth_rib_r",
+          "nodeName": "costal_cartilage_of_eighth_rib_r",
+          "sourceNodeIndex": 161,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_third_rib_r",
+          "nodeName": "costal_cartilage_of_third_rib_r",
+          "sourceNodeIndex": 162,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_seventh_rib_r",
+          "nodeName": "costal_cartilage_of_seventh_rib_r",
+          "sourceNodeIndex": 163,
+          "side": "R"
+        },
+        {
+          "id": "bones:costal_cartilage_of_third_rib_l",
+          "nodeName": "costal_cartilage_of_third_rib_l",
+          "sourceNodeIndex": 164,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_first_rib_l",
+          "nodeName": "costal_cartilage_of_first_rib_l",
+          "sourceNodeIndex": 165,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_tenth_rib_l",
+          "nodeName": "costal_cartilage_of_tenth_rib_l",
+          "sourceNodeIndex": 166,
+          "side": "L"
+        },
+        {
+          "id": "bones:costal_cartilage_of_eighth_rib_l",
+          "nodeName": "costal_cartilage_of_eighth_rib_l",
+          "sourceNodeIndex": 167,
+          "side": "L"
+        },
+        {
+          "id": "bones:fourth_rib_l",
+          "nodeName": "fourth_rib_l",
+          "sourceNodeIndex": 168,
+          "side": "L"
+        },
+        {
+          "id": "bones:first_rib_l",
+          "nodeName": "first_rib_l",
+          "sourceNodeIndex": 169,
+          "side": "L"
+        },
+        {
+          "id": "bones:fifth_rib_l",
+          "nodeName": "fifth_rib_l",
+          "sourceNodeIndex": 170,
+          "side": "L"
+        },
+        {
+          "id": "bones:fifth_rib_r",
+          "nodeName": "fifth_rib_r",
+          "sourceNodeIndex": 171,
+          "side": "R"
+        },
+        {
+          "id": "bones:first_rib_r",
+          "nodeName": "first_rib_r",
+          "sourceNodeIndex": 172,
+          "side": "R"
+        },
+        {
+          "id": "bones:third_rib_l",
+          "nodeName": "third_rib_l",
+          "sourceNodeIndex": 173,
+          "side": "L"
+        },
+        {
+          "id": "bones:third_rib_r",
+          "nodeName": "third_rib_r",
+          "sourceNodeIndex": 174,
+          "side": "R"
+        },
+        {
+          "id": "bones:seventh_rib_r",
+          "nodeName": "seventh_rib_r",
+          "sourceNodeIndex": 175,
+          "side": "R"
+        },
+        {
+          "id": "bones:fourth_rib_r",
+          "nodeName": "fourth_rib_r",
+          "sourceNodeIndex": 176,
+          "side": "R"
+        },
+        {
+          "id": "bones:seventh_rib_l",
+          "nodeName": "seventh_rib_l",
+          "sourceNodeIndex": 177,
+          "side": "L"
+        },
+        {
+          "id": "bones:second_rib_l",
+          "nodeName": "second_rib_l",
+          "sourceNodeIndex": 178,
+          "side": "L"
+        },
+        {
+          "id": "bones:sixth_rib_l",
+          "nodeName": "sixth_rib_l",
+          "sourceNodeIndex": 179,
+          "side": "L"
+        },
+        {
+          "id": "bones:second_rib_r",
+          "nodeName": "second_rib_r",
+          "sourceNodeIndex": 180,
+          "side": "R"
+        },
+        {
+          "id": "bones:sixth_rib_r",
+          "nodeName": "sixth_rib_r",
+          "sourceNodeIndex": 181,
+          "side": "R"
+        },
+        {
+          "id": "bones:eighth_rib_l",
+          "nodeName": "eighth_rib_l",
+          "sourceNodeIndex": 182,
+          "side": "L"
+        },
+        {
+          "id": "bones:tenth_rib_r",
+          "nodeName": "tenth_rib_r",
+          "sourceNodeIndex": 183,
+          "side": "R"
+        },
+        {
+          "id": "bones:ninth_rib_l",
+          "nodeName": "ninth_rib_l",
+          "sourceNodeIndex": 184,
+          "side": "L"
+        },
+        {
+          "id": "bones:ninth_rib_r",
+          "nodeName": "ninth_rib_r",
+          "sourceNodeIndex": 185,
+          "side": "R"
+        },
+        {
+          "id": "bones:eighth_rib_r",
+          "nodeName": "eighth_rib_r",
+          "sourceNodeIndex": 186,
+          "side": "R"
+        },
+        {
+          "id": "bones:twelfth_rib_l",
+          "nodeName": "twelfth_rib_l",
+          "sourceNodeIndex": 187,
+          "side": "L"
+        },
+        {
+          "id": "bones:twelfth_rib_r",
+          "nodeName": "twelfth_rib_r",
+          "sourceNodeIndex": 188,
+          "side": "R"
+        },
+        {
+          "id": "bones:eleventh_rib_l",
+          "nodeName": "eleventh_rib_l",
+          "sourceNodeIndex": 189,
+          "side": "L"
+        },
+        {
+          "id": "bones:eleventh_rib_r",
+          "nodeName": "eleventh_rib_r",
+          "sourceNodeIndex": 190,
+          "side": "R"
+        },
+        {
+          "id": "bones:tenth_rib_l",
+          "nodeName": "tenth_rib_l",
+          "sourceNodeIndex": 191,
+          "side": "L"
+        },
+        {
+          "id": "bones:manubrium_of_sternum",
+          "nodeName": "manubrium_of_sternum",
+          "sourceNodeIndex": 192,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:body_of_sternum",
+          "nodeName": "body_of_sternum",
+          "sourceNodeIndex": 193,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:xiphoid_process",
+          "nodeName": "xiphoid_process",
+          "sourceNodeIndex": 194,
+          "side": "unspecified"
+        },
+        {
+          "id": "bones:ulna_l",
+          "nodeName": "ulna_l",
+          "sourceNodeIndex": 195,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fifth_finger_of_hand_r",
+          "nodeName": "proximal_phalanx_of_fifth_finger_of_hand_r",
+          "sourceNodeIndex": 196,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_second_finger_of_hand_l",
+          "nodeName": "proximal_phalanx_of_second_finger_of_hand_l",
+          "sourceNodeIndex": 197,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fifth_finger_of_hand_l",
+          "nodeName": "distal_phalanx_of_fifth_finger_of_hand_l",
+          "sourceNodeIndex": 198,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_first_finger_of_hand_r",
+          "nodeName": "proximal_phalanx_of_first_finger_of_hand_r",
+          "sourceNodeIndex": 199,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_second_finger_of_hand_r",
+          "nodeName": "proximal_phalanx_of_second_finger_of_hand_r",
+          "sourceNodeIndex": 200,
+          "side": "R"
+        },
+        {
+          "id": "bones:fifth_metacarpal_bone_l",
+          "nodeName": "fifth_metacarpal_bone_l",
+          "sourceNodeIndex": 201,
+          "side": "L"
+        },
+        {
+          "id": "bones:scaphoid_bone_l",
+          "nodeName": "scaphoid_bone_l",
+          "sourceNodeIndex": 202,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_third_finger_of_hand_r",
+          "nodeName": "proximal_phalanx_of_third_finger_of_hand_r",
+          "sourceNodeIndex": 203,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fourth_finger_of_hand_r",
+          "nodeName": "middle_phalanx_of_fourth_finger_of_hand_r",
+          "sourceNodeIndex": 204,
+          "side": "R"
+        },
+        {
+          "id": "bones:humerus_r",
+          "nodeName": "humerus_r",
+          "sourceNodeIndex": 205,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fourth_finger_of_hand_l",
+          "nodeName": "distal_phalanx_of_fourth_finger_of_hand_l",
+          "sourceNodeIndex": 206,
+          "side": "L"
+        },
+        {
+          "id": "bones:middle_phalanx_of_second_finger_of_hand_l",
+          "nodeName": "middle_phalanx_of_second_finger_of_hand_l",
+          "sourceNodeIndex": 207,
+          "side": "L"
+        },
+        {
+          "id": "bones:trapezium_bone_l",
+          "nodeName": "trapezium_bone_l",
+          "sourceNodeIndex": 208,
+          "side": "L"
+        },
+        {
+          "id": "bones:third_metacarpal_bone_l",
+          "nodeName": "third_metacarpal_bone_l",
+          "sourceNodeIndex": 209,
+          "side": "L"
+        },
+        {
+          "id": "bones:fourth_metacarpal_bone_r",
+          "nodeName": "fourth_metacarpal_bone_r",
+          "sourceNodeIndex": 210,
+          "side": "R"
+        },
+        {
+          "id": "bones:second_metacarpal_bone_r",
+          "nodeName": "second_metacarpal_bone_r",
+          "sourceNodeIndex": 211,
+          "side": "R"
+        },
+        {
+          "id": "bones:fourth_metacarpal_bone_l",
+          "nodeName": "fourth_metacarpal_bone_l",
+          "sourceNodeIndex": 212,
+          "side": "L"
+        },
+        {
+          "id": "bones:lunate_bone_r",
+          "nodeName": "lunate_bone_r",
+          "sourceNodeIndex": 213,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fifth_finger_of_hand_r",
+          "nodeName": "middle_phalanx_of_fifth_finger_of_hand_r",
+          "sourceNodeIndex": 214,
+          "side": "R"
+        },
+        {
+          "id": "bones:triquetrum_bone_r",
+          "nodeName": "triquetrum_bone_r",
+          "sourceNodeIndex": 215,
+          "side": "R"
+        },
+        {
+          "id": "bones:scaphoid_bone_r",
+          "nodeName": "scaphoid_bone_r",
+          "sourceNodeIndex": 216,
+          "side": "R"
+        },
+        {
+          "id": "bones:first_metacarpal_bone_r",
+          "nodeName": "first_metacarpal_bone_r",
+          "sourceNodeIndex": 217,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_third_finger_of_hand_l",
+          "nodeName": "middle_phalanx_of_third_finger_of_hand_l",
+          "sourceNodeIndex": 218,
+          "side": "L"
+        },
+        {
+          "id": "bones:capitate_bone_l",
+          "nodeName": "capitate_bone_l",
+          "sourceNodeIndex": 219,
+          "side": "L"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fourth_finger_of_hand_l",
+          "nodeName": "middle_phalanx_of_fourth_finger_of_hand_l",
+          "sourceNodeIndex": 220,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fourth_finger_of_hand_r",
+          "nodeName": "proximal_phalanx_of_fourth_finger_of_hand_r",
+          "sourceNodeIndex": 221,
+          "side": "R"
+        },
+        {
+          "id": "bones:trapezoid_bone_l",
+          "nodeName": "trapezoid_bone_l",
+          "sourceNodeIndex": 222,
+          "side": "L"
+        },
+        {
+          "id": "bones:lunate_bone_l",
+          "nodeName": "lunate_bone_l",
+          "sourceNodeIndex": 223,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fourth_finger_of_hand_r",
+          "nodeName": "distal_phalanx_of_fourth_finger_of_hand_r",
+          "sourceNodeIndex": 224,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_first_finger_of_hand_l",
+          "nodeName": "distal_phalanx_of_first_finger_of_hand_l",
+          "sourceNodeIndex": 225,
+          "side": "L"
+        },
+        {
+          "id": "bones:hamate_bone_l",
+          "nodeName": "hamate_bone_l",
+          "sourceNodeIndex": 226,
+          "side": "L"
+        },
+        {
+          "id": "bones:ulna_r",
+          "nodeName": "ulna_r",
+          "sourceNodeIndex": 227,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_third_finger_of_hand_l",
+          "nodeName": "distal_phalanx_of_third_finger_of_hand_l",
+          "sourceNodeIndex": 228,
+          "side": "L"
+        },
+        {
+          "id": "bones:middle_phalanx_of_second_finger_of_hand_r",
+          "nodeName": "middle_phalanx_of_second_finger_of_hand_r",
+          "sourceNodeIndex": 229,
+          "side": "R"
+        },
+        {
+          "id": "bones:radius_l",
+          "nodeName": "radius_l",
+          "sourceNodeIndex": 230,
+          "side": "L"
+        },
+        {
+          "id": "bones:capitate_bone_r",
+          "nodeName": "capitate_bone_r",
+          "sourceNodeIndex": 231,
+          "side": "R"
+        },
+        {
+          "id": "bones:fifth_metacarpal_bone_r",
+          "nodeName": "fifth_metacarpal_bone_r",
+          "sourceNodeIndex": 232,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_first_finger_of_hand_l",
+          "nodeName": "proximal_phalanx_of_first_finger_of_hand_l",
+          "sourceNodeIndex": 233,
+          "side": "L"
+        },
+        {
+          "id": "bones:pisiform_bone_r",
+          "nodeName": "pisiform_bone_r",
+          "sourceNodeIndex": 234,
+          "side": "R"
+        },
+        {
+          "id": "bones:first_metacarpal_bone_l",
+          "nodeName": "first_metacarpal_bone_l",
+          "sourceNodeIndex": 235,
+          "side": "L"
+        },
+        {
+          "id": "bones:pisiform_bone_l",
+          "nodeName": "pisiform_bone_l",
+          "sourceNodeIndex": 236,
+          "side": "L"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fifth_finger_of_hand_l",
+          "nodeName": "proximal_phalanx_of_fifth_finger_of_hand_l",
+          "sourceNodeIndex": 237,
+          "side": "L"
+        },
+        {
+          "id": "bones:second_metacarpal_bone_l",
+          "nodeName": "second_metacarpal_bone_l",
+          "sourceNodeIndex": 238,
+          "side": "L"
+        },
+        {
+          "id": "bones:distal_phalanx_of_first_finger_of_hand_r",
+          "nodeName": "distal_phalanx_of_first_finger_of_hand_r",
+          "sourceNodeIndex": 239,
+          "side": "R"
+        },
+        {
+          "id": "bones:humerus_l",
+          "nodeName": "humerus_l",
+          "sourceNodeIndex": 240,
+          "side": "L"
+        },
+        {
+          "id": "bones:triquetrum_bone_l",
+          "nodeName": "triquetrum_bone_l",
+          "sourceNodeIndex": 241,
+          "side": "L"
+        },
+        {
+          "id": "bones:third_metacarpal_bone_r",
+          "nodeName": "third_metacarpal_bone_r",
+          "sourceNodeIndex": 242,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_fifth_finger_of_hand_r",
+          "nodeName": "distal_phalanx_of_fifth_finger_of_hand_r",
+          "sourceNodeIndex": 243,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_second_finger_of_hand_r",
+          "nodeName": "distal_phalanx_of_second_finger_of_hand_r",
+          "sourceNodeIndex": 244,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_fourth_finger_of_hand_l",
+          "nodeName": "proximal_phalanx_of_fourth_finger_of_hand_l",
+          "sourceNodeIndex": 245,
+          "side": "L"
+        },
+        {
+          "id": "bones:hamate_bone_r",
+          "nodeName": "hamate_bone_r",
+          "sourceNodeIndex": 246,
+          "side": "R"
+        },
+        {
+          "id": "bones:trapezoid_bone_r",
+          "nodeName": "trapezoid_bone_r",
+          "sourceNodeIndex": 247,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_third_finger_of_hand_r",
+          "nodeName": "distal_phalanx_of_third_finger_of_hand_r",
+          "sourceNodeIndex": 248,
+          "side": "R"
+        },
+        {
+          "id": "bones:distal_phalanx_of_second_finger_of_hand_l",
+          "nodeName": "distal_phalanx_of_second_finger_of_hand_l",
+          "sourceNodeIndex": 249,
+          "side": "L"
+        },
+        {
+          "id": "bones:trapezium_bone_r",
+          "nodeName": "trapezium_bone_r",
+          "sourceNodeIndex": 250,
+          "side": "R"
+        },
+        {
+          "id": "bones:proximal_phalanx_of_third_finger_of_hand_l",
+          "nodeName": "proximal_phalanx_of_third_finger_of_hand_l",
+          "sourceNodeIndex": 251,
+          "side": "L"
+        },
+        {
+          "id": "bones:middle_phalanx_of_fifth_finger_of_hand_l",
+          "nodeName": "middle_phalanx_of_fifth_finger_of_hand_l",
+          "sourceNodeIndex": 252,
+          "side": "L"
+        },
+        {
+          "id": "bones:radius_r",
+          "nodeName": "radius_r",
+          "sourceNodeIndex": 253,
+          "side": "R"
+        },
+        {
+          "id": "bones:middle_phalanx_of_third_finger_of_hand_r",
+          "nodeName": "middle_phalanx_of_third_finger_of_hand_r",
+          "sourceNodeIndex": 254,
+          "side": "R"
+        },
+        {
+          "id": "bones:scapula_r",
+          "nodeName": "scapula_r",
+          "sourceNodeIndex": 255,
+          "side": "R"
+        },
+        {
+          "id": "bones:scapula_l",
+          "nodeName": "scapula_l",
+          "sourceNodeIndex": 256,
+          "side": "L"
+        },
+        {
+          "id": "bones:clavicle_r",
+          "nodeName": "clavicle_r",
+          "sourceNodeIndex": 257,
+          "side": "R"
+        },
+        {
+          "id": "bones:clavicle_l",
+          "nodeName": "clavicle_l",
+          "sourceNodeIndex": 258,
+          "side": "L"
+        }
+      ]
+    },
+    {
+      "path": "bursae.glb",
+      "layer": "bursae",
+      "sha256": "d4caabd2ebc73e78a4fc7548ad64c1d043ed1b8489a5bcaf488b13e2bbd1b645",
+      "byteLength": 466092,
+      "meshCount": 78,
+      "triangles": 52962,
+      "reviewStatus": "BASELINE_SOURCE_AS_SUPPLIED",
+      "requiresMeshoptDecoder": true,
+      "nodes": [
+        {
+          "id": "bursae:subcutaneous_bursa_of_tuberosity_of_tibia_l",
+          "nodeName": "subcutaneous_bursa_of_tuberosity_of_tibia_l",
+          "sourceNodeIndex": 1,
+          "side": "L"
+        },
+        {
+          "id": "bursae:superior_bursa_of_biceps_femoris_muscle_l",
+          "nodeName": "superior_bursa_of_biceps_femoris_muscle_l",
+          "sourceNodeIndex": 2,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_iliacus_muscle_r",
+          "nodeName": "subtendinous_bursa_of_iliacus_muscle_r",
+          "sourceNodeIndex": 3,
+          "side": "R"
+        },
+        {
+          "id": "bursae:sciatic_bursa_of_obturator_internus_l",
+          "nodeName": "sciatic_bursa_of_obturator_internus_l",
+          "sourceNodeIndex": 4,
+          "side": "L"
+        },
+        {
+          "id": "bursae:lateral_subtendinous_bursa_of_gastrocnemius_muscle_l",
+          "nodeName": "lateral_subtendinous_bursa_of_gastrocnemius_muscle_l",
+          "sourceNodeIndex": 5,
+          "side": "L"
+        },
+        {
+          "id": "bursae:suprapatellar_bursa_l",
+          "nodeName": "suprapatellar_bursa_l",
+          "sourceNodeIndex": 6,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_tibialis_anterior_r",
+          "nodeName": "subtendinous_bursa_of_tibialis_anterior_r",
+          "sourceNodeIndex": 7,
+          "side": "R"
+        },
+        {
+          "id": "bursae:sciatic_bursa_of_obturator_internus_r",
+          "nodeName": "sciatic_bursa_of_obturator_internus_r",
+          "sourceNodeIndex": 8,
+          "side": "R"
+        },
+        {
+          "id": "bursae:trochanteric_bursa_of_gluteus_medius_muscle_r",
+          "nodeName": "trochanteric_bursa_of_gluteus_medius_muscle_r",
+          "sourceNodeIndex": 9,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_prepatellar_bursa_r",
+          "nodeName": "subcutaneous_prepatellar_bursa_r",
+          "sourceNodeIndex": 10,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_prepatellar_bursa_l",
+          "nodeName": "subcutaneous_prepatellar_bursa_l",
+          "sourceNodeIndex": 11,
+          "side": "L"
+        },
+        {
+          "id": "bursae:trochanteric_bursa_of_gluteus_maximus_muscle_r",
+          "nodeName": "trochanteric_bursa_of_gluteus_maximus_muscle_r",
+          "sourceNodeIndex": 12,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_calcaneal_bursa_l",
+          "nodeName": "subcutaneous_calcaneal_bursa_l",
+          "sourceNodeIndex": 13,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_prepatellar_bursa_l",
+          "nodeName": "subtendinous_prepatellar_bursa_l",
+          "sourceNodeIndex": 14,
+          "side": "L"
+        },
+        {
+          "id": "bursae:bursa_of_piriformis_muscle_r",
+          "nodeName": "bursa_of_piriformis_muscle_r",
+          "sourceNodeIndex": 15,
+          "side": "R"
+        },
+        {
+          "id": "bursae:iliopectineal_bursa_r",
+          "nodeName": "iliopectineal_bursa_r",
+          "sourceNodeIndex": 16,
+          "side": "R"
+        },
+        {
+          "id": "bursae:anserine_bursa_r",
+          "nodeName": "anserine_bursa_r",
+          "sourceNodeIndex": 17,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_infrapatellar_bursa_r",
+          "nodeName": "subcutaneous_infrapatellar_bursa_r",
+          "sourceNodeIndex": 18,
+          "side": "R"
+        },
+        {
+          "id": "bursae:lateral_subtendinous_bursa_of_gastrocnemius_muscle_r",
+          "nodeName": "lateral_subtendinous_bursa_of_gastrocnemius_muscle_r",
+          "sourceNodeIndex": 19,
+          "side": "R"
+        },
+        {
+          "id": "bursae:sciatic_bursa_of_gluteus_maximus_muscle_l",
+          "nodeName": "sciatic_bursa_of_gluteus_maximus_muscle_l",
+          "sourceNodeIndex": 20,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subfacial_prepatellar_bursa_r",
+          "nodeName": "subfacial_prepatellar_bursa_r",
+          "sourceNodeIndex": 21,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subfacial_prepatellar_bursa_l",
+          "nodeName": "subfacial_prepatellar_bursa_l",
+          "sourceNodeIndex": 22,
+          "side": "L"
+        },
+        {
+          "id": "bursae:suprapatellar_bursa_r",
+          "nodeName": "suprapatellar_bursa_r",
+          "sourceNodeIndex": 23,
+          "side": "R"
+        },
+        {
+          "id": "bursae:trochanteric_bursa_of_gluteus_medius_muscle_l",
+          "nodeName": "trochanteric_bursa_of_gluteus_medius_muscle_l",
+          "sourceNodeIndex": 24,
+          "side": "L"
+        },
+        {
+          "id": "bursae:medial_subtendinous_bursa_of_gastrocnemius_muscle_r",
+          "nodeName": "medial_subtendinous_bursa_of_gastrocnemius_muscle_r",
+          "sourceNodeIndex": 25,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_bursa_of_medial_malleolus_l",
+          "nodeName": "subcutaneous_bursa_of_medial_malleolus_l",
+          "sourceNodeIndex": 26,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_calcaneal_bursa_r",
+          "nodeName": "subtendinous_calcaneal_bursa_r",
+          "sourceNodeIndex": 27,
+          "side": "R"
+        },
+        {
+          "id": "bursae:semimembranosus_bursa_r",
+          "nodeName": "semimembranosus_bursa_r",
+          "sourceNodeIndex": 28,
+          "side": "R"
+        },
+        {
+          "id": "bursae:iliopectineal_bursa_l",
+          "nodeName": "iliopectineal_bursa_l",
+          "sourceNodeIndex": 29,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_tibialis_anterior_l",
+          "nodeName": "subtendinous_bursa_of_tibialis_anterior_l",
+          "sourceNodeIndex": 30,
+          "side": "L"
+        },
+        {
+          "id": "bursae:intermuscular_gluteal_bursae_l",
+          "nodeName": "intermuscular_gluteal_bursae_l",
+          "sourceNodeIndex": 31,
+          "side": "L"
+        },
+        {
+          "id": "bursae:superior_bursa_of_biceps_femoris_muscle_r",
+          "nodeName": "superior_bursa_of_biceps_femoris_muscle_r",
+          "sourceNodeIndex": 32,
+          "side": "R"
+        },
+        {
+          "id": "bursae:sciatic_bursa_of_gluteus_maximus_muscle_r",
+          "nodeName": "sciatic_bursa_of_gluteus_maximus_muscle_r",
+          "sourceNodeIndex": 33,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_infrapatellar_bursa_l",
+          "nodeName": "subcutaneous_infrapatellar_bursa_l",
+          "sourceNodeIndex": 34,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subcutaneous_bursa_of_lateral_malleolus_l",
+          "nodeName": "subcutaneous_bursa_of_lateral_malleolus_l",
+          "sourceNodeIndex": 35,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subcutaneous_bursa_of_tuberosity_of_tibia_r",
+          "nodeName": "subcutaneous_bursa_of_tuberosity_of_tibia_r",
+          "sourceNodeIndex": 36,
+          "side": "R"
+        },
+        {
+          "id": "bursae:trochanteric_bursa_of_gluteus_minimus_muscle_l",
+          "nodeName": "trochanteric_bursa_of_gluteus_minimus_muscle_l",
+          "sourceNodeIndex": 37,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subcutaneous_bursa_of_medial_malleolus_r",
+          "nodeName": "subcutaneous_bursa_of_medial_malleolus_r",
+          "sourceNodeIndex": 38,
+          "side": "R"
+        },
+        {
+          "id": "bursae:anserine_bursa_l",
+          "nodeName": "anserine_bursa_l",
+          "sourceNodeIndex": 39,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subcutaneous_calcaneal_bursa_r",
+          "nodeName": "subcutaneous_calcaneal_bursa_r",
+          "sourceNodeIndex": 40,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_sartorius_muscle_r",
+          "nodeName": "subtendinous_bursa_of_sartorius_muscle_r",
+          "sourceNodeIndex": 41,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_trochanteric_bursa_r",
+          "nodeName": "subcutaneous_trochanteric_bursa_r",
+          "sourceNodeIndex": 42,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_iliacus_muscle_l",
+          "nodeName": "subtendinous_bursa_of_iliacus_muscle_l",
+          "sourceNodeIndex": 43,
+          "side": "L"
+        },
+        {
+          "id": "bursae:inferior_subtendinous_bursa_of_biceps_femoris_muscle_l",
+          "nodeName": "inferior_subtendinous_bursa_of_biceps_femoris_muscle_l",
+          "sourceNodeIndex": 44,
+          "side": "L"
+        },
+        {
+          "id": "bursae:inferior_subtendinous_bursa_of_biceps_femoris_muscle_r",
+          "nodeName": "inferior_subtendinous_bursa_of_biceps_femoris_muscle_r",
+          "sourceNodeIndex": 45,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_obturator_internus_l",
+          "nodeName": "subtendinous_bursa_of_obturator_internus_l",
+          "sourceNodeIndex": 46,
+          "side": "L"
+        },
+        {
+          "id": "bursae:trochanteric_bursa_of_gluteus_minimus_muscle_r",
+          "nodeName": "trochanteric_bursa_of_gluteus_minimus_muscle_r",
+          "sourceNodeIndex": 47,
+          "side": "R"
+        },
+        {
+          "id": "bursae:bursa_of_piriformis_muscle_l",
+          "nodeName": "bursa_of_piriformis_muscle_l",
+          "sourceNodeIndex": 48,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_prepatellar_bursa_r",
+          "nodeName": "subtendinous_prepatellar_bursa_r",
+          "sourceNodeIndex": 49,
+          "side": "R"
+        },
+        {
+          "id": "bursae:deep_infrapatellar_bursa_l",
+          "nodeName": "deep_infrapatellar_bursa_l",
+          "sourceNodeIndex": 50,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_calcaneal_bursa_l",
+          "nodeName": "subtendinous_calcaneal_bursa_l",
+          "sourceNodeIndex": 51,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subcutaneous_bursa_of_lateral_malleolus_r",
+          "nodeName": "subcutaneous_bursa_of_lateral_malleolus_r",
+          "sourceNodeIndex": 52,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_trochanteric_bursa_l",
+          "nodeName": "subcutaneous_trochanteric_bursa_l",
+          "sourceNodeIndex": 53,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_sartorius_muscle_l",
+          "nodeName": "subtendinous_bursa_of_sartorius_muscle_l",
+          "sourceNodeIndex": 54,
+          "side": "L"
+        },
+        {
+          "id": "bursae:deep_infrapatellar_bursa_r",
+          "nodeName": "deep_infrapatellar_bursa_r",
+          "sourceNodeIndex": 55,
+          "side": "R"
+        },
+        {
+          "id": "bursae:medial_subtendinous_bursa_of_gastrocnemius_muscle_l",
+          "nodeName": "medial_subtendinous_bursa_of_gastrocnemius_muscle_l",
+          "sourceNodeIndex": 56,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_obturator_internus_r",
+          "nodeName": "subtendinous_bursa_of_obturator_internus_r",
+          "sourceNodeIndex": 57,
+          "side": "R"
+        },
+        {
+          "id": "bursae:semimembranosus_bursa_l",
+          "nodeName": "semimembranosus_bursa_l",
+          "sourceNodeIndex": 58,
+          "side": "L"
+        },
+        {
+          "id": "bursae:trochanteric_bursa_of_gluteus_maximus_muscle_l",
+          "nodeName": "trochanteric_bursa_of_gluteus_maximus_muscle_l",
+          "sourceNodeIndex": 59,
+          "side": "L"
+        },
+        {
+          "id": "bursae:intermuscular_gluteal_bursae_r",
+          "nodeName": "intermuscular_gluteal_bursae_r",
+          "sourceNodeIndex": 60,
+          "side": "R"
+        },
+        {
+          "id": "bursae:coracobrachial_bursa_l",
+          "nodeName": "coracobrachial_bursa_l",
+          "sourceNodeIndex": 61,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_infraspinatus_muscle_r",
+          "nodeName": "subtendinous_bursa_of_infraspinatus_muscle_r",
+          "sourceNodeIndex": 62,
+          "side": "R"
+        },
+        {
+          "id": "bursae:bicipitoradial_bursa_l",
+          "nodeName": "bicipitoradial_bursa_l",
+          "sourceNodeIndex": 63,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subdeltoid_bursa_r",
+          "nodeName": "subdeltoid_bursa_r",
+          "sourceNodeIndex": 64,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_trapezius_muscle_r",
+          "nodeName": "subtendinous_bursa_of_trapezius_muscle_r",
+          "sourceNodeIndex": 65,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subacromial_bursa_l",
+          "nodeName": "subacromial_bursa_l",
+          "sourceNodeIndex": 66,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_teres_major_muscle_l",
+          "nodeName": "subtendinous_bursa_of_teres_major_muscle_l",
+          "sourceNodeIndex": 67,
+          "side": "L"
+        },
+        {
+          "id": "bursae:coracobrachial_bursa_r",
+          "nodeName": "coracobrachial_bursa_r",
+          "sourceNodeIndex": 68,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_triceps_brachii_muscle_l",
+          "nodeName": "subtendinous_bursa_of_triceps_brachii_muscle_l",
+          "sourceNodeIndex": 69,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_teres_major_muscle_r",
+          "nodeName": "subtendinous_bursa_of_teres_major_muscle_r",
+          "sourceNodeIndex": 70,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_acromial_bursa_r",
+          "nodeName": "subcutaneous_acromial_bursa_r",
+          "sourceNodeIndex": 71,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subcutaneous_acromial_bursa_l",
+          "nodeName": "subcutaneous_acromial_bursa_l",
+          "sourceNodeIndex": 72,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subacromial_bursa_r",
+          "nodeName": "subacromial_bursa_r",
+          "sourceNodeIndex": 73,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_infraspinatus_muscle_l",
+          "nodeName": "subtendinous_bursa_of_infraspinatus_muscle_l",
+          "sourceNodeIndex": 74,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subdeltoid_bursa_l",
+          "nodeName": "subdeltoid_bursa_l",
+          "sourceNodeIndex": 75,
+          "side": "L"
+        },
+        {
+          "id": "bursae:bicipitoradial_bursa_r",
+          "nodeName": "bicipitoradial_bursa_r",
+          "sourceNodeIndex": 76,
+          "side": "R"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_trapezius_muscle_l",
+          "nodeName": "subtendinous_bursa_of_trapezius_muscle_l",
+          "sourceNodeIndex": 77,
+          "side": "L"
+        },
+        {
+          "id": "bursae:subtendinous_bursa_of_triceps_brachii_muscle_r",
+          "nodeName": "subtendinous_bursa_of_triceps_brachii_muscle_r",
+          "sourceNodeIndex": 78,
+          "side": "R"
+        }
+      ]
+    },
+    {
+      "path": "joints.glb",
+      "layer": "joints",
+      "sha256": "7e62f9c98bc381a4a6d39df4e160834f68d365fa4a2dd32c2b2b90e2247e8ca6",
+      "byteLength": 2216920,
+      "meshCount": 116,
+      "triangles": 309263,
+      "reviewStatus": "BASELINE_SOURCE_AS_SUPPLIED",
+      "requiresMeshoptDecoder": true,
+      "nodes": [
+        {
+          "id": "joints:major_alar_cartilage_l",
+          "nodeName": "major_alar_cartilage_l",
+          "sourceNodeIndex": 1,
+          "side": "L"
+        },
+        {
+          "id": "joints:nasal_septal_cartilage",
+          "nodeName": "nasal_septal_cartilage",
+          "sourceNodeIndex": 2,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:lateral_process_of_nasal_septal_cartilage_r",
+          "nodeName": "lateral_process_of_nasal_septal_cartilage_r",
+          "sourceNodeIndex": 3,
+          "side": "R"
+        },
+        {
+          "id": "joints:lateral_process_of_nasal_septal_cartilage_l",
+          "nodeName": "lateral_process_of_nasal_septal_cartilage_l",
+          "sourceNodeIndex": 4,
+          "side": "L"
+        },
+        {
+          "id": "joints:major_alar_cartilage_r",
+          "nodeName": "major_alar_cartilage_r",
+          "sourceNodeIndex": 5,
+          "side": "R"
+        },
+        {
+          "id": "joints:arytenoid_cartilage_l",
+          "nodeName": "arytenoid_cartilage_l",
+          "sourceNodeIndex": 6,
+          "side": "L"
+        },
+        {
+          "id": "joints:arytenoid_cartilage_r",
+          "nodeName": "arytenoid_cartilage_r",
+          "sourceNodeIndex": 7,
+          "side": "R"
+        },
+        {
+          "id": "joints:thyroid_cartilage",
+          "nodeName": "thyroid_cartilage",
+          "sourceNodeIndex": 8,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:corniculate_cartilage_r",
+          "nodeName": "corniculate_cartilage_r",
+          "sourceNodeIndex": 9,
+          "side": "R"
+        },
+        {
+          "id": "joints:corniculate_cartilage_l",
+          "nodeName": "corniculate_cartilage_l",
+          "sourceNodeIndex": 10,
+          "side": "L"
+        },
+        {
+          "id": "joints:cricoid_cartilage",
+          "nodeName": "cricoid_cartilage",
+          "sourceNodeIndex": 11,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:pubic_symphysis",
+          "nodeName": "pubic_symphysis",
+          "sourceNodeIndex": 12,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:interpubic_disc",
+          "nodeName": "interpubic_disc",
+          "sourceNodeIndex": 13,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:triradiate_cartilage_r",
+          "nodeName": "triradiate_cartilage_r",
+          "sourceNodeIndex": 14,
+          "side": "R"
+        },
+        {
+          "id": "joints:triradiate_cartilage_l",
+          "nodeName": "triradiate_cartilage_l",
+          "sourceNodeIndex": 15,
+          "side": "L"
+        },
+        {
+          "id": "joints:lateral_meniscus_l",
+          "nodeName": "lateral_meniscus_l",
+          "sourceNodeIndex": 16,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_knee_joint_r",
+          "nodeName": "articular_capsule_of_knee_joint_r",
+          "sourceNodeIndex": 17,
+          "side": "R"
+        },
+        {
+          "id": "joints:medial_meniscus_r",
+          "nodeName": "medial_meniscus_r",
+          "sourceNodeIndex": 18,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsule_of_knee_joint_l",
+          "nodeName": "articular_capsule_of_knee_joint_l",
+          "sourceNodeIndex": 19,
+          "side": "L"
+        },
+        {
+          "id": "joints:lateral_meniscus_r",
+          "nodeName": "lateral_meniscus_r",
+          "sourceNodeIndex": 20,
+          "side": "R"
+        },
+        {
+          "id": "joints:infrapatellar_fat_pad_l",
+          "nodeName": "infrapatellar_fat_pad_l",
+          "sourceNodeIndex": 21,
+          "side": "L"
+        },
+        {
+          "id": "joints:medial_meniscus_l",
+          "nodeName": "medial_meniscus_l",
+          "sourceNodeIndex": 22,
+          "side": "L"
+        },
+        {
+          "id": "joints:infrapatellar_fat_pad_r",
+          "nodeName": "infrapatellar_fat_pad_r",
+          "sourceNodeIndex": 23,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_proximal_interphalangeal_joints_of_foot_r",
+          "nodeName": "articular_capsules_of_proximal_interphalangeal_joints_of_foot_r",
+          "sourceNodeIndex": 24,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_distal_interphalangeal_joints_of_foot_r",
+          "nodeName": "articular_capsules_of_distal_interphalangeal_joints_of_foot_r",
+          "sourceNodeIndex": 25,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_distal_interphalangeal_joints_of_foot_l",
+          "nodeName": "articular_capsules_of_distal_interphalangeal_joints_of_foot_l",
+          "sourceNodeIndex": 26,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsules_of_proximal_interphalangeal_joints_of_foot_l",
+          "nodeName": "articular_capsules_of_proximal_interphalangeal_joints_of_foot_l",
+          "sourceNodeIndex": 27,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_interphalangeal_joint_of_great_toe_l",
+          "nodeName": "articular_capsule_of_interphalangeal_joint_of_great_toe_l",
+          "sourceNodeIndex": 28,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_interphalangeal_joint_of_great_toe_r",
+          "nodeName": "articular_capsule_of_interphalangeal_joint_of_great_toe_r",
+          "sourceNodeIndex": 29,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_metatarsophalangeal_joints_r",
+          "nodeName": "articular_capsules_of_metatarsophalangeal_joints_r",
+          "sourceNodeIndex": 30,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_metatarsophalangeal_joints_l",
+          "nodeName": "articular_capsules_of_metatarsophalangeal_joints_l",
+          "sourceNodeIndex": 31,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_hip_joint_r",
+          "nodeName": "articular_capsule_of_hip_joint_r",
+          "sourceNodeIndex": 32,
+          "side": "R"
+        },
+        {
+          "id": "joints:frenula_capsulae_r",
+          "nodeName": "frenula_capsulae_r",
+          "sourceNodeIndex": 33,
+          "side": "R"
+        },
+        {
+          "id": "joints:acetabular_labrum_l",
+          "nodeName": "acetabular_labrum_l",
+          "sourceNodeIndex": 34,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_hip_joint_l",
+          "nodeName": "articular_capsule_of_hip_joint_l",
+          "sourceNodeIndex": 35,
+          "side": "L"
+        },
+        {
+          "id": "joints:zona_orbicularis_l",
+          "nodeName": "zona_orbicularis_l",
+          "sourceNodeIndex": 36,
+          "side": "L"
+        },
+        {
+          "id": "joints:zona_orbicularis_r",
+          "nodeName": "zona_orbicularis_r",
+          "sourceNodeIndex": 37,
+          "side": "R"
+        },
+        {
+          "id": "joints:acetabular_labrum_r",
+          "nodeName": "acetabular_labrum_r",
+          "sourceNodeIndex": 38,
+          "side": "R"
+        },
+        {
+          "id": "joints:frenula_capsulae_l",
+          "nodeName": "frenula_capsulae_l",
+          "sourceNodeIndex": 39,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_superior_tibiofibular_joint_l",
+          "nodeName": "articular_capsule_of_superior_tibiofibular_joint_l",
+          "sourceNodeIndex": 40,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_superior_tibiofibular_joint_r",
+          "nodeName": "articular_capsule_of_superior_tibiofibular_joint_r",
+          "sourceNodeIndex": 41,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsule_of_temporomandibular_joint_r",
+          "nodeName": "articular_capsule_of_temporomandibular_joint_r",
+          "sourceNodeIndex": 42,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_disc_of_temporomandibular_joint_r",
+          "nodeName": "articular_disc_of_temporomandibular_joint_r",
+          "sourceNodeIndex": 43,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_disc_of_temporomandibular_joint_l",
+          "nodeName": "articular_disc_of_temporomandibular_joint_l",
+          "sourceNodeIndex": 44,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_temporomandibular_joint_l",
+          "nodeName": "articular_capsule_of_temporomandibular_joint_l",
+          "sourceNodeIndex": 45,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_elbow_joint_l",
+          "nodeName": "articular_capsule_of_elbow_joint_l",
+          "sourceNodeIndex": 46,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_elbow_joint_r",
+          "nodeName": "articular_capsule_of_elbow_joint_r",
+          "sourceNodeIndex": 47,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_disc_of_distal_radio_ulnar_joint_r",
+          "nodeName": "articular_disc_of_distal_radio_ulnar_joint_r",
+          "sourceNodeIndex": 48,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_disc_of_distal_radio_ulnar_joint_l",
+          "nodeName": "articular_disc_of_distal_radio_ulnar_joint_l",
+          "sourceNodeIndex": 49,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsules_of_proximal_interphalangeal_joints_l",
+          "nodeName": "articular_capsules_of_proximal_interphalangeal_joints_l",
+          "sourceNodeIndex": 50,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsules_of_distal_interphalangeal_joints_l",
+          "nodeName": "articular_capsules_of_distal_interphalangeal_joints_l",
+          "sourceNodeIndex": 51,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsules_of_distal_interphalangeal_joints_r",
+          "nodeName": "articular_capsules_of_distal_interphalangeal_joints_r",
+          "sourceNodeIndex": 52,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_proximal_interphalangeal_joints_r",
+          "nodeName": "articular_capsules_of_proximal_interphalangeal_joints_r",
+          "sourceNodeIndex": 53,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_metacarpophalangeal_joints_r",
+          "nodeName": "articular_capsules_of_metacarpophalangeal_joints_r",
+          "sourceNodeIndex": 54,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsules_of_metacarpophalangeal_joints_l",
+          "nodeName": "articular_capsules_of_metacarpophalangeal_joints_l",
+          "sourceNodeIndex": 55,
+          "side": "L"
+        },
+        {
+          "id": "joints:glenoid_labrum_l",
+          "nodeName": "glenoid_labrum_l",
+          "sourceNodeIndex": 56,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_glenohumeral_joint_r",
+          "nodeName": "articular_capsule_of_glenohumeral_joint_r",
+          "sourceNodeIndex": 57,
+          "side": "R"
+        },
+        {
+          "id": "joints:glenoid_labrum_r",
+          "nodeName": "glenoid_labrum_r",
+          "sourceNodeIndex": 58,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsule_of_glenohumeral_joint_l",
+          "nodeName": "articular_capsule_of_glenohumeral_joint_l",
+          "sourceNodeIndex": 59,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_radiocarpal_joint_l",
+          "nodeName": "articular_capsule_of_radiocarpal_joint_l",
+          "sourceNodeIndex": 60,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_radiocarpal_joint_r",
+          "nodeName": "articular_capsule_of_radiocarpal_joint_r",
+          "sourceNodeIndex": 61,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_disc_of_sternoclavicular_joint_l",
+          "nodeName": "articular_disc_of_sternoclavicular_joint_l",
+          "sourceNodeIndex": 62,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_disc_of_sternoclavicular_joint_r",
+          "nodeName": "articular_disc_of_sternoclavicular_joint_r",
+          "sourceNodeIndex": 63,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsule_of_sternoclavicular_joint_r",
+          "nodeName": "articular_capsule_of_sternoclavicular_joint_r",
+          "sourceNodeIndex": 64,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsule_of_sternoclavicular_joint_l",
+          "nodeName": "articular_capsule_of_sternoclavicular_joint_l",
+          "sourceNodeIndex": 65,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_capsule_of_acromioclavicular_joint_r",
+          "nodeName": "articular_capsule_of_acromioclavicular_joint_r",
+          "sourceNodeIndex": 66,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_disc_of_acromioclavicular_joint_l",
+          "nodeName": "articular_disc_of_acromioclavicular_joint_l",
+          "sourceNodeIndex": 67,
+          "side": "L"
+        },
+        {
+          "id": "joints:articular_disc_of_acromioclavicular_joint_r",
+          "nodeName": "articular_disc_of_acromioclavicular_joint_r",
+          "sourceNodeIndex": 68,
+          "side": "R"
+        },
+        {
+          "id": "joints:articular_capsule_of_acromioclavicular_joint_l",
+          "nodeName": "articular_capsule_of_acromioclavicular_joint_l",
+          "sourceNodeIndex": 69,
+          "side": "L"
+        },
+        {
+          "id": "joints:intervertebral_disc_t8_t9",
+          "nodeName": "intervertebral_disc_t8_t9",
+          "sourceNodeIndex": 70,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_c5_c6",
+          "nodeName": "nucleus_pulposus_c5_c6",
+          "sourceNodeIndex": 71,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_c6_c7",
+          "nodeName": "intervertebral_disc_c6_c7",
+          "sourceNodeIndex": 72,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:sacrococcygeal_symphysis",
+          "nodeName": "sacrococcygeal_symphysis",
+          "sourceNodeIndex": 73,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t4_t5",
+          "nodeName": "nucleus_pulposus_t4_t5",
+          "sourceNodeIndex": 74,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t5_t6",
+          "nodeName": "intervertebral_disc_t5_t6",
+          "sourceNodeIndex": 75,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t6_t7",
+          "nodeName": "nucleus_pulposus_t6_t7",
+          "sourceNodeIndex": 76,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t3_t4",
+          "nodeName": "intervertebral_disc_t3_t4",
+          "sourceNodeIndex": 77,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_c6_c7",
+          "nodeName": "nucleus_pulposus_c6_c7",
+          "sourceNodeIndex": 78,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t12_l1",
+          "nodeName": "intervertebral_disc_t12_l1",
+          "sourceNodeIndex": 79,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t9_t10",
+          "nodeName": "intervertebral_disc_t9_t10",
+          "sourceNodeIndex": 80,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_c2_c3",
+          "nodeName": "nucleus_pulposus_c2_c3",
+          "sourceNodeIndex": 81,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t1_t2",
+          "nodeName": "nucleus_pulposus_t1_t2",
+          "sourceNodeIndex": 82,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_c3_c4",
+          "nodeName": "nucleus_pulposus_c3_c4",
+          "sourceNodeIndex": 83,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t10_t11",
+          "nodeName": "intervertebral_disc_t10_t11",
+          "sourceNodeIndex": 84,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_l3_l4",
+          "nodeName": "intervertebral_disc_l3_l4",
+          "sourceNodeIndex": 85,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_l5_s1",
+          "nodeName": "nucleus_pulposus_l5_s1",
+          "sourceNodeIndex": 86,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t7_t8",
+          "nodeName": "nucleus_pulposus_t7_t8",
+          "sourceNodeIndex": 87,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_l5_s1",
+          "nodeName": "intervertebral_disc_l5_s1",
+          "sourceNodeIndex": 88,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_l3_l4",
+          "nodeName": "nucleus_pulposus_l3_l4",
+          "sourceNodeIndex": 89,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_c3_c4",
+          "nodeName": "intervertebral_disc_c3_c4",
+          "sourceNodeIndex": 90,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t11_t12",
+          "nodeName": "intervertebral_disc_t11_t12",
+          "sourceNodeIndex": 91,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_c7_t1",
+          "nodeName": "nucleus_pulposus_c7_t1",
+          "sourceNodeIndex": 92,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t9_t10",
+          "nodeName": "nucleus_pulposus_t9_t10",
+          "sourceNodeIndex": 93,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t5_t6",
+          "nodeName": "nucleus_pulposus_t5_t6",
+          "sourceNodeIndex": 94,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t8_t9",
+          "nodeName": "nucleus_pulposus_t8_t9",
+          "sourceNodeIndex": 95,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_l1_l2",
+          "nodeName": "nucleus_pulposus_l1_l2",
+          "sourceNodeIndex": 96,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_c4_c5",
+          "nodeName": "nucleus_pulposus_c4_c5",
+          "sourceNodeIndex": 97,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t11_t12",
+          "nodeName": "nucleus_pulposus_t11_t12",
+          "sourceNodeIndex": 98,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_c5_c6",
+          "nodeName": "intervertebral_disc_c5_c6",
+          "sourceNodeIndex": 99,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_l4_l5",
+          "nodeName": "nucleus_pulposus_l4_l5",
+          "sourceNodeIndex": 100,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_l2_l3",
+          "nodeName": "intervertebral_disc_l2_l3",
+          "sourceNodeIndex": 101,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t12_l1",
+          "nodeName": "nucleus_pulposus_t12_l1",
+          "sourceNodeIndex": 102,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t10_t11",
+          "nodeName": "nucleus_pulposus_t10_t11",
+          "sourceNodeIndex": 103,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t2_t3",
+          "nodeName": "nucleus_pulposus_t2_t3",
+          "sourceNodeIndex": 104,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t1_t2",
+          "nodeName": "intervertebral_disc_t1_t2",
+          "sourceNodeIndex": 105,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_l2_l3",
+          "nodeName": "nucleus_pulposus_l2_l3",
+          "sourceNodeIndex": 106,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_c4_c5",
+          "nodeName": "intervertebral_disc_c4_c5",
+          "sourceNodeIndex": 107,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_c7_t1",
+          "nodeName": "intervertebral_disc_c7_t1",
+          "sourceNodeIndex": 108,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t6_t7",
+          "nodeName": "intervertebral_disc_t6_t7",
+          "sourceNodeIndex": 109,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_l1_l2",
+          "nodeName": "intervertebral_disc_l1_l2",
+          "sourceNodeIndex": 110,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t7_t8",
+          "nodeName": "intervertebral_disc_t7_t8",
+          "sourceNodeIndex": 111,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_l4_l5",
+          "nodeName": "intervertebral_disc_l4_l5",
+          "sourceNodeIndex": 112,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t4_t5",
+          "nodeName": "intervertebral_disc_t4_t5",
+          "sourceNodeIndex": 113,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:nucleus_pulposus_t3_t4",
+          "nodeName": "nucleus_pulposus_t3_t4",
+          "sourceNodeIndex": 114,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_c2_c3",
+          "nodeName": "intervertebral_disc_c2_c3",
+          "sourceNodeIndex": 115,
+          "side": "unspecified"
+        },
+        {
+          "id": "joints:intervertebral_disc_t2_t3",
+          "nodeName": "intervertebral_disc_t2_t3",
+          "sourceNodeIndex": 116,
+          "side": "unspecified"
+        }
+      ]
+    },
+    {
+      "path": "ligaments.glb",
+      "layer": "ligaments",
+      "sha256": "17f8aa5c5173ee7a2b3d3fb840592d8ad28d696cae283b09b9a9cb9f80458bcb",
+      "byteLength": 3310920,
+      "meshCount": 256,
+      "triangles": 465799,
+      "reviewStatus": "BASELINE_SOURCE_AS_SUPPLIED",
+      "requiresMeshoptDecoder": true,
+      "nodes": [
+        {
+          "id": "ligaments:cricopharyngeal_ligament_r",
+          "nodeName": "cricopharyngeal_ligament_r",
+          "sourceNodeIndex": 1,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:cricopharyngeal_ligament_l",
+          "nodeName": "cricopharyngeal_ligament_l",
+          "sourceNodeIndex": 2,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:quadrangular_membrane_l",
+          "nodeName": "quadrangular_membrane_l",
+          "sourceNodeIndex": 3,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:quadrangular_membrane_r",
+          "nodeName": "quadrangular_membrane_r",
+          "sourceNodeIndex": 4,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:median_cricothyroid_ligament",
+          "nodeName": "median_cricothyroid_ligament",
+          "sourceNodeIndex": 5,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:lateral_thyrohyoid_ligament_l",
+          "nodeName": "lateral_thyrohyoid_ligament_l",
+          "sourceNodeIndex": 6,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:median_thyrohyoid_ligament",
+          "nodeName": "median_thyrohyoid_ligament",
+          "sourceNodeIndex": 7,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:lateral_thyrohyoid_ligament_r",
+          "nodeName": "lateral_thyrohyoid_ligament_r",
+          "sourceNodeIndex": 8,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:sacrospinous_ligament_l",
+          "nodeName": "sacrospinous_ligament_l",
+          "sourceNodeIndex": 9,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:iliolumbar_ligament_r",
+          "nodeName": "iliolumbar_ligament_r",
+          "sourceNodeIndex": 10,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:sacrotuberous_ligament_r",
+          "nodeName": "sacrotuberous_ligament_r",
+          "sourceNodeIndex": 11,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:sacrotuberous_ligament_l",
+          "nodeName": "sacrotuberous_ligament_l",
+          "sourceNodeIndex": 12,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:obturator_membrane_r",
+          "nodeName": "obturator_membrane_r",
+          "sourceNodeIndex": 13,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:sacrospinous_ligament_r",
+          "nodeName": "sacrospinous_ligament_r",
+          "sourceNodeIndex": 14,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:obturator_membrane_l",
+          "nodeName": "obturator_membrane_l",
+          "sourceNodeIndex": 15,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:iliolumbar_ligament_l",
+          "nodeName": "iliolumbar_ligament_l",
+          "sourceNodeIndex": 16,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:inferior_pubic_ligament",
+          "nodeName": "inferior_pubic_ligament",
+          "sourceNodeIndex": 17,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:superior_pubic_ligament",
+          "nodeName": "superior_pubic_ligament",
+          "sourceNodeIndex": 18,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:anterior_sacro_iliac_ligament_l",
+          "nodeName": "anterior_sacro_iliac_ligament_l",
+          "sourceNodeIndex": 19,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:interosseous_sacro_iliac_ligament_l",
+          "nodeName": "interosseous_sacro_iliac_ligament_l",
+          "sourceNodeIndex": 20,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:posterior_sacro_iliac_ligament_r",
+          "nodeName": "posterior_sacro_iliac_ligament_r",
+          "sourceNodeIndex": 21,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_sacro_iliac_ligament_l",
+          "nodeName": "posterior_sacro_iliac_ligament_l",
+          "sourceNodeIndex": 22,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_sacro_iliac_ligament_r",
+          "nodeName": "anterior_sacro_iliac_ligament_r",
+          "sourceNodeIndex": 23,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:interosseous_sacro_iliac_ligament_r",
+          "nodeName": "interosseous_sacro_iliac_ligament_r",
+          "sourceNodeIndex": 24,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:transverse_tibiofibular_ligament_r",
+          "nodeName": "transverse_tibiofibular_ligament_r",
+          "sourceNodeIndex": 25,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_tibiofibular_ligament_l",
+          "nodeName": "posterior_tibiofibular_ligament_l",
+          "sourceNodeIndex": 26,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:transverse_tibiofibular_ligament_l",
+          "nodeName": "transverse_tibiofibular_ligament_l",
+          "sourceNodeIndex": 27,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:posterior_tibiofibular_ligament_r",
+          "nodeName": "posterior_tibiofibular_ligament_r",
+          "sourceNodeIndex": 28,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:anterior_tibiofibular_ligament_l",
+          "nodeName": "anterior_tibiofibular_ligament_l",
+          "sourceNodeIndex": 29,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_tibiofibular_ligament_r",
+          "nodeName": "anterior_tibiofibular_ligament_r",
+          "sourceNodeIndex": 30,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:interosseous_membrane_of_leg_l",
+          "nodeName": "interosseous_membrane_of_leg_l",
+          "sourceNodeIndex": 31,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:interosseous_membrane_of_leg_r",
+          "nodeName": "interosseous_membrane_of_leg_r",
+          "sourceNodeIndex": 32,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:superficial_part_of_tibial_collateral_ligament_l",
+          "nodeName": "superficial_part_of_tibial_collateral_ligament_l",
+          "sourceNodeIndex": 33,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:meniscopatellar_ligament_l",
+          "nodeName": "meniscopatellar_ligament_l",
+          "sourceNodeIndex": 34,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:transverse_ligament_of_knee_r",
+          "nodeName": "transverse_ligament_of_knee_r",
+          "sourceNodeIndex": 35,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:anterior_meniscotibial_ligament_lateral_meniscus_l",
+          "nodeName": "anterior_meniscotibial_ligament_lateral_meniscus_l",
+          "sourceNodeIndex": 36,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:popliteofibular_ligament_r",
+          "nodeName": "popliteofibular_ligament_r",
+          "sourceNodeIndex": 37,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:deep_part_of_tibial_collateral_ligament_r",
+          "nodeName": "deep_part_of_tibial_collateral_ligament_r",
+          "sourceNodeIndex": 38,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_meniscotibial_ligament_medial_meniscus_r",
+          "nodeName": "posterior_meniscotibial_ligament_medial_meniscus_r",
+          "sourceNodeIndex": 39,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:arcuate_popliteal_ligament_r",
+          "nodeName": "arcuate_popliteal_ligament_r",
+          "sourceNodeIndex": 40,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:superficial_part_of_tibial_collateral_ligament_r",
+          "nodeName": "superficial_part_of_tibial_collateral_ligament_r",
+          "sourceNodeIndex": 41,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_meniscotibial_ligament_medial_meniscus_l",
+          "nodeName": "posterior_meniscotibial_ligament_medial_meniscus_l",
+          "sourceNodeIndex": 42,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_cruciate_ligament_r",
+          "nodeName": "anterior_cruciate_ligament_r",
+          "sourceNodeIndex": 43,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:deep_part_of_tibial_collateral_ligament_l",
+          "nodeName": "deep_part_of_tibial_collateral_ligament_l",
+          "sourceNodeIndex": 44,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_meniscotibial_ligament_medial_meniscus_r",
+          "nodeName": "anterior_meniscotibial_ligament_medial_meniscus_r",
+          "sourceNodeIndex": 45,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:fibular_collateral_ligament_r",
+          "nodeName": "fibular_collateral_ligament_r",
+          "sourceNodeIndex": 46,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:anterior_cruciate_ligament_l",
+          "nodeName": "anterior_cruciate_ligament_l",
+          "sourceNodeIndex": 47,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:popliteofibular_ligament_l",
+          "nodeName": "popliteofibular_ligament_l",
+          "sourceNodeIndex": 48,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:fibular_collateral_ligament_l",
+          "nodeName": "fibular_collateral_ligament_l",
+          "sourceNodeIndex": 49,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:transverse_ligament_of_knee_l",
+          "nodeName": "transverse_ligament_of_knee_l",
+          "sourceNodeIndex": 50,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_meniscotibial_ligament_lateral_meniscus_r",
+          "nodeName": "anterior_meniscotibial_ligament_lateral_meniscus_r",
+          "sourceNodeIndex": 51,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:meniscopatellar_ligament_r",
+          "nodeName": "meniscopatellar_ligament_r",
+          "sourceNodeIndex": 52,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_meniscotibial_ligament_lateral_meniscus_r",
+          "nodeName": "posterior_meniscotibial_ligament_lateral_meniscus_r",
+          "sourceNodeIndex": 53,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_cruciate_ligament_r",
+          "nodeName": "posterior_cruciate_ligament_r",
+          "sourceNodeIndex": 54,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:arcuate_popliteal_ligament_l",
+          "nodeName": "arcuate_popliteal_ligament_l",
+          "sourceNodeIndex": 55,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:oblique_popliteal_ligament_r",
+          "nodeName": "oblique_popliteal_ligament_r",
+          "sourceNodeIndex": 56,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_cruciate_ligament_l",
+          "nodeName": "posterior_cruciate_ligament_l",
+          "sourceNodeIndex": 57,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_meniscotibial_ligament_medial_meniscus_l",
+          "nodeName": "anterior_meniscotibial_ligament_medial_meniscus_l",
+          "sourceNodeIndex": 58,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:oblique_popliteal_ligament_l",
+          "nodeName": "oblique_popliteal_ligament_l",
+          "sourceNodeIndex": 59,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:posterior_meniscotibial_ligament_lateral_meniscus_l",
+          "nodeName": "posterior_meniscotibial_ligament_lateral_meniscus_l",
+          "sourceNodeIndex": 60,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:metatarsal_interosseous_ligaments_l",
+          "nodeName": "metatarsal_interosseous_ligaments_l",
+          "sourceNodeIndex": 61,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_metatarsal_ligaments_l",
+          "nodeName": "plantar_metatarsal_ligaments_l",
+          "sourceNodeIndex": 62,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_metatarsal_ligaments_l",
+          "nodeName": "dorsal_metatarsal_ligaments_l",
+          "sourceNodeIndex": 63,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:intersesamoid_ligament_l",
+          "nodeName": "intersesamoid_ligament_l",
+          "sourceNodeIndex": 64,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:intersesamoid_ligament_r",
+          "nodeName": "intersesamoid_ligament_r",
+          "sourceNodeIndex": 65,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_metatarsal_ligaments_r",
+          "nodeName": "plantar_metatarsal_ligaments_r",
+          "sourceNodeIndex": 66,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:dorsal_metatarsal_ligaments_r",
+          "nodeName": "dorsal_metatarsal_ligaments_r",
+          "sourceNodeIndex": 67,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:metatarsal_interosseous_ligaments_r",
+          "nodeName": "metatarsal_interosseous_ligaments_r",
+          "sourceNodeIndex": 68,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:collateral_interphalangeal_ligaments_of_foot_l",
+          "nodeName": "collateral_interphalangeal_ligaments_of_foot_l",
+          "sourceNodeIndex": 69,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:collateral_interphalangeal_ligaments_of_foot_r",
+          "nodeName": "collateral_interphalangeal_ligaments_of_foot_r",
+          "sourceNodeIndex": 70,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_interphalangeal_ligaments_l",
+          "nodeName": "plantar_interphalangeal_ligaments_l",
+          "sourceNodeIndex": 71,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_interphalangeal_ligaments_r",
+          "nodeName": "plantar_interphalangeal_ligaments_r",
+          "sourceNodeIndex": 72,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_metatarsophalangeal_ligaments_r",
+          "nodeName": "plantar_metatarsophalangeal_ligaments_r",
+          "sourceNodeIndex": 73,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_metatarsophalangeal_ligaments_l",
+          "nodeName": "plantar_metatarsophalangeal_ligaments_l",
+          "sourceNodeIndex": 74,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:collateral_metatarsophalangeal_ligaments_r",
+          "nodeName": "collateral_metatarsophalangeal_ligaments_r",
+          "sourceNodeIndex": 75,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:deep_transverse_metatarsal_ligament_l",
+          "nodeName": "deep_transverse_metatarsal_ligament_l",
+          "sourceNodeIndex": 76,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:deep_transverse_metatarsal_ligament_r",
+          "nodeName": "deep_transverse_metatarsal_ligament_r",
+          "sourceNodeIndex": 77,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:collateral_metatarsophalangeal_ligaments_l",
+          "nodeName": "collateral_metatarsophalangeal_ligaments_l",
+          "sourceNodeIndex": 78,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_tarsometatarsal_ligaments_l",
+          "nodeName": "dorsal_tarsometatarsal_ligaments_l",
+          "sourceNodeIndex": 79,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:cuneometatarsal_interosseous_ligaments_l",
+          "nodeName": "cuneometatarsal_interosseous_ligaments_l",
+          "sourceNodeIndex": 80,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:cuneometatarsal_interosseous_ligaments_r",
+          "nodeName": "cuneometatarsal_interosseous_ligaments_r",
+          "sourceNodeIndex": 81,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:dorsal_tarsometatarsal_ligaments_r",
+          "nodeName": "dorsal_tarsometatarsal_ligaments_r",
+          "sourceNodeIndex": 82,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_tarsometatarsal_ligaments_r",
+          "nodeName": "plantar_tarsometatarsal_ligaments_r",
+          "sourceNodeIndex": 83,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_tarsometatarsal_ligaments_l",
+          "nodeName": "plantar_tarsometatarsal_ligaments_l",
+          "sourceNodeIndex": 84,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:intercuneiform_interosseous_ligaments_l",
+          "nodeName": "intercuneiform_interosseous_ligaments_l",
+          "sourceNodeIndex": 85,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_cuneocuboid_ligament_l",
+          "nodeName": "plantar_cuneocuboid_ligament_l",
+          "sourceNodeIndex": 86,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_cuneonavicular_ligaments_r",
+          "nodeName": "plantar_cuneonavicular_ligaments_r",
+          "sourceNodeIndex": 87,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:calcaneonavicular_ligament_r",
+          "nodeName": "calcaneonavicular_ligament_r",
+          "sourceNodeIndex": 88,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:medial_talocalcaneal_ligament_l",
+          "nodeName": "medial_talocalcaneal_ligament_l",
+          "sourceNodeIndex": 89,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_calcaneocuboid_ligament_r",
+          "nodeName": "plantar_calcaneocuboid_ligament_r",
+          "sourceNodeIndex": 90,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:lateral_talocalcaneal_ligament_l",
+          "nodeName": "lateral_talocalcaneal_ligament_l",
+          "sourceNodeIndex": 91,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_talocalcaneal_ligament_r",
+          "nodeName": "anterior_talocalcaneal_ligament_r",
+          "sourceNodeIndex": 92,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:talocalcaneal_interosseous_ligament_l",
+          "nodeName": "talocalcaneal_interosseous_ligament_l",
+          "sourceNodeIndex": 93,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:intercuneiform_interosseous_ligaments_r",
+          "nodeName": "intercuneiform_interosseous_ligaments_r",
+          "sourceNodeIndex": 94,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:calcaneocuboid_ligament_r",
+          "nodeName": "calcaneocuboid_ligament_r",
+          "sourceNodeIndex": 95,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:talonavicular_ligament_r",
+          "nodeName": "talonavicular_ligament_r",
+          "sourceNodeIndex": 96,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_talocalcaneal_ligament_l",
+          "nodeName": "posterior_talocalcaneal_ligament_l",
+          "sourceNodeIndex": 97,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_intercuneiform_ligaments_r",
+          "nodeName": "plantar_intercuneiform_ligaments_r",
+          "sourceNodeIndex": 98,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:lateral_talocalcaneal_ligament_r",
+          "nodeName": "lateral_talocalcaneal_ligament_r",
+          "sourceNodeIndex": 99,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:talocalcaneal_interosseous_ligament_r",
+          "nodeName": "talocalcaneal_interosseous_ligament_r",
+          "sourceNodeIndex": 100,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_calcaneonavicular_ligament_l",
+          "nodeName": "plantar_calcaneonavicular_ligament_l",
+          "sourceNodeIndex": 101,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_cuneocuboid_ligament_r",
+          "nodeName": "plantar_cuneocuboid_ligament_r",
+          "sourceNodeIndex": 102,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:dorsal_intercuneiform_ligaments_r",
+          "nodeName": "dorsal_intercuneiform_ligaments_r",
+          "sourceNodeIndex": 103,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:dorsal_cuneonavicular_ligaments_l",
+          "nodeName": "dorsal_cuneonavicular_ligaments_l",
+          "sourceNodeIndex": 104,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:calcaneocuboid_ligament_l",
+          "nodeName": "calcaneocuboid_ligament_l",
+          "sourceNodeIndex": 105,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:cuneocuboid_interosseous_ligament_r",
+          "nodeName": "cuneocuboid_interosseous_ligament_r",
+          "sourceNodeIndex": 106,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_talocalcaneal_ligament_r",
+          "nodeName": "posterior_talocalcaneal_ligament_r",
+          "sourceNodeIndex": 107,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:dorsal_cuneonavicular_ligaments_r",
+          "nodeName": "dorsal_cuneonavicular_ligaments_r",
+          "sourceNodeIndex": 108,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_calcaneocuboid_ligament_l",
+          "nodeName": "plantar_calcaneocuboid_ligament_l",
+          "sourceNodeIndex": 109,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:talonavicular_ligament_l",
+          "nodeName": "talonavicular_ligament_l",
+          "sourceNodeIndex": 110,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_cuneonavicular_ligaments_l",
+          "nodeName": "plantar_cuneonavicular_ligaments_l",
+          "sourceNodeIndex": 111,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:medial_talocalcaneal_ligament_r",
+          "nodeName": "medial_talocalcaneal_ligament_r",
+          "sourceNodeIndex": 112,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:plantar_calcaneonavicular_ligament_r",
+          "nodeName": "plantar_calcaneonavicular_ligament_r",
+          "sourceNodeIndex": 113,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:cuneocuboid_interosseous_ligament_l",
+          "nodeName": "cuneocuboid_interosseous_ligament_l",
+          "sourceNodeIndex": 114,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_intercuneiform_ligaments_l",
+          "nodeName": "dorsal_intercuneiform_ligaments_l",
+          "sourceNodeIndex": 115,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:calcaneonavicular_ligament_l",
+          "nodeName": "calcaneonavicular_ligament_l",
+          "sourceNodeIndex": 116,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:long_plantar_ligament_l",
+          "nodeName": "long_plantar_ligament_l",
+          "sourceNodeIndex": 117,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:plantar_intercuneiform_ligaments_l",
+          "nodeName": "plantar_intercuneiform_ligaments_l",
+          "sourceNodeIndex": 118,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_talocalcaneal_ligament_l",
+          "nodeName": "anterior_talocalcaneal_ligament_l",
+          "sourceNodeIndex": 119,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:long_plantar_ligament_r",
+          "nodeName": "long_plantar_ligament_r",
+          "sourceNodeIndex": 120,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:transverse_acetabular_ligament_r",
+          "nodeName": "transverse_acetabular_ligament_r",
+          "sourceNodeIndex": 121,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:pubofemoral_ligament_l",
+          "nodeName": "pubofemoral_ligament_l",
+          "sourceNodeIndex": 122,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:pubofemoral_ligament_r",
+          "nodeName": "pubofemoral_ligament_r",
+          "sourceNodeIndex": 123,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:transverse_part_of_iliofemoral_ligament_r",
+          "nodeName": "transverse_part_of_iliofemoral_ligament_r",
+          "sourceNodeIndex": 124,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:descending_part_of_iliofemoral_ligament_r",
+          "nodeName": "descending_part_of_iliofemoral_ligament_r",
+          "sourceNodeIndex": 125,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:ligament_of_head_of_femur_r",
+          "nodeName": "ligament_of_head_of_femur_r",
+          "sourceNodeIndex": 126,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:transverse_part_of_iliofemoral_ligament_l",
+          "nodeName": "transverse_part_of_iliofemoral_ligament_l",
+          "sourceNodeIndex": 127,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ischiofemoral_ligament_l",
+          "nodeName": "ischiofemoral_ligament_l",
+          "sourceNodeIndex": 128,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ischiofemoral_ligament_r",
+          "nodeName": "ischiofemoral_ligament_r",
+          "sourceNodeIndex": 129,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:transverse_acetabular_ligament_l",
+          "nodeName": "transverse_acetabular_ligament_l",
+          "sourceNodeIndex": 130,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:descending_part_of_iliofemoral_ligament_l",
+          "nodeName": "descending_part_of_iliofemoral_ligament_l",
+          "sourceNodeIndex": 131,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ligament_of_head_of_femur_l",
+          "nodeName": "ligament_of_head_of_femur_l",
+          "sourceNodeIndex": 132,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:calcaneofibular_ligament_r",
+          "nodeName": "calcaneofibular_ligament_r",
+          "sourceNodeIndex": 133,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_talofibular_ligament_l",
+          "nodeName": "posterior_talofibular_ligament_l",
+          "sourceNodeIndex": 134,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_talofibular_ligament_r",
+          "nodeName": "anterior_talofibular_ligament_r",
+          "sourceNodeIndex": 135,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:anterior_talofibular_ligament_l",
+          "nodeName": "anterior_talofibular_ligament_l",
+          "sourceNodeIndex": 136,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:calcaneofibular_ligament_l",
+          "nodeName": "calcaneofibular_ligament_l",
+          "sourceNodeIndex": 137,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:posterior_talofibular_ligament_r",
+          "nodeName": "posterior_talofibular_ligament_r",
+          "sourceNodeIndex": 138,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_tibiotalar_ligament_r",
+          "nodeName": "posterior_tibiotalar_ligament_r",
+          "sourceNodeIndex": 139,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_tibiotalar_ligament_l",
+          "nodeName": "posterior_tibiotalar_ligament_l",
+          "sourceNodeIndex": 140,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:tibiocalcaneal_ligament_r",
+          "nodeName": "tibiocalcaneal_ligament_r",
+          "sourceNodeIndex": 141,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:tibiocalcaneal_ligament_l",
+          "nodeName": "tibiocalcaneal_ligament_l",
+          "sourceNodeIndex": 142,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:tibionavicular_ligament_l",
+          "nodeName": "tibionavicular_ligament_l",
+          "sourceNodeIndex": 143,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:tibionavicular_ligament_r",
+          "nodeName": "tibionavicular_ligament_r",
+          "sourceNodeIndex": 144,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:anterior_ligament_of_fibular_head_r",
+          "nodeName": "anterior_ligament_of_fibular_head_r",
+          "sourceNodeIndex": 145,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:posterior_ligament_of_fibular_head_l",
+          "nodeName": "posterior_ligament_of_fibular_head_l",
+          "sourceNodeIndex": 146,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_ligament_of_fibular_head_l",
+          "nodeName": "anterior_ligament_of_fibular_head_l",
+          "sourceNodeIndex": 147,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:posterior_ligament_of_fibular_head_r",
+          "nodeName": "posterior_ligament_of_fibular_head_r",
+          "sourceNodeIndex": 148,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:lateral_temporomandibular_ligament_r",
+          "nodeName": "lateral_temporomandibular_ligament_r",
+          "sourceNodeIndex": 149,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:lateral_temporomandibular_ligament_l",
+          "nodeName": "lateral_temporomandibular_ligament_l",
+          "sourceNodeIndex": 150,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:stylomandibular_ligament_r",
+          "nodeName": "stylomandibular_ligament_r",
+          "sourceNodeIndex": 151,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:stylomandibular_ligament_l",
+          "nodeName": "stylomandibular_ligament_l",
+          "sourceNodeIndex": 152,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:sphenomandibular_ligament_r",
+          "nodeName": "sphenomandibular_ligament_r",
+          "sourceNodeIndex": 153,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:stylohyoid_ligament_l",
+          "nodeName": "stylohyoid_ligament_l",
+          "sourceNodeIndex": 154,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:stylohyoid_ligament_r",
+          "nodeName": "stylohyoid_ligament_r",
+          "sourceNodeIndex": 155,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:sphenomandibular_ligament_l",
+          "nodeName": "sphenomandibular_ligament_l",
+          "sourceNodeIndex": 156,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:interosseous_membrane_of_forearm_r",
+          "nodeName": "interosseous_membrane_of_forearm_r",
+          "sourceNodeIndex": 157,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:interosseous_membrane_of_forearm_l",
+          "nodeName": "interosseous_membrane_of_forearm_l",
+          "sourceNodeIndex": 158,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:annular_ligament_of_radius_l",
+          "nodeName": "annular_ligament_of_radius_l",
+          "sourceNodeIndex": 159,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:radial_collateral_ligament_l",
+          "nodeName": "radial_collateral_ligament_l",
+          "sourceNodeIndex": 160,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ulnar_collateral_ligament_r",
+          "nodeName": "ulnar_collateral_ligament_r",
+          "sourceNodeIndex": 161,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radial_collateral_ligament_r",
+          "nodeName": "radial_collateral_ligament_r",
+          "sourceNodeIndex": 162,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:annular_ligament_of_radius_r",
+          "nodeName": "annular_ligament_of_radius_r",
+          "sourceNodeIndex": 163,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:ulnar_collateral_ligament_l",
+          "nodeName": "ulnar_collateral_ligament_l",
+          "sourceNodeIndex": 164,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:palmar_radio_ulnar_ligament_r",
+          "nodeName": "palmar_radio_ulnar_ligament_r",
+          "sourceNodeIndex": 165,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:palmar_radio_ulnar_ligament_l",
+          "nodeName": "palmar_radio_ulnar_ligament_l",
+          "sourceNodeIndex": 166,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:palmar_interphalangeal_ligaments_r",
+          "nodeName": "palmar_interphalangeal_ligaments_r",
+          "sourceNodeIndex": 167,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:collateral_interphalangeal_ligaments_of_hand_r",
+          "nodeName": "collateral_interphalangeal_ligaments_of_hand_r",
+          "sourceNodeIndex": 168,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:palmar_interphalangeal_ligaments_l",
+          "nodeName": "palmar_interphalangeal_ligaments_l",
+          "sourceNodeIndex": 169,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:collateral_interphalangeal_ligaments_of_hand_l",
+          "nodeName": "collateral_interphalangeal_ligaments_of_hand_l",
+          "sourceNodeIndex": 170,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:palmar_carpometacarpal_ligaments_l",
+          "nodeName": "palmar_carpometacarpal_ligaments_l",
+          "sourceNodeIndex": 171,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_carpometacarpal_ligaments_l",
+          "nodeName": "dorsal_carpometacarpal_ligaments_l",
+          "sourceNodeIndex": 172,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_carpometacarpal_ligaments_r",
+          "nodeName": "dorsal_carpometacarpal_ligaments_r",
+          "sourceNodeIndex": 173,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:palmar_carpometacarpal_ligaments_r",
+          "nodeName": "palmar_carpometacarpal_ligaments_r",
+          "sourceNodeIndex": 174,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:collateral_metacarpophalangeal_ligaments_l",
+          "nodeName": "collateral_metacarpophalangeal_ligaments_l",
+          "sourceNodeIndex": 175,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:collateral_metacarpophalangeal_ligaments_r",
+          "nodeName": "collateral_metacarpophalangeal_ligaments_r",
+          "sourceNodeIndex": 176,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:deep_transverse_metacarpal_ligament_r",
+          "nodeName": "deep_transverse_metacarpal_ligament_r",
+          "sourceNodeIndex": 177,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:deep_transverse_metacarpal_ligament_l",
+          "nodeName": "deep_transverse_metacarpal_ligament_l",
+          "sourceNodeIndex": 178,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:palmar_metacarpal_ligaments_r",
+          "nodeName": "palmar_metacarpal_ligaments_r",
+          "sourceNodeIndex": 179,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:dorsal_metacarpal_ligaments_r",
+          "nodeName": "dorsal_metacarpal_ligaments_r",
+          "sourceNodeIndex": 180,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:interosseous_metacarpal_ligaments_l",
+          "nodeName": "interosseous_metacarpal_ligaments_l",
+          "sourceNodeIndex": 181,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:palmar_metacarpal_ligaments_l",
+          "nodeName": "palmar_metacarpal_ligaments_l",
+          "sourceNodeIndex": 182,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_metacarpal_ligaments_l",
+          "nodeName": "dorsal_metacarpal_ligaments_l",
+          "sourceNodeIndex": 183,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:interosseous_metacarpal_ligaments_r",
+          "nodeName": "interosseous_metacarpal_ligaments_r",
+          "sourceNodeIndex": 184,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:triquetrocapitate_ligament_r",
+          "nodeName": "triquetrocapitate_ligament_r",
+          "sourceNodeIndex": 185,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:pisotriquetral_ligament_l",
+          "nodeName": "pisotriquetral_ligament_l",
+          "sourceNodeIndex": 186,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_ulnocarpal_ligament_r",
+          "nodeName": "dorsal_ulnocarpal_ligament_r",
+          "sourceNodeIndex": 187,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:palmar_scaphotriquetral_ligament_l",
+          "nodeName": "palmar_scaphotriquetral_ligament_l",
+          "sourceNodeIndex": 188,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_intercarpal_ligaments_l",
+          "nodeName": "dorsal_intercarpal_ligaments_l",
+          "sourceNodeIndex": 189,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_scaphotriquetral_ligament_l",
+          "nodeName": "dorsal_scaphotriquetral_ligament_l",
+          "sourceNodeIndex": 190,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:triquetrocapitate_ligament_l",
+          "nodeName": "triquetrocapitate_ligament_l",
+          "sourceNodeIndex": 191,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:palmar_scaphotriquetral_ligament_r",
+          "nodeName": "palmar_scaphotriquetral_ligament_r",
+          "sourceNodeIndex": 192,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:scaphotrapeziotrapezoidal_ligament_l",
+          "nodeName": "scaphotrapeziotrapezoidal_ligament_l",
+          "sourceNodeIndex": 193,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_ulnocarpal_ligament_l",
+          "nodeName": "dorsal_ulnocarpal_ligament_l",
+          "sourceNodeIndex": 194,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:pisotriquetral_ligament_r",
+          "nodeName": "pisotriquetral_ligament_r",
+          "sourceNodeIndex": 195,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radiate_carpal_ligament_r",
+          "nodeName": "radiate_carpal_ligament_r",
+          "sourceNodeIndex": 196,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:ulnar_collateral_ligament_of_wrist_joint_r",
+          "nodeName": "ulnar_collateral_ligament_of_wrist_joint_r",
+          "sourceNodeIndex": 197,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radial_collateral_ligament_of_wrist_joint_r",
+          "nodeName": "radial_collateral_ligament_of_wrist_joint_r",
+          "sourceNodeIndex": 198,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:scaphotrapeziotrapezoidal_ligament_r",
+          "nodeName": "scaphotrapeziotrapezoidal_ligament_r",
+          "sourceNodeIndex": 199,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radiate_carpal_ligament_l",
+          "nodeName": "radiate_carpal_ligament_l",
+          "sourceNodeIndex": 200,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_intercarpal_ligaments_r",
+          "nodeName": "dorsal_intercarpal_ligaments_r",
+          "sourceNodeIndex": 201,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:dorsal_scaphotriquetral_ligament_r",
+          "nodeName": "dorsal_scaphotriquetral_ligament_r",
+          "sourceNodeIndex": 202,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:superior_glenohumeral_ligament_l",
+          "nodeName": "superior_glenohumeral_ligament_l",
+          "sourceNodeIndex": 203,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:coracohumeral_ligament_l",
+          "nodeName": "coracohumeral_ligament_l",
+          "sourceNodeIndex": 204,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:transverse_humeral_ligament_l",
+          "nodeName": "transverse_humeral_ligament_l",
+          "sourceNodeIndex": 205,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:inferior_glenohumeral_ligament_r",
+          "nodeName": "inferior_glenohumeral_ligament_r",
+          "sourceNodeIndex": 206,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:coracohumeral_ligament_r",
+          "nodeName": "coracohumeral_ligament_r",
+          "sourceNodeIndex": 207,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:superior_glenohumeral_ligament_r",
+          "nodeName": "superior_glenohumeral_ligament_r",
+          "sourceNodeIndex": 208,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:transverse_humeral_ligament_r",
+          "nodeName": "transverse_humeral_ligament_r",
+          "sourceNodeIndex": 209,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:inferior_glenohumeral_ligament_l",
+          "nodeName": "inferior_glenohumeral_ligament_l",
+          "sourceNodeIndex": 210,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:middle_glenohumeral_ligament_r",
+          "nodeName": "middle_glenohumeral_ligament_r",
+          "sourceNodeIndex": 211,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:middle_glenohumeral_ligament_l",
+          "nodeName": "middle_glenohumeral_ligament_l",
+          "sourceNodeIndex": 212,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ulnocapitate_ligament_r",
+          "nodeName": "ulnocapitate_ligament_r",
+          "sourceNodeIndex": 213,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:ulnotriquetral_ligament_r",
+          "nodeName": "ulnotriquetral_ligament_r",
+          "sourceNodeIndex": 214,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:ulnolunate_ligament_r",
+          "nodeName": "ulnolunate_ligament_r",
+          "sourceNodeIndex": 215,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:ulnar_collateral_ligament_of_wrist_joint_l",
+          "nodeName": "ulnar_collateral_ligament_of_wrist_joint_l",
+          "sourceNodeIndex": 216,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_radiocarpal_ligament_r",
+          "nodeName": "dorsal_radiocarpal_ligament_r",
+          "sourceNodeIndex": 217,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radioscaphocapitate_ligament_r",
+          "nodeName": "radioscaphocapitate_ligament_r",
+          "sourceNodeIndex": 218,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radioscaphocapitate_ligament_l",
+          "nodeName": "radioscaphocapitate_ligament_l",
+          "sourceNodeIndex": 219,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:radial_collateral_ligament_of_wrist_joint_l",
+          "nodeName": "radial_collateral_ligament_of_wrist_joint_l",
+          "sourceNodeIndex": 220,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:dorsal_radiocarpal_ligament_l",
+          "nodeName": "dorsal_radiocarpal_ligament_l",
+          "sourceNodeIndex": 221,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ulnotriquetral_ligament_l",
+          "nodeName": "ulnotriquetral_ligament_l",
+          "sourceNodeIndex": 222,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ulnolunate_ligament_l",
+          "nodeName": "ulnolunate_ligament_l",
+          "sourceNodeIndex": 223,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:ulnocapitate_ligament_l",
+          "nodeName": "ulnocapitate_ligament_l",
+          "sourceNodeIndex": 224,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_sternoclavicular_ligament_l",
+          "nodeName": "anterior_sternoclavicular_ligament_l",
+          "sourceNodeIndex": 225,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:posterior_sternoclavicular_ligament_l",
+          "nodeName": "posterior_sternoclavicular_ligament_l",
+          "sourceNodeIndex": 226,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:anterior_sternoclavicular_ligament_r",
+          "nodeName": "anterior_sternoclavicular_ligament_r",
+          "sourceNodeIndex": 227,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:interclavicular_ligament_r",
+          "nodeName": "interclavicular_ligament_r",
+          "sourceNodeIndex": 228,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:interclavicular_ligament_l",
+          "nodeName": "interclavicular_ligament_l",
+          "sourceNodeIndex": 229,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:posterior_sternoclavicular_ligament_r",
+          "nodeName": "posterior_sternoclavicular_ligament_r",
+          "sourceNodeIndex": 230,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:conoid_ligament_r",
+          "nodeName": "conoid_ligament_r",
+          "sourceNodeIndex": 231,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:acromioclavicular_ligament_r",
+          "nodeName": "acromioclavicular_ligament_r",
+          "sourceNodeIndex": 232,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:conoid_ligament_l",
+          "nodeName": "conoid_ligament_l",
+          "sourceNodeIndex": 233,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:trapezoid_ligament_l",
+          "nodeName": "trapezoid_ligament_l",
+          "sourceNodeIndex": 234,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:trapezoid_ligament_r",
+          "nodeName": "trapezoid_ligament_r",
+          "sourceNodeIndex": 235,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:acromioclavicular_ligament_l",
+          "nodeName": "acromioclavicular_ligament_l",
+          "sourceNodeIndex": 236,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:intercornual_ligament_l",
+          "nodeName": "intercornual_ligament_l",
+          "sourceNodeIndex": 237,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:intercornual_ligament_r",
+          "nodeName": "intercornual_ligament_r",
+          "sourceNodeIndex": 238,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:intertransverse_ligaments_l",
+          "nodeName": "intertransverse_ligaments_l",
+          "sourceNodeIndex": 239,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:supraspinous_ligament",
+          "nodeName": "supraspinous_ligament",
+          "sourceNodeIndex": 240,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:posterior_longitudinal_ligament",
+          "nodeName": "posterior_longitudinal_ligament",
+          "sourceNodeIndex": 241,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:intertransverse_ligaments_r",
+          "nodeName": "intertransverse_ligaments_r",
+          "sourceNodeIndex": 242,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:nuchal_ligament",
+          "nodeName": "nuchal_ligament",
+          "sourceNodeIndex": 243,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:interspinous_ligaments",
+          "nodeName": "interspinous_ligaments",
+          "sourceNodeIndex": 244,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:anterior_longitudinal_ligament",
+          "nodeName": "anterior_longitudinal_ligament",
+          "sourceNodeIndex": 245,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:ligamenta_flava",
+          "nodeName": "ligamenta_flava",
+          "sourceNodeIndex": 246,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:costotransverse_ligament_l",
+          "nodeName": "costotransverse_ligament_l",
+          "sourceNodeIndex": 247,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:costotransverse_ligament_r",
+          "nodeName": "costotransverse_ligament_r",
+          "sourceNodeIndex": 248,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radiate_ligament_of_head_of_rib_l",
+          "nodeName": "radiate_ligament_of_head_of_rib_l",
+          "sourceNodeIndex": 249,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:intra_articular_ligament_of_head_of_rib",
+          "nodeName": "intra_articular_ligament_of_head_of_rib",
+          "sourceNodeIndex": 250,
+          "side": "unspecified"
+        },
+        {
+          "id": "ligaments:intra_articular_ligament_of_head_of_rib_r",
+          "nodeName": "intra_articular_ligament_of_head_of_rib_r",
+          "sourceNodeIndex": 251,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:radiate_ligament_of_head_of_rib_r",
+          "nodeName": "radiate_ligament_of_head_of_rib_r",
+          "sourceNodeIndex": 252,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:external_intercostal_membrane_r",
+          "nodeName": "external_intercostal_membrane_r",
+          "sourceNodeIndex": 253,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:internal_intercostal_membrane_r",
+          "nodeName": "internal_intercostal_membrane_r",
+          "sourceNodeIndex": 254,
+          "side": "R"
+        },
+        {
+          "id": "ligaments:external_intercostal_membrane_l",
+          "nodeName": "external_intercostal_membrane_l",
+          "sourceNodeIndex": 255,
+          "side": "L"
+        },
+        {
+          "id": "ligaments:internal_intercostal_membrane_l",
+          "nodeName": "internal_intercostal_membrane_l",
+          "sourceNodeIndex": 256,
+          "side": "L"
+        }
+      ]
+    },
+    {
+      "path": "tendons.glb",
+      "layer": "tendons",
+      "sha256": "cc45129f8ffe5182d799be21455b02caa6f936e1bf121b445c7eb8fa0172c881",
+      "byteLength": 823128,
+      "meshCount": 49,
+      "triangles": 119305,
+      "reviewStatus": "BASELINE_SOURCE_AS_SUPPLIED",
+      "requiresMeshoptDecoder": true,
+      "nodes": [
+        {
+          "id": "tendons:tendon_sheath_of_flexor_hallucis_longus_r",
+          "nodeName": "tendon_sheath_of_flexor_hallucis_longus_r",
+          "sourceNodeIndex": 1,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_flexor_digitorum_longus_r",
+          "nodeName": "tendon_sheath_of_flexor_digitorum_longus_r",
+          "sourceNodeIndex": 2,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_flexor_hallucis_longus_l",
+          "nodeName": "tendon_sheath_of_flexor_hallucis_longus_l",
+          "sourceNodeIndex": 3,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_flexor_digitorum_longus_l",
+          "nodeName": "tendon_sheath_of_flexor_digitorum_longus_l",
+          "sourceNodeIndex": 4,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_digitorum_longus_l",
+          "nodeName": "tendon_sheath_of_extensor_digitorum_longus_l",
+          "sourceNodeIndex": 5,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_digitorum_longus_r",
+          "nodeName": "tendon_sheath_of_extensor_digitorum_longus_r",
+          "sourceNodeIndex": 6,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_hallucis_longus_r",
+          "nodeName": "tendon_sheath_of_extensor_hallucis_longus_r",
+          "sourceNodeIndex": 7,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_hallucis_longus_l",
+          "nodeName": "tendon_sheath_of_extensor_hallucis_longus_l",
+          "sourceNodeIndex": 8,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_tibialis_anterior_l",
+          "nodeName": "tendon_sheath_of_tibialis_anterior_l",
+          "sourceNodeIndex": 9,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_tibialis_anterior_r",
+          "nodeName": "tendon_sheath_of_tibialis_anterior_r",
+          "sourceNodeIndex": 10,
+          "side": "R"
+        },
+        {
+          "id": "tendons:iliotibial_tract_l",
+          "nodeName": "iliotibial_tract_l",
+          "sourceNodeIndex": 11,
+          "side": "L"
+        },
+        {
+          "id": "tendons:iliotibial_tract_r",
+          "nodeName": "iliotibial_tract_r",
+          "sourceNodeIndex": 12,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_of_extensor_digitorum_longus_r",
+          "nodeName": "tendon_of_extensor_digitorum_longus_r",
+          "sourceNodeIndex": 13,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_of_extensor_digitorum_longus_l",
+          "nodeName": "tendon_of_extensor_digitorum_longus_l",
+          "sourceNodeIndex": 14,
+          "side": "L"
+        },
+        {
+          "id": "tendons:calcaneal_tendon_r",
+          "nodeName": "calcaneal_tendon_r",
+          "sourceNodeIndex": 15,
+          "side": "R"
+        },
+        {
+          "id": "tendons:calcaneal_tendon_l",
+          "nodeName": "calcaneal_tendon_l",
+          "sourceNodeIndex": 16,
+          "side": "L"
+        },
+        {
+          "id": "tendons:epicranial_aponeurosis_r",
+          "nodeName": "epicranial_aponeurosis_r",
+          "sourceNodeIndex": 17,
+          "side": "R"
+        },
+        {
+          "id": "tendons:epicranial_aponeurosis_l",
+          "nodeName": "epicranial_aponeurosis_l",
+          "sourceNodeIndex": 18,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_flexor_carpi_radialis_r",
+          "nodeName": "tendon_sheath_of_flexor_carpi_radialis_r",
+          "sourceNodeIndex": 19,
+          "side": "R"
+        },
+        {
+          "id": "tendons:common_flexor_tendon_sheath_r",
+          "nodeName": "common_flexor_tendon_sheath_r",
+          "sourceNodeIndex": 20,
+          "side": "R"
+        },
+        {
+          "id": "tendons:common_flexor_tendon_sheath_l",
+          "nodeName": "common_flexor_tendon_sheath_l",
+          "sourceNodeIndex": 21,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_flexor_carpi_radialis_l",
+          "nodeName": "tendon_sheath_of_flexor_carpi_radialis_l",
+          "sourceNodeIndex": 22,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_flexor_pollicis_longus_l",
+          "nodeName": "tendon_sheath_of_flexor_pollicis_longus_l",
+          "sourceNodeIndex": 23,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_flexor_pollicis_longus_r",
+          "nodeName": "tendon_sheath_of_flexor_pollicis_longus_r",
+          "sourceNodeIndex": 24,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_pollicis_longus_r",
+          "nodeName": "tendon_sheath_of_extensor_pollicis_longus_r",
+          "sourceNodeIndex": 25,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis_l",
+          "nodeName": "tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis_l",
+          "sourceNodeIndex": 26,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensors_carpi_radialis_l",
+          "nodeName": "tendon_sheath_of_extensors_carpi_radialis_l",
+          "sourceNodeIndex": 27,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_digitorum_and_extensor_indicis_r",
+          "nodeName": "tendon_sheath_of_extensor_digitorum_and_extensor_indicis_r",
+          "sourceNodeIndex": 28,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_digiti_minimi_manus_l",
+          "nodeName": "tendon_sheath_of_extensor_digiti_minimi_manus_l",
+          "sourceNodeIndex": 29,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_pollicis_longus_l",
+          "nodeName": "tendon_sheath_of_extensor_pollicis_longus_l",
+          "sourceNodeIndex": 30,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_digitorum_and_extensor_indicis_l",
+          "nodeName": "tendon_sheath_of_extensor_digitorum_and_extensor_indicis_l",
+          "sourceNodeIndex": 31,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_digiti_minimi_manus_r",
+          "nodeName": "tendon_sheath_of_extensor_digiti_minimi_manus_r",
+          "sourceNodeIndex": 32,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_carpi_ulnaris_l",
+          "nodeName": "tendon_sheath_of_extensor_carpi_ulnaris_l",
+          "sourceNodeIndex": 33,
+          "side": "L"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensor_carpi_ulnaris_r",
+          "nodeName": "tendon_sheath_of_extensor_carpi_ulnaris_r",
+          "sourceNodeIndex": 34,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis_r",
+          "nodeName": "tendon_sheath_abd_pollicis_longus_ext_pollicis_brevis_r",
+          "sourceNodeIndex": 35,
+          "side": "R"
+        },
+        {
+          "id": "tendons:tendon_sheath_of_extensors_carpi_radialis_r",
+          "nodeName": "tendon_sheath_of_extensors_carpi_radialis_r",
+          "sourceNodeIndex": 36,
+          "side": "R"
+        },
+        {
+          "id": "tendons:cruciform_part_of_fibrous_sheath_of_digit_of_hand_r",
+          "nodeName": "cruciform_part_of_fibrous_sheath_of_digit_of_hand_r",
+          "sourceNodeIndex": 37,
+          "side": "R"
+        },
+        {
+          "id": "tendons:synovial_sheaths_of_digits_of_hand_l",
+          "nodeName": "synovial_sheaths_of_digits_of_hand_l",
+          "sourceNodeIndex": 38,
+          "side": "L"
+        },
+        {
+          "id": "tendons:cruciform_part_of_fibrous_sheath_of_digit_of_hand_l",
+          "nodeName": "cruciform_part_of_fibrous_sheath_of_digit_of_hand_l",
+          "sourceNodeIndex": 39,
+          "side": "L"
+        },
+        {
+          "id": "tendons:synovial_sheaths_of_digits_of_hand_r",
+          "nodeName": "synovial_sheaths_of_digits_of_hand_r",
+          "sourceNodeIndex": 40,
+          "side": "R"
+        },
+        {
+          "id": "tendons:intertubercular_tendon_sheath_r",
+          "nodeName": "intertubercular_tendon_sheath_r",
+          "sourceNodeIndex": 41,
+          "side": "R"
+        },
+        {
+          "id": "tendons:intertubercular_tendon_sheath_l",
+          "nodeName": "intertubercular_tendon_sheath_l",
+          "sourceNodeIndex": 42,
+          "side": "L"
+        },
+        {
+          "id": "tendons:palmar_aponeurosis_r",
+          "nodeName": "palmar_aponeurosis_r",
+          "sourceNodeIndex": 43,
+          "side": "R"
+        },
+        {
+          "id": "tendons:palmar_aponeurosis_l",
+          "nodeName": "palmar_aponeurosis_l",
+          "sourceNodeIndex": 44,
+          "side": "L"
+        },
+        {
+          "id": "tendons:plantar_aponeurosis_l",
+          "nodeName": "plantar_aponeurosis_l",
+          "sourceNodeIndex": 45,
+          "side": "L"
+        },
+        {
+          "id": "tendons:plantar_aponeurosis_r",
+          "nodeName": "plantar_aponeurosis_r",
+          "sourceNodeIndex": 46,
+          "side": "R"
+        },
+        {
+          "id": "tendons:linea_alba",
+          "nodeName": "linea_alba",
+          "sourceNodeIndex": 47,
+          "side": "unspecified"
+        },
+        {
+          "id": "tendons:patellar_ligament_l",
+          "nodeName": "patellar_ligament_l",
+          "sourceNodeIndex": 48,
+          "side": "L"
+        },
+        {
+          "id": "tendons:patellar_ligament_r",
+          "nodeName": "patellar_ligament_r",
+          "sourceNodeIndex": 49,
+          "side": "R"
+        }
+      ]
+    },
+    {
+      "path": "supplemental-ligaments.glb",
+      "layer": "ligaments",
+      "sha256": "2609f9e8385f526d0b3bc6444340037f8fdf1aa2977fa647d16e27a3dc84a37b",
+      "byteLength": 69700,
+      "meshCount": 36,
+      "triangles": 1504,
+      "reviewStatus": "PROVISIONAL_SCHEMATIC",
+      "requiresMeshoptDecoder": false,
+      "nodes": [
+        {
+          "id": "supplemental:costoclavicular_ligament_l",
+          "nodeName": "costoclavicular_ligament_l",
+          "sourceObject": "Costoclavicular ligament.l",
+          "side": "L",
+          "region": "shoulder",
+          "targetEvidence": "A096",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "First costal cartilage present in baseline; close to clavicle and first costal cartilage on both sides.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:costoclavicular_ligament_r",
+          "nodeName": "costoclavicular_ligament_r",
+          "sourceObject": "Costoclavicular ligament.r",
+          "side": "R",
+          "region": "shoulder",
+          "targetEvidence": "A096",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "First costal cartilage present in baseline; close to clavicle and first costal cartilage on both sides.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:coracoacromial_ligament_l",
+          "nodeName": "coracoacromial_ligament_l",
+          "sourceObject": "Coraco-acromial ligament.l",
+          "side": "L",
+          "region": "shoulder",
+          "targetEvidence": "A106",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Near correct bone; two distinct scapular landmarks not independently verified.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:coracoacromial_ligament_r",
+          "nodeName": "coracoacromial_ligament_r",
+          "sourceObject": "Coraco-acromial ligament.r",
+          "side": "R",
+          "region": "shoulder",
+          "targetEvidence": "A106",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Near correct bone; two distinct scapular landmarks not independently verified.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:superior_transverse_scapular_ligament_l",
+          "nodeName": "superior_transverse_scapular_ligament_l",
+          "sourceObject": "Superior transverse scapular ligament.l",
+          "side": "L",
+          "region": "shoulder",
+          "targetEvidence": "A107",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Near correct bone; two distinct scapular landmarks not independently verified.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:superior_transverse_scapular_ligament_r",
+          "nodeName": "superior_transverse_scapular_ligament_r",
+          "sourceObject": "Superior transverse scapular ligament.r",
+          "side": "R",
+          "region": "shoulder",
+          "targetEvidence": "A107",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Near correct bone; two distinct scapular landmarks not independently verified.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:inferior_transverse_scapular_ligament_l",
+          "nodeName": "inferior_transverse_scapular_ligament_l",
+          "sourceObject": "Inferior transverse scapular ligament.l",
+          "side": "L",
+          "region": "shoulder",
+          "targetEvidence": "A108",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Near correct bone; two distinct scapular landmarks not independently verified.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:inferior_transverse_scapular_ligament_r",
+          "nodeName": "inferior_transverse_scapular_ligament_r",
+          "sourceObject": "Inferior transverse scapular ligament.r",
+          "side": "R",
+          "region": "shoulder",
+          "targetEvidence": "A108",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Near correct bone; two distinct scapular landmarks not independently verified.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:quadrate_ligament_l",
+          "nodeName": "quadrate_ligament_l",
+          "sourceObject": "Quadrate ligament.l",
+          "side": "L",
+          "region": "elbow",
+          "targetEvidence": "A134",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:quadrate_ligament_r",
+          "nodeName": "quadrate_ligament_r",
+          "sourceObject": "Quadrate ligament.r",
+          "side": "R",
+          "region": "elbow",
+          "targetEvidence": "A134",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:dorsal_radio_ulnar_ligament_l",
+          "nodeName": "dorsal_radio_ulnar_ligament_l",
+          "sourceObject": "Dorsal radio-ulnar ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A140",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:dorsal_radio_ulnar_ligament_r",
+          "nodeName": "dorsal_radio_ulnar_ligament_r",
+          "sourceObject": "Dorsal radio-ulnar ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A140",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:scapholunate_interosseous_ligament_l",
+          "nodeName": "scapholunate_interosseous_ligament_l",
+          "sourceObject": "Scapholunate interosseus ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A159",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:scapholunate_interosseous_ligament_r",
+          "nodeName": "scapholunate_interosseous_ligament_r",
+          "sourceObject": "Scapholunate interosseus ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A159",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:lunotriquetral_interosseous_ligament_l",
+          "nodeName": "lunotriquetral_interosseous_ligament_l",
+          "sourceObject": "Lunotriquetral interosseus ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A160",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:lunotriquetral_interosseous_ligament_r",
+          "nodeName": "lunotriquetral_interosseous_ligament_r",
+          "sourceObject": "Lunotriquetral interosseus ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A160",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:pisohamate_ligament_l",
+          "nodeName": "pisohamate_ligament_l",
+          "sourceObject": "Pisohamate ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A171",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:pisohamate_ligament_r",
+          "nodeName": "pisohamate_ligament_r",
+          "sourceObject": "Pisohamate ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A171",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:pisometacarpal_ligament_l",
+          "nodeName": "pisometacarpal_ligament_l",
+          "sourceObject": "Pisometacarpal ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A172",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:pisometacarpal_ligament_r",
+          "nodeName": "pisometacarpal_ligament_r",
+          "sourceObject": "Pisometacarpal ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A172",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:palmar_lunotriquetral_ligament_l",
+          "nodeName": "palmar_lunotriquetral_ligament_l",
+          "sourceObject": "Palmar lunotriquetral ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A160;A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:palmar_lunotriquetral_ligament_r",
+          "nodeName": "palmar_lunotriquetral_ligament_r",
+          "sourceObject": "Palmar lunotriquetral ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A160;A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:radiocapitate_ligament_l",
+          "nodeName": "radiocapitate_ligament_l",
+          "sourceObject": "Radiocapitate ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A154",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:radiocapitate_ligament_r",
+          "nodeName": "radiocapitate_ligament_r",
+          "sourceObject": "Radiocapitate ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A154",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:capitohamate_interosseous_ligament_l",
+          "nodeName": "capitohamate_interosseous_ligament_l",
+          "sourceObject": "Capitohamate interosseus ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A169",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:capitohamate_interosseous_ligament_r",
+          "nodeName": "capitohamate_interosseous_ligament_r",
+          "sourceObject": "Capitohamate interosseus ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A169",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:trapeziotrapezoidal_interosseous_ligament_l",
+          "nodeName": "trapeziotrapezoidal_interosseous_ligament_l",
+          "sourceObject": "Trapeziotrapezoidal interosseus ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A169",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:trapeziotrapezoidal_interosseous_ligament_r",
+          "nodeName": "trapeziotrapezoidal_interosseous_ligament_r",
+          "sourceObject": "Trapeziotrapezoidal interosseus ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A169",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:trapezoideocapitate_interosseous_ligament_l",
+          "nodeName": "trapezoideocapitate_interosseous_ligament_l",
+          "sourceObject": "Trapezoideocapitate interosseus ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A169",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:trapezoideocapitate_interosseous_ligament_r",
+          "nodeName": "trapezoideocapitate_interosseous_ligament_r",
+          "sourceObject": "Trapezoideocapitate interosseus ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A169",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:palmar_capitohamate_ligament_l",
+          "nodeName": "palmar_capitohamate_ligament_l",
+          "sourceObject": "Palmar capitohamate ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:palmar_capitohamate_ligament_r",
+          "nodeName": "palmar_capitohamate_ligament_r",
+          "sourceObject": "Palmar capitohamate ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:palmar_trapezoideocapitate_ligament_l",
+          "nodeName": "palmar_trapezoideocapitate_ligament_l",
+          "sourceObject": "Palmar trapezoideocapitate ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:palmar_trapezoideocapitate_ligament_r",
+          "nodeName": "palmar_trapezoideocapitate_ligament_r",
+          "sourceObject": "Palmar trapezoideocapitate ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 96
+        },
+        {
+          "id": "supplemental:triquetrohamate_ligament_l",
+          "nodeName": "triquetrohamate_ligament_l",
+          "sourceObject": "Triquetrohamate ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:triquetrohamate_ligament_r",
+          "nodeName": "triquetrohamate_ligament_r",
+          "sourceObject": "Triquetrohamate ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "PROVISIONAL_SCHEMATIC",
+          "reason": "Expected bone surface proximity screen passed; simplified shape, exact insertion footprint not validated.",
+          "triangles": 32
+        }
+      ]
+    }
+  ],
+  "heldAssets": [
+    {
+      "layer": "ligaments",
+      "sha256": "6ed6c0a8563464afa979c2789037f2fcfe70ef351fb41c39daf74ea3f21e39fc",
+      "byteLength": 111404,
+      "meshCount": 8,
+      "triangles": 4320,
+      "reviewStatus": "HOLD_NOT_RUNTIME",
+      "requiresMeshoptDecoder": false,
+      "nodes": [
+        {
+          "id": "supplemental:oblique_cord_l",
+          "nodeName": "oblique_cord_l",
+          "sourceObject": "Oblique cord.l",
+          "side": "L",
+          "region": "elbow",
+          "targetEvidence": "A136",
+          "reviewStatus": "HOLD",
+          "reason": "Both sides: closest sampled point is 0.685 mm from baseline ulna; exact insertion landmark not confirmed. Keep pair out of default prototype.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:oblique_cord_r",
+          "nodeName": "oblique_cord_r",
+          "sourceObject": "Oblique cord.r",
+          "side": "R",
+          "region": "elbow",
+          "targetEvidence": "A136",
+          "reviewStatus": "HOLD",
+          "reason": "Both sides: closest sampled point is 0.685 mm from baseline ulna; exact insertion landmark not confirmed. Keep pair out of default prototype.",
+          "triangles": 12
+        },
+        {
+          "id": "supplemental:flexor_retinaculum_of_wrist_l",
+          "nodeName": "flexor_retinaculum_of_wrist_l",
+          "sourceObject": "Flexor retinaculum of wrist.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A184",
+          "reviewStatus": "HOLD",
+          "reason": "Both sides: closest sampled points are 3.030\u20133.064 mm from hamate. Confirm hook-of-hamate attachment before use.",
+          "triangles": 2084
+        },
+        {
+          "id": "supplemental:flexor_retinaculum_of_wrist_r",
+          "nodeName": "flexor_retinaculum_of_wrist_r",
+          "sourceObject": "Flexor retinaculum of wrist.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A184",
+          "reviewStatus": "HOLD",
+          "reason": "Both sides: closest sampled points are 3.030\u20133.064 mm from hamate. Confirm hook-of-hamate attachment before use.",
+          "triangles": 2084
+        },
+        {
+          "id": "supplemental:scaphocapitate_ligament_l",
+          "nodeName": "scaphocapitate_ligament_l",
+          "sourceObject": "Scaphocapitate ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "HOLD",
+          "reason": "Potentially already represented in radiate carpal ligament: 63.1% left / 95.9% right candidate samples within 0.5 mm of existing group; no definitive duplicate claim. Keep group as primary and avoid superimposing a new independent mesh until segmented review.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:scaphocapitate_ligament_r",
+          "nodeName": "scaphocapitate_ligament_r",
+          "sourceObject": "Scaphocapitate ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A167",
+          "reviewStatus": "HOLD",
+          "reason": "Potentially already represented in radiate carpal ligament: 63.1% left / 95.9% right candidate samples within 0.5 mm of existing group; no definitive duplicate claim. Keep group as primary and avoid superimposing a new independent mesh until segmented review.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:ulnopisiform_ligament_l",
+          "nodeName": "ulnopisiform_ligament_l",
+          "sourceObject": "Ulnopisiform ligament.l",
+          "side": "L",
+          "region": "wrist",
+          "targetEvidence": "A156 extra component",
+          "reviewStatus": "HOLD",
+          "reason": "Left candidate minimum distance to ulna is 1.021 mm; terminology and true proximal attachment also require review. Hold both sides.",
+          "triangles": 32
+        },
+        {
+          "id": "supplemental:ulnopisiform_ligament_r",
+          "nodeName": "ulnopisiform_ligament_r",
+          "sourceObject": "Ulnopisiform ligament.r",
+          "side": "R",
+          "region": "wrist",
+          "targetEvidence": "A156 extra component",
+          "reviewStatus": "HOLD",
+          "reason": "Left candidate minimum distance to ulna is 1.021 mm; terminology and true proximal attachment also require review. Hold both sides.",
+          "triangles": 32
+        }
+      ],
+      "bundled": false
+    }
+  ],
+  "counts": {
+    "baselineMeshes": 757,
+    "supplementalMeshes": 36,
+    "runtimeMeshes": 793,
+    "heldMeshes": 8
+  },
+  "sourceBlendSha256": "663dc1e7237c1781daa9e12bb29b0642e0b0496391cc946664f4cb52578f2732"
+}

@@ -29,6 +29,10 @@ const Neurology = lazy(() =>
   import('./features/anatomy-lab/explorer/systems/neurology/Neurology')
 )
 
+const Arthrology = lazy(() =>
+  import('./features/anatomy-lab/explorer/systems/arthrology/Arthrology')
+)
+
 /* =========================================================
    SHARED PAGE LOADING STATE
 ========================================================= */
@@ -145,6 +149,11 @@ function App() {
             <Route
               path="/anatomy/explorer/neurology"
               element={<Neurology />}
+            />
+
+            <Route
+              path="/anatomy/explorer/arthrology"
+              element={<Arthrology />}
             />
 
           </Routes>

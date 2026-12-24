@@ -162,9 +162,9 @@ const anatomySystems = [
 
     route: '/anatomy/explorer/arthrology',
 
-    status: 'Planned',
+    status: 'In development',
 
-    workspaceAvailable: false,
+    workspaceAvailable: true,
   },
 
   {
