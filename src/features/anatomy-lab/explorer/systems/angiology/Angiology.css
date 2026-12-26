@@ -256,3 +256,26 @@
  .ang-page.ang-layout-full{grid-template-rows:minmax(0,1fr);}.ang-header-tools .ang-header-btn{flex:0 0 39px;width:39px}
 }
 @media(prefers-reduced-motion:reduce){.ang-spinner{animation:none}}
+
+/* Mobile viewport correction: keep the workspace inside the visible browser area. */
+@media (max-width:1000px), (max-width:1199px) and (max-height:500px) {
+ .ang-page {position:fixed;inset:0;z-index:1000;width:100%;height:100vh;height:100dvh;max-height:100dvh;min-height:0;grid-template-rows:auto auto minmax(0,1fr) auto;overscroll-behavior:none;}
+ .ang-page .ang-workspace {height:100%;min-height:0;}
+ .ang-page .ang-viewer {height:100%;min-height:0;}
+ .ang-page .ang-model-area {display:flex;flex:1 1 0;min-height:0;}
+ .ang-page .ang-model-stage {height:auto;flex:1 1 0;min-height:0;}
+ .ang-page .ang-mobile-nav {align-self:stretch;min-height:0;}
+ .ang-page .ang-mobile-nav button {font-size:11px;padding:4px;min-height:48px;}
+ .ang-page .ang-mobile-tool,.ang-page .ang-color-trigger {font-size:12px;gap:4px;padding:5px 8px;min-height:44px;right:6px;}
+ .ang-page .ang-color-trigger .ang-swatch {width:9px;height:9px;}
+ .ang-page .ang-mobile-actions button {font-size:12px;padding:5px 8px;}
+ .ang-page .ang-region-bar select {font-size:13px;width:100%;}
+ .ang-page .ang-region-bar {grid-template-columns:minmax(0,1fr) minmax(62px,auto) 44px;}
+ .ang-page .ang-viewer-head {flex-shrink:0;}
+ .ang-page.ang-layout-full {grid-template-rows:minmax(0,1fr);}
+}
+@media (max-width:1199px) and (max-height:500px) {
+ .ang-page .ang-mobile-nav button {min-height:40px;}
+ .ang-page .ang-region-bar {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(62px,auto) 44px;}
+ .ang-page .ang-region-bar .ang-dataset {grid-column:auto;}
+}
