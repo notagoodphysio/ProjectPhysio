@@ -1,0 +1,221 @@
+{
+  "$schema": "https://cdn.humanatlas.io/digital-objects/schema/asct-b-metadata/latest/assets/schema.json",
+  "@context": "https://cdn.humanatlas.io/digital-objects/schema/asct-b-metadata/latest/assets/schema.context.jsonld",
+  "@type": "Container",
+  "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11",
+  "title": "blood-vasculature (v1.11) graph data",
+  "description": "The graph representation of the Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) table for Blood Vasculature dataset.",
+  "version": "v1.11",
+  "creators": [
+    {
+      "id": "https://github.com/hubmapconsortium/hra-do-processor",
+      "label": "HRA Digital Object Processor",
+      "conforms_to": "SoftwareApplication",
+      "name": "HRA Digital Object Processor",
+      "version": "0.10.0",
+      "target_product": {
+        "code_repository": "https://github.com/hubmapconsortium/hra-do-processor",
+        "see_also": "https://github.com/hubmapconsortium/hra-do-processor/commit/a8599de5e1a7b8b3662352c6233864f6d9f925db"
+      },
+      "type_of": [
+        "schema:SoftwareApplication"
+      ]
+    }
+  ],
+  "creation_date": "2026-12-10",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "distributions": [
+    {
+      "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#json",
+      "label": "Graph data distribution blood-vasculature (v1.11) in JSON format",
+      "title": "Graph data distribution blood-vasculature (v1.11) in JSON format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/blood-vasculature/v1.11/graph.json",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#json",
+      "mediaType": "application/json"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#turtle",
+      "label": "Graph data distribution blood-vasculature (v1.11) in Turtle format",
+      "title": "Graph data distribution blood-vasculature (v1.11) in Turtle format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/blood-vasculature/v1.11/graph.ttl",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#turtle",
+      "mediaType": "text/turtle"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#jsonld",
+      "label": "Graph data distribution blood-vasculature (v1.11) in JSON-LD format",
+      "title": "Graph data distribution blood-vasculature (v1.11) in JSON-LD format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/blood-vasculature/v1.11/graph.jsonld",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#jsonld",
+      "mediaType": "application/ld+json"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#rdfxml",
+      "label": "Graph data distribution blood-vasculature (v1.11) in RDF/XML format",
+      "title": "Graph data distribution blood-vasculature (v1.11) in RDF/XML format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/blood-vasculature/v1.11/graph.xml",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#rdfxml",
+      "mediaType": "application/rdf+xml"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#ntriples",
+      "label": "Graph data distribution blood-vasculature (v1.11) in N-Triples format",
+      "title": "Graph data distribution blood-vasculature (v1.11) in N-Triples format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/blood-vasculature/v1.11/graph.nt",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#ntriples",
+      "mediaType": "application/n-triples"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#nquads",
+      "label": "Graph data distribution blood-vasculature (v1.11) in N-Quads format",
+      "title": "Graph data distribution blood-vasculature (v1.11) in N-Quads format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/blood-vasculature/v1.11/graph.nq",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#nquads",
+      "mediaType": "application/n-quads"
+    }
+  ],
+  "label": "blood-vasculature (v1.11) graph data",
+  "name": "blood-vasculature",
+  "type": "asct-b",
+  "publisher": "HuBMAP",
+  "see_also": "https://purl.humanatlas.io/asct-b/blood-vasculature/v1.11",
+  "was_derived_from": {
+    "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#raw-data",
+    "label": "Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) table for Blood Vasculature",
+    "title": "Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) table for Blood Vasculature",
+    "description": "Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) tables (https://humanatlas.io/asctb-tables) aim to capture\nanatomical human body parts, the typology of cells, and biomarkers used to identify cell types. The tables are\nauthored and reviewed by an international team of experts. A description of this Blood Vasculature ASCT+B table can be\nfound in \"Anatomical Structures, Cell Types, and Biomarkers of the Healthy Human Blood Vasculature\" by Boppana et al.\n2023. The database and code used to generate the more simplified view of the Blood Vasculature in these ASCT+B tables\nmay be found here :\n(https://github.com/hubmapconsortium/hra-vccf).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \n\n**Bibliography:**                                                                                                                                          \n\n* Boppana, Avinash, Sujin Lee, Rajeev Malhotra, Marc Halushka, Katherine S. Gustilo, Ellen M. Quardokus, Bruce W. Herr II, Katy Börner, and Griffin M. Weber. 2023. “Anatomical Structures, Cell Types, and Biomarkers of the Healthy Human Blood Vasculature.” *Scientific Data* 10 (1): 452. https://doi.org/10.1038/s41597-023-02018-0.                                                                                                                                                                                                                                                                                                                                                                                         \n* Börner, Katy, Sarah A. Teichmann, Ellen M. Quardokus, James C. Gee, Kristen Browne, David Osumi-Sutherland, Bruce W. Herr II, et al. 2021. “Anatomical Structures, Cell Types and Biomarkers of the Human Reference Atlas.” *Nature Cell Biology* 23 (11): 1117–28. https://doi.org/10.1038/s41556-021-00788-6.",
+    "creators": [
+      {
+        "id": "https://orcid.org/0000-0002-2597-881X",
+        "label": "Griffin Weber",
+        "conforms_to": "Person",
+        "fullName": "Griffin Weber",
+        "firstName": "Griffin",
+        "lastName": "Weber",
+        "orcid": "0000-0002-2597-881X",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0002-6692-6880",
+        "label": "Sujin Lee",
+        "conforms_to": "Person",
+        "fullName": "Sujin Lee",
+        "firstName": "Sujin",
+        "lastName": "Lee",
+        "orcid": "0000-0002-6692-6880",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0003-0120-4630",
+        "label": "Rajeev Malhotra",
+        "conforms_to": "Person",
+        "fullName": "Rajeev Malhotra",
+        "firstName": "Rajeev",
+        "lastName": "Malhotra",
+        "orcid": "0000-0003-0120-4630",
+        "type_of": [
+          "schema:Person"
+        ]
+      }
+    ],
+    "reviewers": [
+      {
+        "id": "https://orcid.org/0000-0002-7112-7389",
+        "label": "Marc Halushka",
+        "conforms_to": "Person",
+        "fullName": "Marc Halushka",
+        "firstName": "Marc",
+        "lastName": "Halushka",
+        "orcid": "0000-0002-7112-7389",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0003-0834-8274",
+        "label": "Avinash Boppana",
+        "conforms_to": "Person",
+        "fullName": "Avinash Boppana",
+        "firstName": "Avinash",
+        "lastName": "Boppana",
+        "orcid": "0000-0003-0834-8274",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0002-5574-4272",
+        "label": "Katherine S Gustilo",
+        "conforms_to": "Person",
+        "fullName": "Katherine S Gustilo",
+        "firstName": "Katherine",
+        "lastName": "Gustilo",
+        "orcid": "0000-0002-5574-4272",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0002-2999-0103",
+        "label": "Jie Zheng",
+        "conforms_to": "Person",
+        "fullName": "Jie Zheng",
+        "firstName": "Jie",
+        "lastName": "Zheng",
+        "orcid": "0000-0002-2999-0103",
+        "type_of": [
+          "schema:Person"
+        ]
+      }
+    ],
+    "creation_date": "2026-12-15",
+    "license": "Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))",
+    "publisher": "HuBMAP",
+    "references": [
+      "https://doi.org/10.1038/s41597-023-02018-0",
+      "https://doi.org/10.1038/s41556-021-00788-6"
+    ],
+    "citation": "Weber, Griffin, Sujin Lee, and Rajeev Malhotra. 2026. \"HuBMAP ASCT+B Tables. Blood Vasculature v1.11.\" https://doi.org/10.48539/HBM837.SFMZ.439. Accessed December 15, 2026.",
+    "citationOverall": "Quardokus, Ellen,\tBruce W. Herr II,\tLisel Record,\tand Katy Börner.\t 2026.\t\"HuBMAP ASCT+B Tables.\"\t https://humanatlas.io/asctb-tables.\tAccessed December 15, 2026.",
+    "funders": [
+      {
+        "funder": "National Institutes of Health",
+        "awardNumber": "OT2OD033756"
+      },
+      {
+        "funder": "National Institutes of Health",
+        "awardNumber": "OT2OD026671"
+      }
+    ],
+    "doi": "https://doi.org/10.48539/HBM837.SFMZ.439",
+    "hubmapId": "HBM837.SFMZ.439",
+    "project_leads": [
+      {
+        "id": "https://orcid.org/0000-0002-3321-6137",
+        "label": "Katy Börner",
+        "conforms_to": "Person",
+        "fullName": "Katy Börner",
+        "firstName": "Katy",
+        "lastName": "Börner",
+        "orcid": "0000-0002-3321-6137",
+        "type_of": [
+          "schema:Person"
+        ]
+      }
+    ],
+    "distributions": [
+      {
+        "id": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#asct-b-vh-blood-vasculature.csv",
+        "label": "Raw data distribution 'asct-b-vh-blood-vasculature.csv' file",
+        "title": "Raw data distribution 'asct-b-vh-blood-vasculature.csv' file",
+        "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/blood-vasculature/v1.11/assets/asct-b-vh-blood-vasculature.csv",
+        "accessUrl": "https://lod.humanatlas.io/asct-b/blood-vasculature/v1.11#asct-b-vh-blood-vasculature.csv",
+        "mediaType": "text/csv"
+      }
+    ]
+  }
+}

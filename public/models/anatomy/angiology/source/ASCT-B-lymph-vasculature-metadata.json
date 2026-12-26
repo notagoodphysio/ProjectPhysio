@@ -1,0 +1,243 @@
+{
+  "$schema": "https://cdn.humanatlas.io/digital-objects/schema/asct-b-metadata/latest/assets/schema.json",
+  "@context": "https://cdn.humanatlas.io/digital-objects/schema/asct-b-metadata/latest/assets/schema.context.jsonld",
+  "@type": "Container",
+  "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6",
+  "title": "lymph-vasculature (v1.6) graph data",
+  "description": "The graph representation of the Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) table for Lymph Vasculature dataset.",
+  "version": "v1.6",
+  "creators": [
+    {
+      "id": "https://github.com/hubmapconsortium/hra-do-processor",
+      "label": "HRA Digital Object Processor",
+      "conforms_to": "SoftwareApplication",
+      "name": "HRA Digital Object Processor",
+      "version": "0.10.0",
+      "target_product": {
+        "code_repository": "https://github.com/hubmapconsortium/hra-do-processor",
+        "see_also": "https://github.com/hubmapconsortium/hra-do-processor/commit/a8599de5e1a7b8b3662352c6233864f6d9f925db"
+      },
+      "type_of": [
+        "schema:SoftwareApplication"
+      ]
+    }
+  ],
+  "creation_date": "2026-12-10",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "distributions": [
+    {
+      "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#json",
+      "label": "Graph data distribution lymph-vasculature (v1.6) in JSON format",
+      "title": "Graph data distribution lymph-vasculature (v1.6) in JSON format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/lymph-vasculature/v1.6/graph.json",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#json",
+      "mediaType": "application/json"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#turtle",
+      "label": "Graph data distribution lymph-vasculature (v1.6) in Turtle format",
+      "title": "Graph data distribution lymph-vasculature (v1.6) in Turtle format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/lymph-vasculature/v1.6/graph.ttl",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#turtle",
+      "mediaType": "text/turtle"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#jsonld",
+      "label": "Graph data distribution lymph-vasculature (v1.6) in JSON-LD format",
+      "title": "Graph data distribution lymph-vasculature (v1.6) in JSON-LD format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/lymph-vasculature/v1.6/graph.jsonld",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#jsonld",
+      "mediaType": "application/ld+json"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#rdfxml",
+      "label": "Graph data distribution lymph-vasculature (v1.6) in RDF/XML format",
+      "title": "Graph data distribution lymph-vasculature (v1.6) in RDF/XML format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/lymph-vasculature/v1.6/graph.xml",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#rdfxml",
+      "mediaType": "application/rdf+xml"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#ntriples",
+      "label": "Graph data distribution lymph-vasculature (v1.6) in N-Triples format",
+      "title": "Graph data distribution lymph-vasculature (v1.6) in N-Triples format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/lymph-vasculature/v1.6/graph.nt",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#ntriples",
+      "mediaType": "application/n-triples"
+    },
+    {
+      "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#nquads",
+      "label": "Graph data distribution lymph-vasculature (v1.6) in N-Quads format",
+      "title": "Graph data distribution lymph-vasculature (v1.6) in N-Quads format",
+      "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/lymph-vasculature/v1.6/graph.nq",
+      "accessUrl": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#nquads",
+      "mediaType": "application/n-quads"
+    }
+  ],
+  "label": "lymph-vasculature (v1.6) graph data",
+  "name": "lymph-vasculature",
+  "type": "asct-b",
+  "publisher": "HuBMAP",
+  "see_also": "https://purl.humanatlas.io/asct-b/lymph-vasculature/v1.6",
+  "was_derived_from": {
+    "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#raw-data",
+    "label": "Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) table for Lymph Vasculature",
+    "title": "Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) table for Lymph Vasculature",
+    "description": "Anatomical Structures, Cell Types, plus Biomarkers (ASCT+B) tables (https://humanatlas.io/asctb-tables) aim to capture\nthe nested lymph-vasculature structure of anatomical human body parts, the typology of cells, and biomarkers used to\nidentify cell types. The tables are authored and reviewed by an international team of experts. The lymph vasculature\ntable focuses on major central lymphatic structures. The primary source is *Rouvière H. Anatomie des Lymphatiques de\nl'Homme. Masson et Cie: Paris, 1932*. This release extends lymphatic structures of the arm and hand. Currently,\n“lymphatic endothelial cell” and “FLT4 (VEGFR-3)” are the only cell types and biomarkers included in the table.",
+    "creators": [
+      {
+        "id": "https://orcid.org/0000-0002-6300-1647",
+        "label": "Dhruv Singhal",
+        "conforms_to": "Person",
+        "fullName": "Dhruv Singhal",
+        "firstName": "Dhruv",
+        "lastName": "Singhal",
+        "orcid": "0000-0002-6300-1647",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0003-1361-7109",
+        "label": "Maxim Itkin",
+        "conforms_to": "Person",
+        "fullName": "Maxim Itkin",
+        "firstName": "Maxim",
+        "lastName": "Itkin",
+        "orcid": "0000-0003-1361-7109",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0003-0834-8274",
+        "label": "Avinash Boppana",
+        "conforms_to": "Person",
+        "fullName": "Avinash Boppana",
+        "firstName": "Avinash",
+        "lastName": "Boppana",
+        "orcid": "0000-0003-0834-8274",
+        "type_of": [
+          "schema:Person"
+        ]
+      }
+    ],
+    "reviewers": [
+      {
+        "id": "https://orcid.org/0000-0001-7369-0602",
+        "label": "Robin Wang",
+        "conforms_to": "Person",
+        "fullName": "Robin Wang",
+        "firstName": "Robin",
+        "lastName": "Wang",
+        "orcid": "0000-0001-7369-0602",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0001-6682-4246",
+        "label": "Valeria Bustos",
+        "conforms_to": "Person",
+        "fullName": "Valeria Bustos",
+        "firstName": "Valeria",
+        "lastName": "Bustos",
+        "orcid": "0000-0001-6682-4246",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0002-2597-881X",
+        "label": "Griffin Weber",
+        "conforms_to": "Person",
+        "fullName": "Griffin Weber",
+        "firstName": "Griffin",
+        "lastName": "Weber",
+        "orcid": "0000-0002-2597-881X",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0001-7655-4833",
+        "label": "Ellen Quardokus",
+        "conforms_to": "Person",
+        "fullName": "Ellen Quardokus",
+        "firstName": "Ellen",
+        "lastName": "Quardokus",
+        "orcid": "0000-0001-7655-4833",
+        "type_of": [
+          "schema:Person"
+        ]
+      },
+      {
+        "id": "https://orcid.org/0000-0002-2999-0103",
+        "label": "Jie Zheng",
+        "conforms_to": "Person",
+        "fullName": "Jie Zheng",
+        "firstName": "Jie",
+        "lastName": "Zheng",
+        "orcid": "0000-0002-2999-0103",
+        "type_of": [
+          "schema:Person"
+        ]
+      }
+    ],
+    "creation_date": "2026-12-15",
+    "license": "Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))",
+    "publisher": "HuBMAP",
+    "citation": "Singhal, Dhruv, Maxim Itkin, and Avinash Boppana. 2026. \"HuBMAP ASCT+B Tables. Lymph Vasculature v1.6.\" https://doi.org/10.48539/HBM456.NQPQ.293. Accessed December 15, 2026.",
+    "citationOverall": "Quardokus, Ellen,\tBruce W. Herr II,\tLisel Record,\tand Katy Börner.\t 2026.\t\"HuBMAP ASCT+B Tables.\"\t https://humanatlas.io/asctb-tables.\tAccessed December 15, 2026.",
+    "funders": [
+      {
+        "funder": "National Institutes of Health",
+        "awardNumber": "OT2OD033756"
+      },
+      {
+        "funder": "National Institutes of Health",
+        "awardNumber": "OT2OD026671"
+      }
+    ],
+    "doi": "https://doi.org/10.48539/HBM456.NQPQ.293",
+    "hubmapId": "HBM456.NQPQ.293",
+    "project_leads": [
+      {
+        "id": "https://orcid.org/0000-0002-3321-6137",
+        "label": "Katy Börner",
+        "conforms_to": "Person",
+        "fullName": "Katy Börner",
+        "firstName": "Katy",
+        "lastName": "Börner",
+        "orcid": "0000-0002-3321-6137",
+        "type_of": [
+          "schema:Person"
+        ]
+      }
+    ],
+    "externalReviewers": [
+      {
+        "id": "https://orcid.org/0000-0002-6830-2043",
+        "label": "René Hägerling",
+        "conforms_to": "Person",
+        "fullName": "René Hägerling",
+        "firstName": "René",
+        "lastName": "Hägerling",
+        "orcid": "0000-0002-6830-2043",
+        "type_of": [
+          "schema:Person"
+        ]
+      }
+    ],
+    "distributions": [
+      {
+        "id": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#asct-b-vh-lymph-vasculature.csv",
+        "label": "Raw data distribution 'asct-b-vh-lymph-vasculature.csv' file",
+        "title": "Raw data distribution 'asct-b-vh-lymph-vasculature.csv' file",
+        "downloadUrl": "https://cdn.humanatlas.io/digital-objects/asct-b/lymph-vasculature/v1.6/assets/asct-b-vh-lymph-vasculature.csv",
+        "accessUrl": "https://lod.humanatlas.io/asct-b/lymph-vasculature/v1.6#asct-b-vh-lymph-vasculature.csv",
+        "mediaType": "text/csv"
+      }
+    ]
+  }
+}

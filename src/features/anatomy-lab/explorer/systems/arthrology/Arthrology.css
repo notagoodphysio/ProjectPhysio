@@ -186,3 +186,41 @@
 @media(max-width:370px){.arth-header-tools .arth-header-btn{width:34px;flex-basis:34px}.arth-header{gap:5px;padding:5px}.arth-mobile-nav button{font-size:10px}.arth-layer-trigger{gap:3px}.arth-region-bar{gap:4px}}
 @media(max-width:1199px) and (max-height:500px){.arth-header{padding:3px 7px}.arth-brand span{display:none}.arth-brand h1{font-size:21px}.arth-header-btn{height:34px;width:34px;flex-basis:34px}.arth-region-bar{padding:3px 6px}.arth-region-bar select,.arth-layer-trigger{min-height:36px}.arth-mobile-nav button{flex-direction:row;min-height:44px}.arth-viewer-head{padding:4px 8px}.arth-viewer-head h2{font-size:17px}.arth-viewer-head span,.arth-viewer-head p{display:none}}
 @media(prefers-reduced-motion:reduce){.arth-spinner{animation:none}}
+
+/* Arthrology V2 · Academic and imaging panels */
+.arth-mode-nav{overflow-x:auto;scrollbar-width:thin}
+.arth-mode-nav button{flex:0 0 auto;white-space:nowrap}
+.arth-academic{min-width:0}
+.arth-academic h4{margin-top:1.1rem;margin-bottom:.5rem;color:#49345f}
+.arth-academic .arth-field{min-width:0}
+.arth-academic .arth-field strong{color:#49345f}
+.arth-academic .arth-field select{max-width:100%;min-width:0}
+.arth-academic-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.arth-academic-actions>button{flex:1 1 120px}
+.arth-atlas-results{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid #ddd5e5;border-radius:12px;background:#fff;margin:8px 0 18px}
+.arth-atlas-results button{display:flex;text-align:left;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #eee8f2;min-height:46px;background:transparent;color:#49345f}
+.arth-atlas-results button:last-child{border-bottom:0}
+.arth-atlas-results button[aria-pressed=true]{background:#eee6f5;box-shadow:inset 3px 0 #70518d}
+.arth-atlas-results strong{font-size:.86rem;line-height:1.35}
+.arth-atlas-results small{font-size:.71rem;color:#6e627b}
+.arth-link-button{display:flex!important;align-items:center;justify-content:space-between;width:100%;padding:.55rem 0;color:#70518d;background:transparent;text-align:left;border:0;gap:8px}
+.arth-acad-list{padding-left:1.2rem;margin:.5rem 0 1rem;font-size:.92rem;color:#493b50}
+.arth-acad-list li{margin:.38rem 0;line-height:1.5}
+.arth-test{border:1px solid #ded5e4;background:#fff;border-radius:10px;padding:12px;margin:8px 0}
+.arth-test summary{cursor:pointer;font-weight:650;color:#49345f}
+.arth-test p{font-size:.85rem;margin:8px 0;color:#5c5264}
+.arth-rom-table{width:100%;border-collapse:collapse;font-size:.81rem;background:white;border:1px solid #e1d9e5}
+.arth-rom-table th,.arth-rom-table td{text-align:left;border-bottom:1px solid #e1d9e5;padding:8px;overflow-wrap:anywhere}
+.arth-rom-table th{background:#ede7f3;color:#49345f}
+.arth-image-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0}
+.arth-image-tabs button{min-width:0;min-height:40px;padding:6px 2px;border:1px solid #ddd4e2;background:white;border-radius:8px;font-size:.73rem!important;color:#49345f}
+.arth-image-tabs button[aria-pressed=true]{background:#70518d;border-color:#70518d;color:#fff}
+.arth-imaging-figure{margin:12px 0 16px;border:1px solid #d9d0e1;border-radius:12px;overflow:hidden;background:#fff}
+.arth-imaging-figure figcaption{display:grid;gap:4px;padding:12px;color:#49345f}
+.arth-imaging-figure figcaption small{font-size:.78rem;line-height:1.4;color:#655c6b}
+.arth-imaging-figure>a{display:flex;justify-content:center;align-items:center;background:#19151e;min-height:100px}
+.arth-imaging-figure img{width:100%;height:auto;max-height:450px;object-fit:contain;display:block}
+.arth-imaging-figure .arth-refs{margin:8px;border:0}
+.arth-imaging-figure .arth-refs p{overflow-wrap:anywhere;font-size:.78rem}
+.arth-page .arth-refs a{overflow-wrap:anywhere}
+@media(max-width:1000px){.arth-academic .arth-atlas-results{max-height:190px}.arth-academic .arth-image-tabs button{font-size:.81rem!important;min-height:44px}}

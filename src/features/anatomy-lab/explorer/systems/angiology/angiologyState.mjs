@@ -1,0 +1,14 @@
+export const categories=[['artery','Arteries','#e55c62'],['vein','Veins','#5aa2ef'],['lymph','Lymphatic structures','#77cf88'],['heart','Heart','#c77fa8'],['other','Other source structures','#d3b591']]
+export const datasets=[['z','Regional full body · Z-Anatomy'],['hra-male-vessels','HRA · male vasculature'],['hra-female-vessels','HRA · female vasculature'],['hra-male-heart','HRA · male heart'],['hra-female-heart','HRA · female heart'],['bp3d','BodyParts3D · vascular detail']]
+export const regions=[['all','Full body'],['head','Head & neck'],['heart','Heart & coronary'],['spine','Spine & vertebral'],['thorax','Thorax & pulmonary'],['abdomen','Abdomen'],['pelvis','Pelvis'],['upper','Upper limb'],['lower','Lower limb'],['other','Other source labels']]
+export const catFor=id=>categories.find(t=>t[0]===id)||categories[4]
+export const titleFor=(id,arr)=>arr.find(t=>t[0]===id)?.[1]||id
+export const normalize=n=>String(n||'').toLowerCase().replace(/[._][lr](?:\.\d+)?$/,'').replace(/\b(left|right)\b/g,'').replace(/\barteries\b/g,'artery').replace(/\bveins\b/g,'vein').replace(/\bnodes\b/g,'node').replace(/[()]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+export function scopeRows(records,{dataset,region,side}){return records.filter(r=>r.dataset===dataset&&(region==='all'||r.region===region)&&(side==='both'||r.side===side||r.side==='U'))}
+export function visibleRows(records,{dataset,region,side,layers,hidden,isolate}){return scopeRows(records,{dataset,region,side}).filter(r=>layers.includes(r.category)&&!hidden.has(r.id)&&(!isolate||r.id===isolate))}
+export function matches(r,q){const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);const hay=[r.name,r.sourceName,r.ontology,r.category,...(r.aliases||[])].join(' ').toLowerCase();return words.every(w=>hay.includes(w))}
+export const explicitSide=n=>/\bleft\b/i.test(n)&&!/\bright\b/i.test(n)?'L':/\bright\b/i.test(n)&&!/\bleft\b/i.test(n)?'R':'U'
+export function exactName(row,name){const wanted=explicitSide(name);return normalize(row.name)===normalize(name)&&(wanted==='U'||row.side===wanted||explicitSide(row.name)===wanted)}
+export function academicMatch(row,entries){if(!row)return null;return entries.find(e=>e.names.some(v=>exactName(row,v)))||null}
+export function imagingMatch(row,images,modality){if(!row)return [];return images.filter(e=>e.modality===modality&&e.names.some(v=>exactName(row,v)))}
+export function quizQuestion(rows,random=Math.random){const distinct=[...new Map(rows.map(r=>[r.name,r])).values()];if(distinct.length<4)return null;const target=distinct[Math.floor(random()*distinct.length)];const others=distinct.filter(r=>r.id!==target.id);const choices=[target];while(choices.length<4){const ix=Math.floor(random()*others.length);choices.push(others.splice(ix,1)[0])}for(let i=choices.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}return {target:target.id,choices:choices.map(r=>({id:r.id,name:r.name}))}}

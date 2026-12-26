@@ -1,0 +1,345 @@
+[
+  {
+    "id": "us-carotid",
+    "modality": "Ultrasound",
+    "title": "Carotid Doppler ultrasound",
+    "context": "NIH teaching composite with color Doppler and spectral trace; diagram included.",
+    "region": "head",
+    "names": [
+      "carotid artery",
+      "common carotid artery"
+    ],
+    "file": "us-carotid.jpg",
+    "authors": "National Heart Lung and Blood Insitute (NIH)",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Carotid_ultrasound.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Carotid_ultrasound.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "eeb442d1ce2c08d626b0f1e6bbd91bb48dec2bc3db0d7acf86c69a1027611d89"
+  },
+  {
+    "id": "us-cca",
+    "modality": "Ultrasound",
+    "title": "Right common carotid artery with and without Doppler",
+    "context": "Right common carotid color-flow comparison.",
+    "region": "head",
+    "names": [
+      "right common carotid artery"
+    ],
+    "file": "us-cca.jpg",
+    "authors": "Cerevisae",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Right_common_carotid_artery_without_and_with_doppler_flow.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Right_common_carotid_artery_without_and_with_doppler_flow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "de90cb8a3b6ef1855ccd3c484e5111918ab6db38e9e9e5ce12754ba7e6cb5a06"
+  },
+  {
+    "id": "us-femoral",
+    "modality": "Ultrasound",
+    "title": "Femoral vein thrombosis",
+    "context": "Pathology: right femoral vein with absent color flow; neighboring artery and deep vein.",
+    "region": "lower",
+    "names": [
+      "right femoral vein"
+    ],
+    "file": "us-femoral.jpg",
+    "authors": "Mikael H\u00e4ggstr\u00f6m, M.D. Author info - Reusing images- Conflicts of interest:\u00a0 None\nMikael H\u00e4ggstr\u00f6m, M.D.Consent note: Written informed consent was obtained from the individual, including online publication.",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_deep_vein_thrombosis_of_the_femoral_vein.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Ultrasonography_of_deep_vein_thrombosis_of_the_femoral_vein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "6afba9c8fe523469327f314cfb8b5cece2be3d2dc214aa41fc48f2f78d05fd76"
+  },
+  {
+    "id": "us-cfv",
+    "modality": "Ultrasound",
+    "title": "Common femoral vein thrombosis",
+    "context": "Pathology: left common femoral vein clot.",
+    "region": "lower",
+    "names": [
+      "left common femoral vein"
+    ],
+    "file": "us-cfv.png",
+    "authors": "James Heilman, MD",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DVTUS.PNG",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/DVTUS.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "0ec9875b4f294e3ac1c4af535e1e7f862fcba98f31c7551376417281b5a3dc3e"
+  },
+  {
+    "id": "us-renal",
+    "modality": "Ultrasound",
+    "title": "Renal artery stenosis",
+    "context": "Pathology: power Doppler sonogram, original Figure 2. DOI: 10.1186/1476-7120-2-1. DOI: 10.1186/1476-7120-2-1. DOI: 10.1186/1476-7120-2-1.",
+    "region": "abdomen",
+    "names": [
+      "renal artery"
+    ],
+    "file": "us-renal.jpg",
+    "authors": "Agatino Manganaro, Giuseppe And\u00f2, Antonino Salvo, Andrea Consolo, Frank Coppolino and Domenico Giannino (2004); Commons upload: \u0130nfoCan",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:RA_stenoz_doppler.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/RA_stenoz_doppler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "247e3371c75bc044b75221735c7bf5e3bd0e2b1c303291e8b98ed23c8ec398db"
+  },
+  {
+    "id": "us-axilla",
+    "modality": "Ultrasound",
+    "title": "Normal axillary lymph node",
+    "context": "Example of normal axillary nodal architecture; precise nodal subgroup not specified.",
+    "region": "upper",
+    "names": [
+      "axillary nodes",
+      "axillary lymph node"
+    ],
+    "file": "us-axilla.jpg",
+    "authors": "Vandana Dialani, D F James, Priscilla Slanetz",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_normal_lymph_node.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Ultrasonography_of_a_normal_lymph_node.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "e3e3e9d20f7a346750c5be207dd1aeb7d317fcafea52ec7f1f327921f18b0be6"
+  },
+  {
+    "id": "us-axillary-abnormal",
+    "modality": "Ultrasound",
+    "title": "Abnormal axillary lymph node",
+    "context": "Pathology example: suspicious node, not diagnostic in isolation.",
+    "region": "upper",
+    "names": [
+      "axillary nodes",
+      "axillary lymph node"
+    ],
+    "file": "us-axillary-abnormal.jpg",
+    "authors": "Vandana Dialani, D F James, Priscilla Slanetz",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_suspected_malignant_lymph_node.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Ultrasonography_of_a_suspected_malignant_lymph_node.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "855ec3608ca2ba4cece6a5dc7e5ca623df1c33716b9e0ccf7f5e3d9af7ae3e00"
+  },
+  {
+    "id": "us-inguinal",
+    "modality": "Ultrasound",
+    "title": "Left inguinal lymph node",
+    "context": "Left inguinal node; exact subgroup unspecified.",
+    "region": "lower",
+    "names": [
+      "left inguinal nodes",
+      "left inguinal lymph node"
+    ],
+    "file": "us-inguinal.jpg",
+    "authors": "Cerevisae",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ultrasound_showing_left_inguinal_lymph_node.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Ultrasound_showing_left_inguinal_lymph_node.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "229b9d9f159f4f56c7845dc1237562447e6b5a3e0c20f506d0e2d1cffa9b398b"
+  },
+  {
+    "id": "us-mesenteric",
+    "modality": "Ultrasound",
+    "title": "Mesenteric lymph nodes",
+    "context": "Mesenteric lymph node sonogram.",
+    "region": "abdomen",
+    "names": [
+      "mesenteric nodes",
+      "mesenteric lymph nodes"
+    ],
+    "file": "us-mesenteric.jpg",
+    "authors": "Nevit Dilmen (talk)",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ultrasound_Scan_ND_178.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Ultrasound_Scan_ND_178.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "736c0b7c91104676aa302bcb1576e90f723b006709704800fcdba03dbac394b3"
+  },
+  {
+    "id": "echo-tapse",
+    "modality": "Echocardiography",
+    "title": "Four-chamber view with TAPSE",
+    "context": "M-mode measurement of tricuspid annular excursion.",
+    "region": "heart",
+    "names": [
+      "right ventricle",
+      "tricuspid valve"
+    ],
+    "file": "echo-tapse.jpg",
+    "authors": "Wolff-BI",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Echokardiographie_M-Mode_4KB_TAPSE.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Echokardiographie_M-Mode_4KB_TAPSE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "79e1db6b807020c39eca455babbd3b1baacefc095df7c5c70e3f0928c49da097"
+  },
+  {
+    "id": "cta-pe",
+    "modality": "CTA",
+    "title": "Pulmonary artery saddle embolus",
+    "context": "Pathology: CT pulmonary angiogram showing severe pulmonary arterial obstruction.",
+    "region": "thorax",
+    "names": [
+      "pulmonary artery",
+      "pulmonary trunk"
+    ],
+    "file": "cta-pe.jpg",
+    "authors": "Rvahudson",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CTA_Chest_With_Massive_Pulmonary_Embolism_and_Complete_Occlusion.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/CTA_Chest_With_Massive_Pulmonary_Embolism_and_Complete_Occlusion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "1e2b24dbbf81551d1d554ac3461617e5452671704c47f2f742371903dcafbf93"
+  },
+  {
+    "id": "cta-pe2",
+    "modality": "CTA",
+    "title": "Pulmonary embolism on CTPA",
+    "context": "Pathology: saddle embolus and thrombus in both pulmonary arterial branches.",
+    "region": "thorax",
+    "names": [
+      "pulmonary artery"
+    ],
+    "file": "cta-pe2.jpg",
+    "authors": "Aung Myat and Arif Ahsan",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_CTPA.JPEG",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Pulmonary_embolism_CTPA.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file, no edits.",
+    "sha256": "3315f239205c8e18ca12980a0c6e85ed023a01add71a86f3ab735f02790e72f7"
+  },
+  {
+    "id": "mra-circle",
+    "modality": "MRA",
+    "title": "Circle of Willis time-of-flight MRA",
+    "context": "Maximum-intensity projection of the cerebral arterial circle; contrast enhanced by original uploader.",
+    "region": "head",
+    "names": [
+      "circle of willis"
+    ],
+    "file": "mra-circle.jpg",
+    "authors": "SBarnes",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Mra-mip.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Mra-mip.jpg",
+    "changes": "Original file, no edits.",
+    "sha256": "fef882c3aee611c4329ad791ed7deec8e7922f656facdaa9e707bbe88f6f0147"
+  },
+  {
+    "id": "echo-4",
+    "modality": "Echocardiography",
+    "title": "Four-chamber echocardiogram",
+    "context": "Actual ultrasound of all four chambers.",
+    "region": "heart",
+    "names": [
+      "left atrium",
+      "right atrium",
+      "left cardiac atrium",
+      "right cardiac atrium",
+      "left ventricle",
+      "right ventricle",
+      "heart left ventricle",
+      "heart right ventricle"
+    ],
+    "file": "echo-4.jpg",
+    "authors": "Kjetil Lenes, Oslo, Norway",
+    "licence": "Public domain (author dedication)",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Echocardiogram_4chambers.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Echocardiogram_4chambers.jpg",
+    "changes": "Original file, no edits.",
+    "sha256": "847bbbab5b97db3a9097c192dfa97ecccf5a6d18c43c899cac1115a1fdfa481d"
+  },
+  {
+    "id": "angio-stenosis",
+    "modality": "Angiography",
+    "title": "Left coronary and circumflex stenosis",
+    "context": "Pathology: severe stenosis of left main coronary and circumflex arteries, with original arrows. DOI 10.1186/1471-2407-12-231.",
+    "region": "heart",
+    "names": [
+      "left coronary artery",
+      "trunk of left coronary artery",
+      "circumflex artery of heart",
+      "left circumflex artery"
+    ],
+    "file": "angio-stenosis.jpg",
+    "authors": "Maria A Pantaleo, Anna Mandrioli, Maristella Saponara, Margherita Nannini, Giovanna Erente, Cristian Lolli and Guido Biasco",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Angiography_coronary_stenosis_01.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Angiography_coronary_stenosis_01.jpg",
+    "changes": "Original file, no edits.",
+    "sha256": "6f8b2f5629b4a89ddfd15035163d57cecd98aab2d6b71a19f0211ed3027bc38c"
+  },
+  {
+    "id": "angio-left",
+    "modality": "Angiography",
+    "title": "Left coronary angiogram",
+    "context": "Actual left coronary catheter angiogram.",
+    "region": "heart",
+    "names": [
+      "left coronary artery",
+      "trunk of left coronary artery",
+      "left main coronary artery"
+    ],
+    "file": "angio-left.jpg",
+    "authors": "Thomasjst",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Coro_Man.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Coro_Man.jpg",
+    "changes": "Original file, no edits.",
+    "sha256": "a2ffa7254dbdfd19a45d63b8465f03f7f7c07175c3450281b8dd06c9c48302c2"
+  },
+  {
+    "id": "ct-aorta",
+    "modality": "CT",
+    "title": "Ascending aortic dissection",
+    "context": "Pathology: CT image of dissection involving the ascending aorta.",
+    "region": "heart",
+    "names": [
+      "ascending aorta"
+    ],
+    "file": "ct-aorta.png",
+    "authors": "James Heilman, MD",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:DissectionCT.png",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/DissectionCT.png",
+    "changes": "Original file, no edits.",
+    "sha256": "b762f0a8ca94dcac851b86f8268cec87c9b78ba6573ea247778269be4dbda130"
+  },
+  {
+    "id": "ct-aaa",
+    "modality": "CT",
+    "title": "Abdominal aortic aneurysm",
+    "context": "Pathology: contrast-enhanced CT image demonstrating an abdominal aortic aneurysm.",
+    "region": "abdomen",
+    "names": [
+      "abdominal aorta"
+    ],
+    "file": "ct-aaa.jpg",
+    "authors": "James Heilman, MD",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Contrast-enhanced_CT_scan_demonstrating_abdominal_aortic_aneurysm.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Contrast-enhanced_CT_scan_demonstrating_abdominal_aortic_aneurysm.jpg",
+    "changes": "Original file, no edits.",
+    "sha256": "50b5a1a5d3a58fa33c5720d45d86c20a16cf76b7849eef4bd412e03849aee205"
+  }
+]

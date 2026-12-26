@@ -1,0 +1,41 @@
+// Reference links used for original educational summaries, not reproduced textbook text.
+const os='https://openstax.org/books/anatomy-and-physiology-2e/pages/'
+const nb='https://www.ncbi.nlm.nih.gov/books/'
+export const REFS={
+ classification:{title:'OpenStax A&P 2e: Classification of joints',url:os+'9-1-classification-of-joints'},
+ fibrous:{title:'OpenStax A&P 2e: Fibrous joints',url:os+'9-2-fibrous-joints'},
+ cartilaginous:{title:'OpenStax A&P 2e: Cartilaginous joints',url:os+'9-3-cartilaginous-joints'},
+ synovial:{title:'OpenStax A&P 2e: Synovial joints',url:os+'9-4-synovial-joints'},
+ movement:{title:'OpenStax A&P 2e: Types of body movements',url:os+'9-5-types-of-body-movements'},
+ joints:{title:'OpenStax A&P 2e: Selected synovial joints',url:os+'9-6-anatomy-of-selected-synovial-joints'},
+ tmj:{title:'StatPearls: Temporomandibular joint',url:nb+'NBK538486/'},
+ spine:{title:'StatPearls: Cervical spine',url:nb+'NBK557516/'},
+ ribs:{title:'StatPearls: Thoracic wall',url:nb+'NBK535414/'},
+ shoulder:{title:'StatPearls: Glenohumeral joint',url:nb+'NBK537018/'},
+ girdle:{title:'StatPearls: Shoulder',url:nb+'NBK536933/'},
+ wrist:{title:'StatPearls: Wrist joint',url:nb+'NBK534779/'},
+ wristlig:{title:'Berger RA. Anatomy of wrist and distal radioulnar ligaments (2001)',url:'https://pubmed.ncbi.nlm.nih.gov/11210966/'},
+ wristus:{title:'Wang et al. Sonoanatomy of extrinsic and intrinsic wrist ligaments (2021)',url:'https://doi.org/10.3390/diagnostics11101834'},
+ hip:{title:'StatPearls: Hip joint',url:nb+'NBK470555/'},
+ ankle:{title:'StatPearls: Ankle joint',url:nb+'NBK545158/'},
+ foot:{title:'StatPearls: Foot and ankle',url:nb+'NBK546698/'},
+ atfl:{title:'Cai et al. Ultrasound classification of ATFL injury (2017; authentic source sonograms)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5620408/'},
+ ankleus:{title:'Advanced ankle and foot sonoanatomy (2020)',url:'https://doi.org/10.3390/diagnostics10030160'},
+ footus:{title:'Chen et al. High-resolution ultrasound of the forefoot (2022)',url:'https://doi.org/10.3390/diagnostics12071541'},
+ exam:{title:'Approach to musculoskeletal examination',url:nb+'NBK585755/'},
+ cervicalrom:{title:'Cervical spine evaluation by telephone and video visit (2021)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8684701/'},
+ wristrom:{title:'Development and validation of wrist/elbow ROM questionnaire, literature reference table (2016)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4960848/'},
+ fingerrom:{title:'Normal active finger ROM in a sample of Indian population (ISSH study)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331/'},
+ rom:{title:'CDC / Soucie et al. Normal Joint Range of Motion Study (2003–2006)',url:'https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html'},
+ tmjexam:{title:'AAFP: Temporomandibular disorders, evidence review',url:'https://www.aafp.org/afp/2023/0100/temporomandibular-disorders'},
+ elbowexam:{title:'AAFP: Evaluation of elbow pain in adults',url:'https://www.aafp.org/afp/2014/0415/p649'},
+ wristexam:{title:'AAFP: Clinical approach to wrist pain',url:'https://www.aafp.org/afp/2005/1101/p1753'},
+ hipexam:{title:'AAFP: Hip pain, evaluation and differential diagnosis',url:'https://www.aafp.org/afp/2021/0115/p81'},
+ kneeexam:{title:'AAFP: Knee pain, initial evaluation',url:'https://www.aafp.org/afp/2018/1101/p576'},
+ ankleexam:{title:'AAFP: Management of acute ankle sprains',url:'https://www.aafp.org/afp/2025/1200/acute-ankle-sprains'},
+ mclus:{title:'Medicina: Anatomy and biomechanics of the medial collateral ligament',url:'https://doi.org/10.3390/medicina59040725'},
+ elbowus:{title:'Ultrasound in medial elbow pain',url:'https://doi.org/10.3390/healthcare10081529'},
+ imaging:{title:'ACR Appropriateness Criteria (imaging by clinical indication)',url:'https://acsearch.acr.org/list'},
+ us:{title:'ACEP Sonoguide: Musculoskeletal ultrasound',url:'https://www.acep.org/sonoguide/basic/msk'}
+}
+export const REGION_REFS={head:['tmj','fibrous'],spine:['spine','cartilaginous'],thorax:['ribs','synovial'],shoulder:['shoulder','girdle','joints'],elbow:['joints','elbowus'],wrist:['wrist','wristlig','wristus'],hip:['hip','joints'],knee:['joints','mclus'],ankle:['ankle','ankleus','atfl'],foot:['foot','footus']}

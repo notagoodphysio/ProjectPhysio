@@ -1,3 +1,4 @@
+import {motionTransform} from './arthrologyMotion.mjs'
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
@@ -14,7 +15,7 @@ const activeColor='#ffe6a2'
 function material(color, opacity=1,emissive=false){
  return new THREE.MeshStandardMaterial({color,roughness:.76,metalness:0,side:THREE.DoubleSide,transparent:opacity<1,opacity,depthWrite:opacity===1,emissive:emissive?color:'#000000',emissiveIntensity:emissive ? .25 : 0})
 }
-function AssetLayer({asset,visibleIds,selected,quizId,quizMode,ghost,section,armed,onPick,onCapture,onStatus,retry}){
+function AssetLayer({asset,visibleIds,selected,quizId,quizMode,ghost,section,armed,onPick,onCapture,onStatus,retry,motion}){
  const [data,setData]=useState(null),{invalidate}=useThree()
  const plane=useMemo(()=>new THREE.Plane(),[])
  useEffect(()=>{
@@ -37,7 +38,8 @@ function AssetLayer({asset,visibleIds,selected,quizId,quizMode,ghost,section,arm
      mesh.visible=false;mesh.raycast=noRaycast
     }
     for(const m of originals)m?.dispose()
-    setData({...prepared,mats});onStatus(asset.file,'ready');invalidate()
+    const originalTransforms=new Map([...prepared.parts].map(([id,mesh])=>[id,{local:mesh.matrix.clone(),world:mesh.matrixWorld.clone(),auto:mesh.matrixAutoUpdate}]))
+    setData({...prepared,mats,originalTransforms});onStatus(asset.file,'ready');invalidate()
    }catch(e){if(!stopped){if(prepared)disposeScene(prepared.root);onStatus(asset.file,'error',e.message)}}
   })()
   return ()=>{
@@ -62,21 +64,34 @@ function AssetLayer({asset,visibleIds,selected,quizId,quizMode,ghost,section,arm
   }
   invalidate()
  },[data,visibleIds,selected,quizId,quizMode,section,ghost,plane,invalidate])
+ useEffect(()=>{
+  if(!data||asset.file!=='bones.glb')return
+  const matrix=motion?motionTransform(motion.scene.pivot,motion.scene.axis,motion.angle):null
+  for(const [id,mesh] of data.parts){
+   const orig=data.originalTransforms.get(id)
+   if(matrix&&motion.scene.movingSet.has(id)){
+    const inv=mesh.parent.matrixWorld.clone().invert()
+    mesh.matrixAutoUpdate=false;mesh.matrix.copy(inv.multiply(matrix).multiply(orig.world))
+   }else{mesh.matrix.copy(orig.local);mesh.matrixAutoUpdate=orig.auto}
+   mesh.matrixWorldNeedsUpdate=true
+  }
+  data.root.updateMatrixWorld(true);invalidate()
+ },[data,motion,asset.file,invalidate])
  const pick=useCallback(e=>{
-  if(e.delta>5||!data||quizMode)return
+  if(e.delta>5||!data||quizMode||motion)return
   const id=data.ids.get(e.object)
   if(!id||!visibleIds.has(id)||section.enabled&&plane.distanceToPoint(e.point)<0)return
   e.stopPropagation()
   if(armed){if(armed.structureId===id)onCapture({structureId:id,label:armed.label,position:e.point.toArray(),assetSha256:asset.sha256});return}
   onPick(id)
- },[data,visibleIds,section,plane,quizMode,armed,onPick,onCapture,asset])
+ },[data,visibleIds,section,plane,quizMode,armed,onPick,onCapture,asset,motion])
  return data?<primitive object={data.root} onClick={pick} dispose={null}/>:null
 }
-function frame(camera,controls,bounds,aspect,reset){
+function frame(camera,controls,bounds,aspect,reset,direction){
  if(!controls||!bounds||!(aspect>0))return
  const box=new THREE.Box3(new THREE.Vector3(...bounds[0]),new THREE.Vector3(...bounds[1]))
  if(box.isEmpty())return
- const center=box.getCenter(new THREE.Vector3()),dir=reset?new THREE.Vector3(0,0,1):camera.position.clone().sub(controls.target).normalize()
+ const center=box.getCenter(new THREE.Vector3()),dir=reset?new THREE.Vector3(...(direction||[0,0,1])).normalize():camera.position.clone().sub(controls.target).normalize()
  if(dir.lengthSq()<.5)dir.set(0,0,1)
  let right=new THREE.Vector3().crossVectors(camera.up,dir).normalize()
  if(right.lengthSq()<.5)right.set(1,0,0)
@@ -95,7 +110,7 @@ function CameraRig({frameRequest,zoomRequest}){
   const key=size.width+'x'+size.height
   if(last.current?.req===frameRequest&&last.current?.size===key)return
   const isNew=last.current?.req!==frameRequest
-  frame(camera,controls.current,frameRequest.bounds,size.width/size.height,isNew&&frameRequest.reset)
+  frame(camera,controls.current,frameRequest.bounds,size.width/size.height,isNew&&frameRequest.reset,frameRequest.direction)
   last.current={req:frameRequest,size:key};invalidate()
  },[frameRequest,size.width,size.height,camera,invalidate])
  useEffect(()=>{
@@ -113,7 +128,8 @@ function Lighting({props}){
   <hemisphereLight args={['#f8edf9','#6c5865',1.6]}/><ambientLight intensity={.65}/>
   <directionalLight position={[2,3,4]} intensity={2.1}/><directionalLight position={[-3,1,-3]} intensity={1.2}/>
   {catalog.assets.filter(a=>props.requested.includes(a.file)).map(asset=><AssetLayer key={asset.file} asset={asset} {...props}/>)}
-  {!props.quizMode&&props.pins.filter(p=>props.visibleIds.has(p.structureId)).map(p=>{
+  {props.motion&&<mesh position={props.motion.scene.pivot} raycast={noRaycast}><sphereGeometry args={[.006,16,12]}/><meshBasicMaterial color="#ffda83" depthTest={false}/></mesh>}
+  {!props.motion&&!props.quizMode&&props.pins.filter(p=>props.visibleIds.has(p.structureId)).map(p=>{
    const r=recordMap.get(p.structureId),span=Math.hypot(...r.bounds[1].map((v,i)=>v-r.bounds[0][i])),radius=THREE.MathUtils.clamp(span*.018,.0008,.006)
    return (!props.section.enabled||(props.section.flip?p.position[['x','y','z'].indexOf(props.section.axis)]<=props.section.offset:p.position[['x','y','z'].indexOf(props.section.axis)]>=props.section.offset))&&<mesh key={p.id} position={p.position} raycast={noRaycast}><sphereGeometry args={[radius,10,8]}/><meshBasicMaterial color="#fff0b0" depthTest={false}/></mesh>
   })}

@@ -1,0 +1,4 @@
+Google Draco geometry compression, Copyright Google LLC and contributors.
+Licensed under Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Upstream: https://github.com/google/draco
+Decoder files distributed in the three.js examples/jsm/libs/draco/gltf folder, unchanged.

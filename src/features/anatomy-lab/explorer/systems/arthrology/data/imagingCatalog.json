@@ -1,0 +1,1036 @@
+[
+  {
+    "id": "us-wrist-01",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Volar wrist: distal radioulnar joint and TFCC",
+    "context": "Sonoanatomy; multiple sonograms with labelled diagrams",
+    "names": [
+      "articular_disc_of_distal_radio_ulnar_joint"
+    ],
+    "targets": [
+      "A137",
+      "A143"
+    ],
+    "file": "us-wrist-01.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 1",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g001.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "7e7f71d46915582144235161a9201c49c9e22f31d535efe52076cf66779f5685"
+  },
+  {
+    "id": "us-wrist-06",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Radioscaphocapitate ligament",
+    "context": "Sonoanatomy; sonogram and diagram",
+    "names": [
+      "radioscaphocapitate_ligament"
+    ],
+    "targets": [],
+    "file": "us-wrist-06.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 6",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g006.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "ff51371ba048b35394863fdf2a09b3f64b7f00631f83aed33022ec44b38a0dd3"
+  },
+  {
+    "id": "us-wrist-07",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Ulnocapitate ligament",
+    "context": "Sonoanatomy; sonogram and diagram",
+    "names": [
+      "ulnocapitate_ligament"
+    ],
+    "targets": [],
+    "file": "us-wrist-07.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 7",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g007.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "1e118b74c258601b9bce0a77e17b038fdb1d2c99b000c291b0483cc6f7a1a1b4"
+  },
+  {
+    "id": "us-wrist-11",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Volar scapholunate and lunotriquetral ligaments",
+    "context": "Sonoanatomy; sonograms and diagrams",
+    "names": [
+      "scapholunate_interosseous_ligament",
+      "lunotriquetral_interosseous_ligament"
+    ],
+    "targets": [],
+    "file": "us-wrist-11.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 11",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g011.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "2baaf21f0369871cd3422dde555467b6a1bc7c4ee05945a6f22f56e2f148bb05"
+  },
+  {
+    "id": "us-wrist-12",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Pisohamate ligament",
+    "context": "Sonoanatomy; sonograms and diagrams",
+    "names": [
+      "pisohamate_ligament"
+    ],
+    "targets": [],
+    "file": "us-wrist-12.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 12",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g012.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "a15bbf6e808a9b940968ef7fc451e7b8af168d877cc130054fe85954989d4ed7"
+  },
+  {
+    "id": "us-wrist-13",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Palmar scaphotriquetral ligament",
+    "context": "Sonoanatomy; sonogram and diagram",
+    "names": [
+      "palmar_scaphotriquetral_ligament"
+    ],
+    "targets": [],
+    "file": "us-wrist-13.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 13",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g013.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "c611b3cbe781086d7cb99e1cf17ef14b69a8f09b28e5ceaa5416a677ff7a1cc3"
+  },
+  {
+    "id": "us-wrist-15",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Dorsal radiocarpal ligament",
+    "context": "Sonoanatomy; sonograms and diagrams",
+    "names": [
+      "dorsal_radiocarpal_ligament"
+    ],
+    "targets": [
+      "A143"
+    ],
+    "file": "us-wrist-15.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 15",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g015.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "721b757fdd8f9d0ffdb204487c34cfcf35308f53ea6bca1b031255c3f22f3860"
+  },
+  {
+    "id": "us-wrist-16",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Dorsal ulnotriquetral ligament",
+    "context": "Sonoanatomy; sonograms and diagrams",
+    "names": [],
+    "targets": [],
+    "file": "us-wrist-16.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 16",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g016.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "eb92ce74b79bfc2d45e3bcc591394fa5a62e3acc5e8cde84a5718a7efd09bf71"
+  },
+  {
+    "id": "us-wrist-17",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Dorsal scapholunate and lunotriquetral ligaments",
+    "context": "Sonoanatomy; sonograms and diagrams",
+    "names": [
+      "scapholunate_interosseous_ligament",
+      "lunotriquetral_interosseous_ligament"
+    ],
+    "targets": [],
+    "file": "us-wrist-17.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 17",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g017.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "f745ebd98eaea8cbf935a593af4a8a426b8a97dd21171c3a95e5211bb3c3d1ad"
+  },
+  {
+    "id": "us-wrist-18",
+    "region": "wrist",
+    "modality": "Ultrasound",
+    "title": "Dorsal intercarpal ligament",
+    "context": "Sonoanatomy; sonograms and diagrams",
+    "names": [
+      "dorsal_intercarpal_ligaments"
+    ],
+    "targets": [],
+    "file": "us-wrist-18.png",
+    "source": "https://doi.org/10.3390/diagnostics11101834",
+    "figure": "Figure 18",
+    "authors": "Jia-Chi Wang; Wei-Ting Wu; Ke-Vin Chang; Lan-Rong Chen; Yuko Nakashima; Levent Özçakar",
+    "article": "Sonoanatomy and Stepwise/Systematic Ultrasound Examination of the Extrinsic/Intrinsic Wrist Ligaments",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-11-01834/article_deploy/html/images/diagnostics-11-01834-g018.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "0c7a25a95caecebaea6922f3aaa628d860da7b9653aa7f875051d33fd7a9f163"
+  },
+  {
+    "id": "us-elbow-04",
+    "region": "elbow",
+    "modality": "Ultrasound",
+    "title": "Medial elbow collateral ligament in flexion and extension",
+    "context": "Sonoanatomy; includes probe position photograph",
+    "names": [
+      "ulnar_collateral_ligament"
+    ],
+    "targets": [
+      "A122",
+      "A123"
+    ],
+    "file": "us-elbow-04.png",
+    "source": "https://doi.org/10.3390/healthcare10081529",
+    "figure": "Figure 4",
+    "authors": "Wojciech Konarski; Tomasz Poboży; Andrzej Kotela; Martyna Hordowicz; Kamil Poboży",
+    "article": "Ultrasound in the Differential Diagnosis of Medial Epicondylalgia and Medial Elbow Pain—Imaging Findings and Narrative Literature Review",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/healthcare/healthcare-10-01529/article_deploy/html/images/healthcare-10-01529-g004.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "d29646654b19162b466023b16154db9f7f9ec5e781e3bed33ecbdb4ab887e5df"
+  },
+  {
+    "id": "us-knee-04",
+    "region": "knee",
+    "modality": "Ultrasound",
+    "title": "Posteromedial medial meniscus, pediatric example",
+    "context": "Healthy meniscus of a 5-year-old; age-specific example",
+    "names": [
+      "medial_meniscus"
+    ],
+    "targets": [],
+    "file": "us-knee-04.png",
+    "source": "https://doi.org/10.3390/medicina61081339",
+    "figure": "Figure 4",
+    "authors": "Tomasz Poboży; Wojciech Konarski; Kacper Janowski; Klaudia Michalak; Kamil Poboży; Julia Domańska-Poboża",
+    "article": "Ultrasonographic Assessment of Meniscus Damage in the Context of Clinical Manifestations",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/medicina/medicina-61-01339/article_deploy/html/images/medicina-61-01339-g004.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "5c808cb54c62375a7d5e1a8b62f3ea44f5fbad2c0c1578501be888d738e7a09c"
+  },
+  {
+    "id": "us-knee-09",
+    "region": "knee",
+    "modality": "Ultrasound",
+    "title": "Medial collateral ligament scar",
+    "context": "Pathology: proximal scar formation; depth/component not independently identified.",
+    "names": [],
+    "targets": [],
+    "file": "us-knee-09.png",
+    "source": "https://doi.org/10.3390/medicina61081339",
+    "figure": "Figure 9",
+    "authors": "Tomasz Poboży; Wojciech Konarski; Kacper Janowski; Klaudia Michalak; Kamil Poboży; Julia Domańska-Poboża",
+    "article": "Ultrasonographic Assessment of Meniscus Damage in the Context of Clinical Manifestations",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/medicina/medicina-61-01339/article_deploy/html/images/medicina-61-01339-g009.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "5023333e22fc2acb4c0788d36c58ac35d51622309e70691c27540eae966cf53e"
+  },
+  {
+    "id": "us-hip-01",
+    "region": "hip",
+    "modality": "Ultrasound",
+    "title": "Anterosuperior acetabular labral tear",
+    "context": "Pathology: published example of anterosuperior labral tear",
+    "names": [
+      "acetabular_labrum"
+    ],
+    "targets": [
+      "A202"
+    ],
+    "file": "us-hip-01.png",
+    "source": "https://doi.org/10.3390/diagnostics13152609",
+    "figure": "Figure 1",
+    "authors": "Panagiotis Karampinas; Athanasios Galanis; John Vlamis; Michail Vavourakis; Eftychios Papagrigorakis; Evangelos Sakellariou; Dimitrios Zachariou; Spyridon Karampitianis; Elias Vasiliadis; Spiros Pneumaticos",
+    "article": "The Role of Ultrasonography in Hip Impingement Syndromes: A Narrative Review",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-13-02609/article_deploy/html/images/diagnostics-13-02609-g001.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "852d43f3c821bfd958e59ba86f934f65e7c88c415a9e0fd1750d4ad8c7d80e2d"
+  },
+  {
+    "id": "us-shoulder-01",
+    "region": "shoulder",
+    "modality": "Ultrasound",
+    "title": "Inferior glenohumeral capsular recess",
+    "context": "Pathology: capsular thickening",
+    "names": [
+      "articular_capsule_of_glenohumeral_joint"
+    ],
+    "targets": [
+      "A110"
+    ],
+    "file": "us-shoulder-01.png",
+    "source": "https://doi.org/10.3390/medicina59071211",
+    "figure": "Figure 1",
+    "authors": "Danilo Donati; Fabio Vita; Roberto Tedeschi; Stefano Galletti; Alessandro Biglia; Tommaso Gistri; Pasquale Arcuri; Flavio Origlio; Francesco Castagnini; Cesare Faldini; Davide Pederiva; Maria Grazia Benedetti",
+    "article": "Ultrasound-Guided Infiltrative Treatment Associated with Early Rehabilitation in Adhesive Capsulitis Developed in Post-COVID-19 Syndrome",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/medicina/medicina-59-01211/article_deploy/html/images/medicina-59-01211-g001.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "56b013ce308e0ecf9d14d675152584e1ad13c2efb833afcf5f4967962bbd1ed5"
+  },
+  {
+    "id": "us-shoulder-02",
+    "region": "shoulder",
+    "modality": "Ultrasound",
+    "title": "Coracohumeral ligament and biceps sheath",
+    "context": "Pathology: thickening and sheath inflammation",
+    "names": [
+      "coracohumeral_ligament",
+      "intertubercular_tendon_sheath"
+    ],
+    "targets": [],
+    "file": "us-shoulder-02.png",
+    "source": "https://doi.org/10.3390/medicina59071211",
+    "figure": "Figure 2",
+    "authors": "Danilo Donati; Fabio Vita; Roberto Tedeschi; Stefano Galletti; Alessandro Biglia; Tommaso Gistri; Pasquale Arcuri; Flavio Origlio; Francesco Castagnini; Cesare Faldini; Davide Pederiva; Maria Grazia Benedetti",
+    "article": "Ultrasound-Guided Infiltrative Treatment Associated with Early Rehabilitation in Adhesive Capsulitis Developed in Post-COVID-19 Syndrome",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/medicina/medicina-59-01211/article_deploy/html/images/medicina-59-01211-g002.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "5d2e76c2b50f236313ac891a6dc1080f1b3d2341df7432b5ca34f8ee767f5f7f"
+  },
+  {
+    "id": "us-ankle-04",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Anterior inferior tibiofibular ligament and Bassett ligament",
+    "context": "Sonograms with orientation labels",
+    "names": [
+      "anterior_tibiofibular_ligament"
+    ],
+    "targets": [
+      "A250"
+    ],
+    "file": "us-ankle-04.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 4",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g004.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "8052958a81096e29f8487bff4ae93c273e8e300ebdf79ec5d80ba31096f7d466"
+  },
+  {
+    "id": "us-ankle-05",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Posterior inferior tibiofibular and intermalleolar ligaments",
+    "context": "Sonograms with orientation labels",
+    "names": [
+      "posterior_tibiofibular_ligament"
+    ],
+    "targets": [
+      "A250"
+    ],
+    "file": "us-ankle-05.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 5",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g005.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "59f8a560c0a55cd4c10f4586100804f43edc9fca64f8dd3041f8162030fc4934"
+  },
+  {
+    "id": "us-ankle-06",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Lateral talocalcaneal ligament",
+    "context": "Cadaveric model plus authentic long-axis ultrasound panel",
+    "names": [
+      "lateral_talocalcaneal_ligament"
+    ],
+    "targets": [
+      "A265"
+    ],
+    "file": "us-ankle-06.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 6",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g006.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "c22b7e53b11fae24a9004cb02a96dbe8d170401fa08448b278d7228ddd87b569"
+  },
+  {
+    "id": "us-ankle-07",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Calcaneocuboid and calcaneonavicular ligament components",
+    "context": "Cadaveric model and authentic sonograms",
+    "names": [
+      "calcaneocuboid_ligament",
+      "calcaneonavicular_ligament"
+    ],
+    "targets": [
+      "A276"
+    ],
+    "file": "us-ankle-07.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 7",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g007.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "ce450cb0780f6e19c9cdb50946bc24a3d303c813fbd0c0d7775848f2668eb6c0"
+  },
+  {
+    "id": "us-ankle-09",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Medial deltoid ligament components",
+    "context": "Sonoanatomy: tibionavicular, tibiospring, tibiocalcaneal and tibiotalar components",
+    "names": [
+      "tibionavicular_ligament",
+      "tibiocalcaneal_ligament",
+      "posterior_tibiotalar_ligament"
+    ],
+    "targets": [],
+    "file": "us-ankle-09.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 9",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g009.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "50a7e54b1d7c8bbd8def271af4dde8a2c45a4e3d5ce305b6ce59bcf2be85b8d5"
+  },
+  {
+    "id": "us-ankle-11",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Superomedial spring ligament",
+    "context": "Sonoanatomy: plantar calcaneonavicular ligament",
+    "names": [
+      "plantar_calcaneonavicular_ligament"
+    ],
+    "targets": [
+      "A266"
+    ],
+    "file": "us-ankle-11.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 11",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g011.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "b1226a0c91c96d39f9bd02eb98aea9c79ff29272d74b9e98d3d21f1e2a9a6b7b"
+  },
+  {
+    "id": "us-ankle-13",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Plantar ligaments and Lisfranc complex",
+    "context": "Sonoanatomy: long/short plantar and dorsal/plantar Lisfranc components",
+    "names": [
+      "long_plantar_ligament",
+      "plantar_calcaneocuboid_ligament",
+      "dorsal_tarsometatarsal_ligaments",
+      "plantar_tarsometatarsal_ligaments"
+    ],
+    "targets": [
+      "A294"
+    ],
+    "file": "us-ankle-13.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 13",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g013.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "5ceab0338f7e554349ce8772be318e0643f56cd84fbbcbd4adb72d9d0610fe09"
+  },
+  {
+    "id": "us-ankle-15",
+    "region": "ankle",
+    "modality": "Ultrasound",
+    "title": "Lateral plantar fascia attachment",
+    "context": "Sonoanatomy: lateral cord",
+    "names": [
+      "plantar_aponeurosis"
+    ],
+    "targets": [],
+    "file": "us-ankle-15.png",
+    "source": "https://doi.org/10.3390/diagnostics10030160",
+    "figure": "Figure 15",
+    "authors": "Chen-Yu Hung; Ke-Vin Chang; Kamal Mezian; Ondřej Naňka; Wei-Ting Wu; Po-Cheng Hsu; Levent Özçakar",
+    "article": "Advanced Ankle and Foot Sonoanatomy: Imaging Beyond the Basics",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-10-00160/article_deploy/html/images/diagnostics-10-00160-g015.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "919d1a1ed6c15b4fe748c10f4510203817e9864e49a7848d8a944aff93126276"
+  },
+  {
+    "id": "us-foot-05",
+    "region": "foot",
+    "modality": "Ultrasound",
+    "title": "Flexor hallucis longus and sesamoids",
+    "context": "Sonoanatomy and illustrations",
+    "names": [
+      "intersesamoid_ligament"
+    ],
+    "targets": [
+      "A344"
+    ],
+    "file": "us-foot-05.png",
+    "source": "https://doi.org/10.3390/diagnostics12071541",
+    "figure": "Figure 5",
+    "authors": "Xiangmei Chen; Guangjin Zhou; Heng Xue; Run Wang; Stephen Bird; Desheng Sun; Ligang Cui",
+    "article": "High-Resolution Ultrasound of the Forefoot and Common Pathologies",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-12-01541/article_deploy/html/images/diagnostics-12-01541-g005.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "ca56388cef06161b073d4d30ef772f26db8f0e457a2fc089096eca31ec720d54"
+  },
+  {
+    "id": "us-foot-09",
+    "region": "foot",
+    "modality": "Ultrasound",
+    "title": "First MTP capsule and plantar plate",
+    "context": "Sonoanatomy; includes probe position photos",
+    "names": [
+      "articular_capsules_of_metatarsophalangeal_joints",
+      "plantar_metatarsophalangeal_ligaments"
+    ],
+    "targets": [
+      "A344"
+    ],
+    "file": "us-foot-09.png",
+    "source": "https://doi.org/10.3390/diagnostics12071541",
+    "figure": "Figure 9",
+    "authors": "Xiangmei Chen; Guangjin Zhou; Heng Xue; Run Wang; Stephen Bird; Desheng Sun; Ligang Cui",
+    "article": "High-Resolution Ultrasound of the Forefoot and Common Pathologies",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-12-01541/article_deploy/html/images/diagnostics-12-01541-g009.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "a5e3200e74dfb7f0e2e865232a85ce1ec3d2ca3e181c35e8119ee0ce83ab0dd3"
+  },
+  {
+    "id": "us-foot-10",
+    "region": "foot",
+    "modality": "Ultrasound",
+    "title": "Second MTP plantar plate tear",
+    "context": "Pathology: ultrasound stress view",
+    "names": [
+      "plantar_metatarsophalangeal_ligaments"
+    ],
+    "targets": [
+      "A345"
+    ],
+    "file": "us-foot-10.png",
+    "source": "https://doi.org/10.3390/diagnostics12071541",
+    "figure": "Figure 10",
+    "authors": "Xiangmei Chen; Guangjin Zhou; Heng Xue; Run Wang; Stephen Bird; Desheng Sun; Ligang Cui",
+    "article": "High-Resolution Ultrasound of the Forefoot and Common Pathologies",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "assetUrl": "https://mdpi-res.com/diagnostics/diagnostics-12-01541/article_deploy/html/images/diagnostics-12-01541-g010.png",
+    "changes": "Original figure reproduced unchanged.",
+    "sha256": "b8238a500db89672def24417064e8801c51ecc376b5a6f012357cc1e0c5d6c40"
+  },
+  {
+    "id": "xray-hip",
+    "region": "hip",
+    "modality": "X-ray",
+    "title": "Hip joint radiograph",
+    "context": "Normal example from hip imaging review",
+    "names": [],
+    "targets": [
+      "A202"
+    ],
+    "file": "xray-hip.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip_joint.jpg",
+    "figure": "Original Commons file",
+    "authors": "Article authors: Ruiz Santiago, Fernando; Santiago Chinchilla, Alicia; Ansari, Afshin; Guzmán Álvarez, Luis; Castellano García, Maria del Mar; Martínez Martínez, Alberto; Tercedor Sánchez, Juan",
+    "article": "X-ray of a normal hip joint.jpg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/X-ray_of_a_normal_hip_joint.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "7611b0ac65543c200e302ba4da05a1f479c204e5e1b9e42d0c7fbb2b002a020b"
+  },
+  {
+    "id": "xray-wrist",
+    "region": "wrist",
+    "modality": "X-ray",
+    "title": "Left wrist radiograph",
+    "context": "Normal wrist; bones/joint space, not individual soft-tissue ligaments",
+    "names": [],
+    "targets": [
+      "A143",
+      "A137"
+    ],
+    "file": "xray-wrist.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wrist.jpg",
+    "figure": "Original Commons file",
+    "authors": "Lucien Monfils",
+    "article": "Wrist.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Wrist.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "3d0bd65ac19352990b66d6fd6d9bfe63f4f9cbc27ebeb161d75d4155ecac73c8"
+  },
+  {
+    "id": "xray-ankle",
+    "region": "ankle",
+    "modality": "X-ray",
+    "title": "Lateral ankle radiograph",
+    "context": "Source notes suboptimal projection; after sprain, no claim of intact ligament",
+    "names": [],
+    "targets": [
+      "A255"
+    ],
+    "file": "xray-ankle.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg",
+    "figure": "Original Commons file",
+    "authors": "Mikael Häggström",
+    "article": "X-ray of normal ankle - lateral.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/X-ray_of_normal_ankle_-_lateral.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "21fe7a5e39ad71e37593d4b9ef522d844748bfde1ee55128b3db05aaae5336e0"
+  },
+  {
+    "id": "xray-knee",
+    "region": "knee",
+    "modality": "X-ray",
+    "title": "Right knee radiograph",
+    "context": "Radiographic case; soft tissues not directly resolved",
+    "names": [],
+    "targets": [
+      "A214",
+      "A215"
+    ],
+    "file": "xray-knee.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Knee_plain_X-ray.jpg",
+    "figure": "Original Commons file",
+    "authors": "Ptrump16",
+    "article": "Knee plain X-ray.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Knee_plain_X-ray.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "a5911dd4e87b820c14416804b0645bff1b2a4631da3ccf0795faa353041f2c83"
+  },
+  {
+    "id": "xray-knee-pf",
+    "region": "knee",
+    "modality": "X-ray",
+    "title": "Patellar projection",
+    "context": "Tangential patellar projection, source describes normal knees.",
+    "names": [],
+    "targets": [
+      "A218"
+    ],
+    "file": "xray-knee-pf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_patella_and_knees.jpg",
+    "figure": "Original Commons file",
+    "authors": "BastienM",
+    "article": "X-ray of patella and knees.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/X-ray_of_patella_and_knees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "6674b79118507d3b01efb518fb020567f9346749670c1af3a9f32d0579d201b5"
+  },
+  {
+    "id": "xray-shoulder",
+    "region": "shoulder",
+    "modality": "X-ray",
+    "title": "Grashey shoulder radiograph",
+    "context": "Source example described as no skeletal abnormality; clinical history of recurrent dislocation",
+    "names": [],
+    "targets": [
+      "A110"
+    ],
+    "file": "xray-shoulder.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anteroposterior_glenoid_(Grashey_view)_X-ray_of_a_normal_shoulder.jpg",
+    "figure": "Original Commons file",
+    "authors": "Mikael Häggström",
+    "article": "Anteroposterior glenoid (Grashey view) X-ray of a normal shoulder.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Anteroposterior_glenoid_%28Grashey_view%29_X-ray_of_a_normal_shoulder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "16927a1303eca61691e1048c3c2545bd4bd44df2060f11fd04b7315658d4c9d4"
+  },
+  {
+    "id": "xray-elbow",
+    "region": "elbow",
+    "modality": "X-ray",
+    "title": "Left elbow, lateral projection",
+    "context": "Normal radiographic example",
+    "names": [],
+    "targets": [
+      "A122",
+      "A123",
+      "A124"
+    ],
+    "file": "xray-elbow.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_lateral_projection.jpg",
+    "figure": "Original Commons file",
+    "authors": "Mikael Häggström, M.D.",
+    "article": "X-ray of normal elbow by lateral projection.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/X-ray_of_normal_elbow_by_lateral_projection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "00f9e12ee716e59c709bd6beaf1a91ba52c6ea315394256979b65e40e7b35b63"
+  },
+  {
+    "id": "xray-foot",
+    "region": "foot",
+    "modality": "X-ray",
+    "title": "Right foot dorsoplantar radiograph",
+    "context": "Normal radiographic example",
+    "names": [],
+    "targets": [
+      "A294",
+      "A296"
+    ],
+    "file": "xray-foot.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_right_foot_by_dorsoplantar_projection.jpg",
+    "figure": "Original Commons file",
+    "authors": "Mikael Häggström, M.D.",
+    "article": "X-ray of normal right foot by dorsoplantar projection.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/X-ray_of_normal_right_foot_by_dorsoplantar_projection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "51b2160fe2b827d1e96b63baaf87ee51f892926da1a9ac725ffa86dd1c372801"
+  },
+  {
+    "id": "xray-thorax",
+    "region": "thorax",
+    "modality": "X-ray",
+    "title": "PA chest radiograph",
+    "context": "Regional bony thorax context; precise rib joint not isolated",
+    "names": [],
+    "targets": [],
+    "file": "xray-thorax.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chest_X-ray.jpg",
+    "figure": "Original Commons file",
+    "authors": "Ptrump16",
+    "article": "Chest X-ray.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Chest_X-ray.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "3829058fc26c4d2fee50cc7a5fb254069727e88d129e89677343d0ae27451186"
+  },
+  {
+    "id": "mri-knee-cruciates",
+    "region": "knee",
+    "modality": "MRI",
+    "title": "Anterior and posterior cruciate ligaments",
+    "context": "Published image with arrows identifying ACL and PCL; not a clinical status assessment.",
+    "names": [
+      "anterior_cruciate_ligament",
+      "posterior_cruciate_ligament"
+    ],
+    "targets": [
+      "A214"
+    ],
+    "file": "mri-knee-cruciates.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg",
+    "figure": "Original Commons file",
+    "authors": "Marios G Lykissas, George I Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E Beris and Christos D Papageorgiou",
+    "article": "MRT ACL PCL 01.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/MRT_ACL_PCL_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "a04b19c3721ff4a21694042ffaafa86d1ee04e80b45103d7ee824d7781b78a37"
+  },
+  {
+    "id": "mri-knee-coronal",
+    "region": "knee",
+    "modality": "MRI",
+    "title": "Coronal knee MRI",
+    "context": "Regional coronal image; no diagnostic interpretation",
+    "names": [],
+    "targets": [
+      "A214",
+      "A215"
+    ],
+    "file": "mri-knee-coronal.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Knee_Cor_140234_t2me2d.png",
+    "figure": "Original Commons file",
+    "authors": "Nevit Dilmen (talk)",
+    "article": "Knee Cor 140234 t2me2d.png",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Knee_Cor_140234_t2me2d.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "5dd8674cf530e4d95169d861852f7cff19b8323201cd5c73a203c93a5bc1ed80"
+  },
+  {
+    "id": "mri-spine",
+    "region": "spine",
+    "modality": "MRI",
+    "title": "Sagittal lumbar MRI, T2-weighted",
+    "context": "Regional disc/vertebral context, not a specific level diagnosis",
+    "names": [],
+    "targets": [
+      "A060",
+      "A065"
+    ],
+    "file": "mri-spine.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lumbar_MRI_t2-tse-rst-sagittal_01.jpg",
+    "figure": "Original Commons file",
+    "authors": "Stillwaterising",
+    "article": "Lumbar MRI t2-tse-rst-sagittal 01.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Lumbar_MRI_t2-tse-rst-sagittal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "9ace7cbebdddaae78027c57acf6a502139669a36320735cd3d69d573bbadeb73"
+  },
+  {
+    "id": "mri-hip-labral",
+    "region": "hip",
+    "modality": "MRI",
+    "title": "Sagittal T1 MRI of acetabular labral tear",
+    "context": "Pathology example",
+    "names": [
+      "acetabular_labrum"
+    ],
+    "targets": [
+      "A202"
+    ],
+    "file": "mri-hip-labral.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sagittal_T1_MRI_of_labral_tear.jpg",
+    "figure": "Original Commons file",
+    "authors": "Article authors: Ruiz Santiago, Fernando; Santiago Chinchilla, Alicia; Ansari, Afshin; Guzmán Álvarez, Luis; Castellano García, Maria del Mar; Martínez Martínez, Alberto; Tercedor Sánchez, Juan",
+    "article": "Sagittal T1 MRI of labral tear.jpg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Sagittal_T1_MRI_of_labral_tear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "4181a54a4e46685675d20e14e5b71c846a1fab4bfba9d5f992c3d3ce79d2a8b0"
+  },
+  {
+    "id": "mri-shoulder",
+    "region": "shoulder",
+    "modality": "MRI",
+    "title": "Glenohumeral effusion and erosions",
+    "context": "Pathology example: synovitis and humeral head erosions",
+    "names": [],
+    "targets": [
+      "A110"
+    ],
+    "file": "mri-shoulder.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fig7-MRI-of-the-shoulder-showing-moderate-glenohumeral-joint-effusion-with-synovitis-and-large-well-demarcated-erosions.jpg",
+    "figure": "Original Commons file",
+    "authors": "Saad Tariq, Steven T. Hugenberg, Stefanie A. Hirano-Ali, Hassan Tariq",
+    "article": "Fig7-MRI-of-the-shoulder-showing-moderate-glenohumeral-joint-effusion-with-synovitis-and-large-well-demarcated-erosions.jpg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Fig7-MRI-of-the-shoulder-showing-moderate-glenohumeral-joint-effusion-with-synovitis-and-large-well-demarcated-erosions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "845f333fb7eeda9f4c7de7ec9bc95b6ea277cad52cf8098af4ac3fec9085d739"
+  },
+  {
+    "id": "mri-wrist",
+    "region": "wrist",
+    "modality": "MRI",
+    "title": "False-colour wrist MRI",
+    "context": "Published processed MRI example; false colours are not conventional grayscale signal, and no individual ligament is identified.",
+    "names": [],
+    "targets": [],
+    "file": "mri-wrist.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wrist_MRI_T1FSE_PDfrFSE_STIR_15.jpg",
+    "figure": "Original Commons file",
+    "authors": "Nevit Dilmen (talk)",
+    "article": "Wrist MRI T1FSE PDfrFSE STIR 15.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Wrist_MRI_T1FSE_PDfrFSE_STIR_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "a08a924ad5ffb2e9fb7317b57a059d7248fcff5d56c6d33232a210ec332fe34b"
+  },
+  {
+    "id": "ct-spine",
+    "region": "spine",
+    "modality": "CT",
+    "title": "Sagittal cervical CT",
+    "context": "Clinical example with mild C1 variant described by source",
+    "names": [],
+    "targets": [
+      "A036",
+      "A037",
+      "A038"
+    ],
+    "file": "ct-spine.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Computed_tomographs_of_normal_cervical_vertebrae,_sagittal_plane_19.jpg",
+    "figure": "Original Commons file",
+    "authors": "Mikael Häggström",
+    "article": "Computed tomographs of normal cervical vertebrae, sagittal plane 19.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Computed_tomographs_of_normal_cervical_vertebrae%2C_sagittal_plane_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "09323edb58f408517f30ccc774f02a3707b16875502f8d5acb2f7558db80f515"
+  },
+  {
+    "id": "ct-ankle",
+    "region": "ankle",
+    "modality": "CT",
+    "title": "CT of ankle triplane fracture",
+    "context": "Pathology example",
+    "names": [],
+    "targets": [
+      "A255"
+    ],
+    "file": "ct-ankle.png",
+    "source": "https://commons.wikimedia.org/wiki/File:TriplanefractureCT1.png",
+    "figure": "Original Commons file",
+    "authors": "James Heilman, MD",
+    "article": "TriplanefractureCT1.png",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/TriplanefractureCT1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "887622d7996c118cfbb3f8daa9c79023fab11202705a07cced02eedfa3f5b349"
+  },
+  {
+    "id": "ct-knee",
+    "region": "knee",
+    "modality": "CT",
+    "title": "CT of knee lipohemarthrosis",
+    "context": "Pathology: associated tibial plateau fracture",
+    "names": [],
+    "targets": [
+      "A214",
+      "A215"
+    ],
+    "file": "ct-knee.png",
+    "source": "https://commons.wikimedia.org/wiki/File:LipohemarthrosisCT.png",
+    "figure": "Original Commons file",
+    "authors": "James Heilman, MD",
+    "article": "LipohemarthrosisCT.png",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/LipohemarthrosisCT.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "ad985c0042f5f118a720323a8517a9578d6eada0b3cb9f1ebe2c8c1e939d1386"
+  },
+  {
+    "id": "ct-si",
+    "region": "hip",
+    "modality": "CT",
+    "title": "Sacroiliac CT",
+    "context": "Pathology example: vacuum phenomenon",
+    "names": [],
+    "targets": [
+      "A186"
+    ],
+    "file": "ct-si.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Intraossaere_luftgefuellte_Zyste_am_ISG_95W_-_CT_-_001.jpg",
+    "figure": "Original Commons file",
+    "authors": "Hellerhoff",
+    "article": "Intraossaere luftgefuellte Zyste am ISG 95W - CT - 001.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Intraossaere_luftgefuellte_Zyste_am_ISG_95W_-_CT_-_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Original file reproduced unchanged.",
+    "sha256": "ba3e3353cce009b31fda7c4aa8032dc07d241cf783cafa256a061acd76fe27c8"
+  },
+  {
+    "id": "mri-tmj",
+    "region": "head",
+    "modality": "MRI",
+    "title": "Real-time MRI of the temporomandibular joint",
+    "context": "Single still from published normal TMJ real-time MRI sequence, not a measured movement analysis.",
+    "names": [],
+    "targets": [
+      "A022"
+    ],
+    "file": "mri-tmj.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Real-time_MRI_-_Temporomandibular_Joint.ogv",
+    "figure": "Still extracted from original MRI movie",
+    "authors": "Biomedizinische NMR Forschungs GmbH",
+    "article": "Real-time MRI – Temporomandibular Joint",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Real-time_MRI_-_Temporomandibular_Joint.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "First frame extracted without alteration to scan pixels; PNG derivative under original licence.",
+    "sha256": "9620c72113a535f585b34aae04877fc06a5c8f6a39125e62c9f96d98c8ef1714"
+  }
+]

@@ -191,9 +191,9 @@ const anatomySystems = [
 
     route: '/anatomy/explorer/angiology',
 
-    status: 'Planned',
+    status: 'In development',
 
-    workspaceAvailable: false,
+    workspaceAvailable: true,
   },
 
   {
